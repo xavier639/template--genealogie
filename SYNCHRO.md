@@ -1,0 +1,13 @@
+# Synchronisation avec l'atelier d'origine
+
+Fichier de suivi de l'auteur du template. Il ne sert pas à la personne qui tient
+son arbre : « mets à jour la méthode » ne le recopie pas.
+
+Une fois par mois, les améliorations du site et de la méthode faites dans
+l'atelier d'origine sont examinées et, si elles sont génériques, réécrites ici
+sans aucune donnée de famille. Rien n'entre dans la branche principale sans
+l'accord de l'auteur.
+
+| Date | Dernier commit examiné | Reporté | Écarté (et pourquoi) |
+|---|---|---|---|
+| 2026-12-02 | d1a6b73 | Première version : méthode, outils, page de l'arbre, site, guide | Tout ce qui concerne l'arbre d'origine (données, actes, journal, courriers, réglages) |

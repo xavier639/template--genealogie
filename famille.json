@@ -1,0 +1,15 @@
+{
+ "_aide": "Réglages propres à ta famille. Claude les remplit avec toi pendant la première séance : tu n'as pas besoin de toucher à ce fichier.",
+ "titre": "Notre arbre de famille",
+ "prenom_auteur": "",
+ "depart": null,
+ "raccourcis": [],
+ "familles": [],
+ "libelles_branches": {"paternelle": "Côté paternel", "maternelle": "Côté maternel", "conjoint": "Côté du conjoint"},
+ "ordre_questions": [],
+ "familles_demarches": [],
+ "mail_reponses": "",
+ "copie_courriers": [],
+ "vivants": "inclus",
+ "messagerie": "bouton"
+}

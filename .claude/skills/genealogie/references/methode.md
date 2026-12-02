@@ -1,0 +1,300 @@
+# Méthode de recherche
+
+Conseils d'une généalogiste expérimentée, pratiques des professionnels (détail et
+références dans `bonnes-pratiques.md` à la racine) et leçons tirées de
+recherches réelles. Les exemples à noms sont inventés et signalés comme tels.
+
+## 1. Principes
+
+- **Du connu vers l'inconnu, une génération à la fois.** Ne pas sauter.
+- **Une question de recherche à la fois**, formulée précisément (« qui sont les
+  parents de telle personne, née vers telle année ? ») : c'est le rôle des
+  `questions` d'`arbre.json`.
+- **Identifier une personne par plusieurs critères** : prénoms, nom, lieu et date
+  de naissance, parents. Jamais un nom seul (homonymes, « l'autre bout de la
+  France »).
+- **Ordre des meilleures sources** : 1) acte de mariage (naissances et parents des
+  deux époux, témoins) ; 2) acte de décès (il donne le *dernier* conjoint : si l'on
+  descend d'une première union, chercher l'autre mariage) ; 3) acte de naissance.
+- **Toujours citer** la cote, le numéro de vue et le lien de chaque acte : c'est ce
+  qui permet de revérifier quand on bloque.
+- **Avant toute recherche, vérifier que la personne est un ancêtre direct**
+  (numéro Sosa) de la personne de départ. Un arbre importé contient souvent des
+  collatéraux et des alliés : on peut perdre plusieurs séances sur l'ascendance de
+  l'épouse d'un oncle. Partir de la liste des trous dans les lignées directes.
+
+## 2. Standards des professionnels
+
+- **Standard de preuve (BCG)** : une conclusion n'est prouvée qu'avec une recherche
+  raisonnablement exhaustive, des citations complètes, l'analyse et la corrélation
+  des sources, la résolution écrite des contradictions et une conclusion argumentée
+  (`pourquoi`, lisible seule par un tiers).
+- **Source, information, preuve (E. S. Mills)** : source originale (registre, image)
+  ou dérivée (table, relevé, index, arbre en ligne) ; information primaire (témoin
+  de l'événement) ou secondaire (âge au décès, date de naissance citée dans un
+  mariage) ; preuve directe, indirecte ou négative. Le dire dans `pourquoi`. Un
+  résultat négatif (pas trouvé) n'est pas une preuve négative.
+- **Principe FAN (amis, associés, voisins)** : relever tous les témoins avec âge,
+  domicile et lien ; quand une piste bloque, suivre les témoins, les parrains, les
+  voisins. Les gens se déplaçaient en groupe.
+- **Journal** : noter aussi les recherches négatives, avec les graphies essayées et
+  la plage d'années, pour distinguer une vraie absence d'un trou de recherche.
+- **Contradictions** : les écrire dans la fiche plutôt que les gommer, et dire
+  laquelle on retient et pourquoi (l'acte de naissance, témoin direct, l'emporte
+  sur une date citée dans un mariage).
+
+## 3. Lieu du mariage
+
+- Par tradition, la commune de la mariée. La règle vaut surtout avant 1900 ;
+  ensuite, le mariage a souvent lieu au domicile de l'un des deux (ville, travail).
+- Lire d'abord les tables (mariages, naissances, décès) de la commune où **les
+  parents des deux époux résident** à la date attendue : elles donnent aussi d'un
+  coup la fratrie et les enfants morts en bas âge. On peut chercher un mariage dans
+  une grande ville et dans tous ses arrondissements alors qu'il est dans la petite
+  ville où vivaient les deux familles.
+- Mariage introuvable chez l'époux : il est souvent chez la mariée, même à une
+  quinzaine de kilomètres, même si elle est très jeune. Pour trouver sa commune,
+  chercher le **couple de ses parents** (prénom du père et nom de la mère, donnés
+  par son décès) dans un moteur de recherche de relevés (par exemple la recherche
+  « toutes les données » de Geneanet : même sans compte payant, les résumés de
+  relevés affichent lieux de naissance et de mariage).
+- Mariage introuvable dans la commune de la mariée : élargir dans l'ordre à sa
+  commune de naissance, à celle de l'époux, à celle du premier enfant, au domicile
+  du père de la mariée ; puis la décennie précédente ; et envisager un couple non
+  marié (l'acte de naissance du premier enfant le dira).
+- **Remonter au premier enfant avant de chercher le mariage** : lire les baptêmes
+  d'année en année vers le passé jusqu'au plus ancien enfant du couple ; chaque
+  nouvel aîné recule la date. Continuer jusqu'à deux ou trois années vides, puis
+  chercher le mariage dans l'année qui précède, chez la mariée d'abord. Un âge
+  annoncé des années plus tard peut faire chercher au mauvais endroit.
+- Le curé de la paroisse de l'époux peut célébrer après des fiançailles chez
+  l'épouse : chercher dans les deux registres.
+- Mariage introuvable : **passer par le divorce**. Un divorce se transcrit dans le
+  registre des mariages de la commune, à sa date (acte « bis ») ; il redonne date et
+  lieu du mariage, naissances et parents des époux. Même réflexe pour toute mention
+  « divorcé(e) de » ou « séparé(e) de corps ».
+- Le lieu « faux » d'un acte de décès (« native de … » alors qu'elle a été baptisée
+  ailleurs) est souvent celui d'un parent, où s'est fait le mariage des parents.
+  Repérer aussi le premier acte d'un couple dans une paroisse : le mariage est
+  juste avant.
+- Parrain et marraine « de telle paroisse » au baptême d'un aîné (un parrain du nom
+  de la mère, une marraine du nom du père) désignent les paroisses d'origine des
+  deux familles : y chercher le mariage. Les noter en pistes à 55 % tant que la
+  parenté n'est pas dite.
+- Époque révolutionnaire : de l'an VI à l'an VIII, les mariages se célèbrent au
+  chef-lieu de canton (« décadaires »).
+
+## 4. Personne introuvable
+
+- **Chercher d'abord dans la commune où la famille vit**, registres paroissiaux
+  d'avant 1793 compris, avant de sonder les communes voisines.
+- **Branches voisines** : naissances des frères, sœurs, neveux, nièces.
+- **Recensements** : le foyer change (naissances, décès d'enfants, domestiques). À
+  partir de 1906, les listes nominatives donnent l'année et la commune de naissance
+  de chaque habitant : quand on connaît une adresse, chercher ce foyer avant
+  d'échafauder une filiation par l'âge. Un âge qui colle ne suffit jamais ; un
+  métier ou une signature qui ne collent pas sont des alertes.
+- **Registres matricules militaires** : lieu de naissance, parents, domiciles
+  successifs. Quand une naissance reste introuvable dans les communes attendues,
+  balayer les tables matricules de toutes les classes plausibles (âge ± 3 ans)
+  plutôt que commune par commune : la fiche donne la commune réelle de naissance,
+  parfois jamais soupçonnée. Une date de naissance venue d'un arbre en ligne peut
+  être fausse de plusieurs années.
+- **Contourner une lacune par la génération voisine** : quand le baptême et le
+  mariage tombent dans un trou, dépouiller les années qui suivent la reprise
+  (mariages des frères et sœurs, sépultures des parents, oncles témoins) dans la
+  paroisse et dans la paroisse voisine où vit une famille du même nom.
+- **Chercher la génération d'au-dessus dans la même paroisse** : un remariage du
+  père (« homme veuf, de la paroisse de X ») donne la paroisse d'origine ; un
+  parrain « frère de l'enfant » au baptême d'un demi-frère prouve la filiation.
+  Lire les mentions « veuf », « de la paroisse de… », « beau-frère », « frère de
+  l'enfant ».
+- **Valider un couple de parents quand le baptême manque** : chercher le décès de
+  l'enfant après 1792 ; l'acte nomme presque toujours ses parents, et les tables
+  décennales le trouvent vite. Limites : certains formulaires imprimés de
+  1810-1815 ne prévoient pas les parents, et un décès tardif peut recopier la
+  naissance d'un homonyme. Les actes contemporains, où le parent est présent,
+  priment ; le conflit est noté et signalé, jamais tranché en silence.
+- **Décès de jeunes parents = double génération** : le décès d'un adulte mort jeune
+  nomme ses parents, et ses déclarants sont souvent le père et l'aïeul. Un acte de
+  décès qui donne parents et commune de naissance est à préférer au mariage quand
+  celui-ci est introuvable.
+- **Mort hors de chez soi = hospice ou asile** : chercher l'établissement. Les
+  déclarants sont alors des employés : les lire quand même, ils peuvent appartenir
+  à une autre branche.
+- **Enfant naturel introuvable à sa date** : chercher dans la table annuelle la
+  rubrique « Enfants trouvés » (acte dressé des semaines plus tard) ; le billet
+  laissé avec l'enfant donne souvent le nom de la mère.
+- **Successions et absences** (tables de l'enregistrement) : date du décès et
+  héritiers, même sans acte de décès trouvé. **Actes notariés** (contrats de
+  mariage, inventaires après décès) : la parenté détaillée, utile avant 1792.
+  **Listes électorales** (hommes, depuis 1848) : date et lieu de naissance,
+  adresse.
+- **Écrire aux archives ou à la mairie** quand une piste bloque : une réponse peut
+  donner l'acte en une matinée (`courriers.md`).
+
+## 5. Homonymes, fratries, fusions
+
+- **Connaître le village, pas seulement la branche.** Regarder les actes voisins :
+  quelles familles reviennent, qui est témoin de qui, qui porte le même nom à la
+  même génération. Piège classique (exemple inventé) : deux cousins Anselme Kerbrat
+  nés à un an d'écart, chacun marié à une Eulalie, des enfants en alternance ;
+  seuls les témoins, le lieu-dit et le métier les départagent. Quand un nom est
+  fréquent, noter les homonymes de la même génération au journal avant
+  d'attribuer un acte. Le métier et l'âge ne suffisent pas : vérifier les parents
+  de l'époux avant d'attacher un mariage.
+- **Deux familles du même nom dans un village** : ne pas déclarer « frères » des
+  porteurs du même nom sans acte commun. Les sépultures des veuves donnent souvent
+  la liste des enfants présents.
+- **Prénom redonné** : un enfant mort jeune voit souvent son prénom redonné au
+  suivant. Ne pas confondre les deux ; vérifier l'âge au décès. Deux sœurs aux
+  prénoms voisins ne sont pas une contradiction.
+- **Prénoms flottants** : un même homme peut être « Firmin », « Prosper Firmin » ou
+  « Prosper » selon le curé (exemple inventé) ; ne pas fusionner ni séparer sans un acte qui liste les frères ;
+  noter le conflit dans la fiche.
+- **Prénoms transmis** : les prénoms secondaires reprennent souvent ceux des
+  grands-parents, parrains et marraines. Bonne piste pour trier des homonymes.
+- **Une « contradiction » de mère est souvent un seul nom mal entendu** : avant de
+  supposer un second mariage, aligner tous les actes et chercher la forme qui
+  explique toutes les autres (souvent la plus ancienne, écrite quand les parents
+  vivaient).
+- **Témoins** : les témoins des décès sont souvent les frères et beaux-frères ; les
+  témoins « oncles de l'enfant » relient deux ménages du même nom et révèlent des
+  frères inconnus ; un témoin qui habite à la même adresse que le déclarant est
+  souvent un parent ; les « gendres » d'un acte de décès révèlent des sœurs
+  inconnues (chercher le mariage de chaque gendre) ; plusieurs mariages d'une même
+  fratrie le même jour sont fréquents. Les noter en pistes « fratrie » quand
+  l'acte dit le lien. Lire aussi les actes des homonymes de la commune.
+- **Une veuve ou un veuf nommé dans un acte** borne le décès du conjoint ; une
+  veuve qui se remarie donne le nom du « beau-père » cité plus tard au mariage des
+  enfants : lire les mariages suivants sous le nom du second mari.
+- **Contrôle des générations** : avant d'accrocher un parent, calculer l'écart
+  d'âge. Au-delà d'environ 45 ans pour un père (40 pour une mère), soupçonner une
+  génération manquante et demander à la famille avant de remonter.
+- **Fusion de profils et consanguinité** : quand deux branches remontent
+  séparément, la même personne peut apparaître deux fois. Avant la Révolution, un
+  mariage entre parents jusqu'au 4e degré exigeait une **dispense**, inscrite dans
+  l'acte : la noter, elle annonce un ancêtre commun. Ne jamais fusionner
+  automatiquement : comparer, poser une question, fusionner après accord.
+- **Croiser les lieux des branches** : lister les communes communes à plusieurs
+  branches (naissance, mariage, décès, pistes comprises) fait apparaître les
+  rencontres entre familles ; les noter en anecdote des deux côtés, en distinguant
+  le prouvé de l'hypothèse.
+
+## 6. Le père n'est pas toujours le père
+
+L'acte donne le père *légal*, pas forcément le père biologique :
+
+- présomption de paternité : le mari est déclaré père de tout enfant de son épouse,
+  même absent (guerre, prison, émigration) ou séparé ;
+- enfant « naturel » : père non dénommé, ou reconnaissance plus tard (mention en
+  marge, acte de reconnaissance), ou légitimation au mariage de la mère ;
+- adoption, enfant recueilli, élevé par des grands-parents, nom pris d'un
+  beau-père ;
+- déclarant qui n'est pas le père (sage-femme, médecin, voisin).
+
+Noter le type de filiation lu ; vérifier la cohérence des dates (conception et
+mariage, absence du mari) ; ne pas « corriger » un père sans acte, poser une
+question. Le père légal reste le père dans l'arbre ; un doute biologique va dans
+les notes et ne se confirme que par un acte ou l'ADN. L'ADN confirme ou contredit
+une branche, il ne remplace pas un acte.
+
+## 7. L'histoire des lieux et des vies
+
+- Chercher l'histoire des villages et des dates (siège, guerre, épidémie,
+  Révolution) : elle explique un décès groupé, un déménagement, un mariage tardif.
+  La noter dans `anecdotes` de la personne, avec sa source, et dans `lieux.md`.
+  Écrire « à cette date, dans ce village… », jamais « il a vu… ».
+- Un événement historique n'entre dans une anecdote que si un acte place la
+  personne à cet endroit à ce moment.
+- **Causes de décès et mentions inhabituelles** : recopier la cause quand elle est
+  écrite (« mort en couches », « noyé », « tué à l'ennemi ») dans `deces.note` et la
+  transcription ; noter enfant trouvé, déclarant qui n'est pas le père, hospice,
+  métier surprenant, signature, rature. Lire les dates entre elles : une mère morte
+  dans la semaine d'une naissance, plusieurs décès d'une maison en quelques jours.
+  Le noter comme une lecture (« morte six jours après la naissance de … : sans
+  doute des suites de l'accouchement »), jamais comme un fait. Contrôle après
+  chaque import : décès des mères et naissances des enfants, décès d'enfants de
+  moins d'un an.
+- **Noblesse et notables** : relever tout parrain ou témoin qualifié (« écuyer »,
+  « seigneur de », « messire », curé, notaire, officier, bourgeois) ; ne jamais
+  déduire une ascendance noble d'un nom de famille.
+
+## 8. Papiers de famille, récits, imports
+
+### Papiers de famille et récits
+
+Pour les générations récentes, il n'y a pas de registre en ligne : les papiers de
+la personne sont la meilleure source. Quand elle dépose un document (livret de
+famille, faire-part, image pieuse, arbre dessiné, carnet) ou raconte un souvenir :
+
+1. **Lire tout le document** et en sortir chaque fait : qui, quoi, quand, où, et la
+   phrase exacte. Ne rien interpréter à ce stade.
+2. **Créer une source** (`s-papier-<sujet>-<date>`) : titre, détail (qui l'a, quand
+   il a été photographié), transcription intégrale. L'image va dans `actes/`
+   seulement si la personne est d'accord (papiers de vivants). Un récit oral devient
+   une source `s-recit-<prénom>-<date>` avec ses mots.
+3. **Rapprocher chaque personne de l'arbre** : déjà présente (même nom, prénom,
+   dates à un an près) → ajouter la source et noter les écarts ; absente → piste.
+4. **Noter avec la grille** : un livret de famille est une preuve directe (copie
+   d'état civil) ; un faire-part ou un arbre dessiné, une preuve indirecte
+   (fiabilité `famille`) ; un récit reste `famille` ou `tradition` tant qu'aucun
+   acte ne le confirme. Certitude de départ : livret 90, faire-part 75, arbre
+   dessiné ou récit 60.
+5. **Lister ce qui manque** et en faire des questions précises pour la personne qui
+   a fourni le papier, plutôt que de deviner.
+6. **Chercher l'acte** qui confirme chaque nouveau fait.
+
+Ne reprendre que les faits de famille : jamais d'adresse, de montant ni rien d'une
+succession. Pièces d'identité : état civil seulement (voir `SKILL.md`).
+
+### Arbre d'un proche ou d'un autre chercheur
+
+Un arbre fait par un proche peut être juste à plus de 90 % ; ses écarts viennent
+souvent de dates de déclaration prises pour des dates de naissance ou de décès, et
+de prénoms inhabituels recopiés tels quels, qu'il ne faut pas « corriger » avant
+d'avoir lu l'acte. Un arbre en ligne peut avoir raison sur une personne et tort
+sur son conjoint : vérifier chaque donnée séparément.
+
+### Importer un export GEDCOM
+
+1. La personne exporte son arbre depuis le site (elle se connecte elle-même) ; si
+   tu l'aides dans le navigateur, lecture seule, une page à la fois. Le fichier
+   arrive parfois dans les Téléchargements quelques minutes après, sans message.
+2. Ranger le fichier dans `import/`, puis `python3 outils/lire_gedcom.py
+   import/<fichier>.ged`. Le rapport classe chaque personne : `deja` (dans
+   l'arbre), `ecart` (une date diffère : en faire une question), `nouveau` (en
+   faire une piste, avec un score). Le script ne touche jamais à `arbre.json`.
+3. Il ne compare qu'aux personnes, pas aux pistes : chercher ensuite chaque
+   « nouveau » parmi les pistes (orthographes voisines) avant de conclure.
+4. Ensuite seulement, le navigateur, pour ce que l'export n'a pas (documents cités).
+   Pas d'aspiration en masse ; ne pas recliquer sur les pages d'abonnement.
+
+### Exporter
+
+`python3 outils/exporter_gedcom.py` (personnes seules, `partage/arbre.ged`) ou avec
+`--pistes` (chaque piste marquée « PISTE » dans sa note) ; `--seuil=85` pour ne
+garder que les pistes solides. Proposer l'export sans les vivants s'ils ne doivent
+pas sortir. Voir aussi `site.md` (bouton « Télécharger »).
+
+## 9. Témoignages de la famille
+
+Un souvenir déposé sur le site ou raconté mêle souvent plusieurs personnes et
+histoires. Pour chaque fait : qui, quoi, quand, et son niveau (vérifié sur
+papier, vécu, raconté par qui, histoire de famille, légende). Le ranger dans la
+bonne fiche, en anecdote ou note datée, avec qui le dit et comment il le sait
+(exemple inventé : « selon Bernadette Morvan, histoire de famille transmise ; doute
+sur la date »), avec une source `s-temoignage-<clé>`. Une légende reste
+`tradition`, même jolie. Un témoignage ouvre une piste ou une question, jamais une
+validation.
+
+## 10. Réglementation
+
+- **Délais** (Code du patrimoine) : naissances et mariages librement communicables
+  75 ans après la clôture du registre ; décès tout de suite. Avant, seuls la
+  personne, ses ascendants, descendants et conjoint obtiennent la copie intégrale.
+- **Publication** (CNIL) : ne pas publier de données sur des vivants sans leur
+  accord ; les arbres publics masquent les vivants pour cette raison.
+- Dans cet arbre, la place des vivants est le choix de la personne, posé à la
+  première séance (`famille.json` → `vivants`). La réglementation sert surtout à
+  savoir ce qui est en ligne et ce qui se demande en mairie.

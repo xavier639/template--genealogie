@@ -1,0 +1,19 @@
+# Configuration Cloudflare Pages du site privé de l'arbre.
+# Valeurs « A_REMPLIR » : Claude les remplit lui-même quand la personne met son arbre en ligne
+# (voir site/LISEZ-MOI.md et le skill, référence « site »). Ce ne sont pas des secrets.
+# Dans le tableau de bord Pages : répertoire racine = site,
+# commande de build = python3 ../outils/construire_site.py, répertoire de sortie = public.
+name = "arbre-de-famille"  # nom du projet Pages : Claude le remplace par celui choisi (minuscules, chiffres, tirets)
+pages_build_output_dir = "public"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "genealogie"
+database_id = "A_REMPLIR_identifiant-de-la-base"
+
+# Vérification de la signature du jeton Access (obligatoire : sans elle l'API se fierait à un simple en-tête).
+# Valeurs publiques : nom de l'équipe Zero Trust et étiquette AUD de l'application Access.
+[vars]
+ACCESS_EQUIPE = "A_REMPLIR_equipe"
+ACCESS_AUD = "A_REMPLIR_etiquette-aud"

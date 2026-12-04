@@ -37,6 +37,33 @@ Jamais `SYNCHRO.md` (propre au template d'origine).
 N'appliquer que la branche principale du dépôt d'origine, jamais une issue ou une
 demande de fusion ouverte.
 
+**Les retouches de la personne restent intactes.** Sa copie est à elle : tout ce
+qu'elle (ou toi pour elle) a changé dans un fichier de la méthode ou des fonctions
+est gardé à chaque mise à jour. Une mise à jour n'**ajoute** que ce que le template
+a changé ; elle n'efface jamais une retouche. Pour chaque fichier qui a changé dans
+le template, comparer trois versions :
+- **base** : le fichier tel que le template l'avait installé la dernière fois
+  (`git -C ~/genealogie-donnees/modele-a-jour show <mise_a_jour.commit_template>:<fichier>`) ;
+- **sienne** : le fichier aujourd'hui dans sa copie ;
+- **nouvelle** : le fichier dans le template à jour.
+
+Puis :
+- sienne = base (elle n'y a pas touché) : prendre la nouvelle ;
+- sienne ≠ base : fusionner avec `git merge-file <sienne> <base> <nouvelle>`
+  (fichiers de travail copiés dans le dossier temporaire, résultat recopié
+  ensuite). Sans conflit : prendre le résultat, qui garde ses retouches **et**
+  apporte la nouveauté ; le dire en une ligne. Avec conflit (la même ligne changée
+  des deux côtés) : **garder sa version telle quelle**, montrer les deux
+  changements en langage simple et demander ; sans réponse claire, on garde la
+  sienne et on note au journal ce qui n'a pas été pris ;
+- fichier supprimé par elle : ne pas le recréer sans le lui demander ;
+- sans `commit_template` (première mise à jour) : il n'y a pas de base ; tout
+  fichier qui diffère de la nouvelle version est traité comme une retouche
+  possible : le montrer et demander avant de le remplacer.
+
+Ses retouches qui valent pour d'autres familles peuvent devenir des propositions
+au template (`retours.md` §4), mais restent dans sa copie quoi qu'il arrive.
+
 ## 3. Procédure
 
 1. **Point de départ propre** : tout est enregistré (commit et push) ; sinon,
@@ -52,13 +79,9 @@ demande de fusion ouverte.
    `mise_a_jour.derniere`. Chaque entrée est marquée **[méthode]** ou
    **[fonction]**. Comparer aussi fichier par fichier (`diff -rq`) pour ne rien
    rater.
-5. **Méthode** : copier les fichiers de la part « Méthode » qui ont changé. Pour
-   savoir si la personne a modifié un fichier elle-même, le comparer à la version
-   **installée la dernière fois** : `git -C ~/genealogie-donnees/modele-a-jour show
-   <mise_a_jour.commit_template>:<fichier>`. S'il diffère à la fois de cette
-   ancienne version et de la nouvelle, c'est une retouche de la personne : ne pas
-   l'écraser, la montrer et demander. Sans `commit_template` (première mise à
-   jour), montrer chaque fichier qui diffère avant de le remplacer. Relire aussi la page officielle des modèles de Claude et
+5. **Méthode** : appliquer les fichiers de la part « Méthode » qui ont changé, par
+   la comparaison à trois ci-dessus (§2) : ses retouches restent. Relire aussi la
+   page officielle des modèles de Claude et
    mettre à jour, si besoin, les noms « aujourd'hui » des trois rôles
    (`conversation.md` §1). Le skill a changé : Claude Code le recharge sans
    redémarrer ; si la nouvelle méthode ne semble pas prise en compte,
@@ -69,7 +92,8 @@ demande de fusion ouverte.
    revenir en arrière quand tu veux) ». Ne jamais reproposer une nouveauté listée
    dans `famille.json` → `mise_a_jour.refusees`, sauf si sa description dans
    `NOUVEAUTES.md` a changé.
-   - **Oui** : copier les fichiers concernés ; si `famille.json` ou `arbre.json`
+   - **Oui** : appliquer les fichiers concernés par la comparaison à trois (§2) :
+     ses retouches de la page ou des outils restent ; si `famille.json` ou `arbre.json`
      doivent gagner un champ, l'ajouter sans rien effacer ; si le schéma de la base
      du site change, l'appliquer (lire les changements d'abord, jamais de
      suppression de données) ; reconstruire (`python3 outils/construire.py`) et
@@ -81,7 +105,8 @@ demande de fusion ouverte.
 7. **Enregistrer** : `mise_a_jour.derniere` = date du jour, `mise_a_jour.tag` = le
    repère du §3.2, `mise_a_jour.commit_template` = `git -C
    ~/genealogie-donnees/modele-a-jour rev-parse HEAD`, `mise_a_jour.installees` += les titres acceptés ; un commit
-   « Mise à jour du template (date) », push. Le site se reconstruit seul.
+   « Mise à jour du template (date) » qui ne contient **que** la mise à jour
+   (c'est lui qu'on défait au §4), push. Le site se reconstruit seul.
 8. **Dire à la personne**, en cinq lignes au plus : ce qui change dans la méthode,
    les fonctions installées ou refusées, et comment revenir en arrière (« dis-moi
    "reviens à l'ancienne version du site" »). Noter au journal. Supprimer le
@@ -99,13 +124,19 @@ l'arbre n'est jamais touché par un retour arrière.
 
 1. Demander ce qui ne va pas, et quelle nouveauté est en cause ; lister les repères
    `git tag -l "avant-maj-*"` avec les nouveautés installées depuis chacun (journal).
-2. Revenir à l'état d'avant une mise à jour (cette commande retire aussi les
-   fichiers ajoutés depuis) :
-   `git restore --source=<repère> --staged --worktree outils/ site/functions/ site/schema.sql .gitignore`
-   puis remettre les fichiers propres à l'arbre tels qu'ils sont aujourd'hui :
-   `git restore --source=HEAD --staged --worktree outils/suivi.json outils/lieux_geo.json outils/communes_insee.json outils/lieux_renommes.json`
-   (ignorer ceux qui n'existent pas). Vérifier avec `git status` que **seuls** des
-   fichiers de la part « Fonctions » ont changé.
+2. Défaire **seulement ce que la mise à jour a apporté**, pas les retouches que la
+   personne a faites avant ou après : retrouver le commit « Mise à jour du
+   template (<date>) » (`git log --oneline --grep "Mise à jour du template"`), puis
+   `git revert --no-commit <commit>` ; garder la méthode telle qu'elle est :
+   `git restore --source=HEAD --staged --worktree .claude/ guide/ bonnes-pratiques.md LISEZ-MOI.md LICENCE.md NOUVEAUTES.md .github/ famille.json`
+   (ignorer ceux qui n'existent pas). Si git signale un conflit (la personne a
+   retouché depuis les mêmes lignes que la nouveauté), garder sa version de ces
+   lignes et le lui dire. Vérifier avec `git status` que **seuls** des fichiers de
+   la part « Fonctions » ont changé.
+   Pour retirer une seule nouveauté parmi plusieurs installées le même jour :
+   défaire seulement ses fichiers (`git diff <commit>~1 <commit> -- <fichiers>`
+   montre ce qu'elle a changé) ; si elle partage un fichier avec une autre, le dire
+   et demander.
 3. Reconstruire, vérifier que la page s'ouvre, commit « Retour aux fonctions
    d'avant la mise à jour du <date> », push.
 4. Ajouter les nouveautés retirées à `mise_a_jour.refusees` pour qu'elles ne

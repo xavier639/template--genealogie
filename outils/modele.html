@@ -1437,7 +1437,47 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     FAM_CACHE.set(id, f);
     return f;
   }
-  function familleProp(x) { return x ? familleDe(x.pour) : ""; }
+  function familleProp(x) { return x ? familleArbre(x.pour) : ""; }
+  // Personne au centre autre que la personne de départ : ses quatre lignées (une par grand-parent)
+  // prennent les quatre couleurs, pour lire l'arbre de n'importe qui comme celui de départ.
+  var CLASSES_4 = ["f-1", "f-2", "f-3", "f-4"], QUATRE = { r: null, gp: [], anc: [] };
+  function parentDe(id, role) {
+    var p = P.get(id); if (p && p[role] && (P.has(p[role]) || PR.has(p[role]))) return p[role];
+    var x = PROPS.filter(function (y) { return y.pour === id && y.role === role; })[0];
+    return x ? x.id : null;
+  }
+  function quatreLignees(r) {
+    if (QUATRE.r === r) return QUATRE;
+    var pe = parentDe(r, "pere"), me = parentDe(r, "mere");
+    var gp = [pe && parentDe(pe, "pere"), pe && parentDe(pe, "mere"), me && parentDe(me, "pere"), me && parentDe(me, "mere")];
+    QUATRE = { r: r, pe: pe, me: me, gp: gp, anc: gp.map(function (g) { return g ? montee(g) : new Map(); }) };
+    return QUATRE;
+  }
+  function vueDeDepart() { return racine === DEPART && FAMS.length > 0; }
+  function familleArbre(id) {
+    if (!id) return "";
+    if (vueDeDepart()) return familleDe(id);   // vue de départ : les familles de famille.json, alliés compris
+    var q = quatreLignees(racine);
+    for (var i = 0; i < 4; i++) if (q.anc[i].has(id)) return CLASSES_4[i];
+    return "";
+  }
+  // Légende des couleurs, recalculée pour la personne au centre.
+  function legendeFamilles() {
+    var h;
+    if (vueDeDepart()) {
+      h = FAMS.map(function (f, k) {
+        return '<span><i class="pastille" style="background:var(--f-' + (k + 1) + ')"></i><b style="color:var(--f-' + (k + 1) + '-t)">' + esc(f.nom || "Famille " + (k + 1)) + "</b></span>";
+      }).join("");
+    } else {
+      var q = quatreLignees(racine), nomDe = function (i) { var x = P.get(i) || (PR.get(i) || {}).personne; return x ? String(x.nom || "").replace(/\s*\[[^\]]*\]/g, "") : ""; };
+      var cote = function (par, a, b) {
+        var l = [a, b].map(function (k) { return q.gp[k] ? '<span><i class="pastille" style="background:var(--' + CLASSES_4[k] + ')"></i><b style="color:var(--' + CLASSES_4[k] + '-t)">' + esc(nomDe(q.gp[k])) + "</b></span>" : ""; }).join("");
+        return l ? "Côté " + esc(prenom(P.get(par) || (PR.get(par) || {}).personne || {}) || "parent") + " : " + l : "";
+      };
+      h = [cote(q.pe, 0, 1), cote(q.me, 2, 3)].filter(Boolean).join(" · ") || "Pas encore de grands-parents connus : pas de couleurs de lignée.";
+    }
+    document.querySelectorAll("[data-legende-familles]").forEach(function (el) { el.innerHTML = h; el.parentNode.hidden = false; });
+  }
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function annee(d) { return d && d.date ? d.date.slice(0, 4) : ""; }
@@ -1755,7 +1795,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
       : p.profession ? '<span class="metier" title="' + esc(p.profession) + '">' + esc(metierCourt(p)) + "</span>" : "";
     return carte({
       pe: p, id: p.id, st: st, plus: plus, sous: sous, sosa: so, certitude: p.certitude, etat: FIAB[p.fiabilite] || "",
-      cls: "boite " + esc(p.fiabilite) + " " + esc(p.branche) + " " + familleDe(p.id) + (v === "valide" ? " validee" : v === "invalide" ? " contestee" : "") + (p.id === choisi ? " sel" : ""),
+      cls: "boite " + esc(p.fiabilite) + " " + esc(p.branche) + " " + familleArbre(p.id) + (v === "valide" ? " validee" : v === "invalide" ? " contestee" : "") + (p.id === choisi ? " sel" : ""),
       attrs: (k ? ' data-k="' + k + '"' : "") + (plus ? ' data-plus="1"' : ""),
       label: nomTexte(p) + insignesLabel(p) + (p.profession ? ", " + metierCourt(p) : "") + ", certitude " + p.certitude + " %" + (aAnecdote(p) ? ", avec une anecdote" : "") + (v === "valide" ? ", validé" : v === "invalide" ? ", contesté" : "")
     });
@@ -2038,7 +2078,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
       var cls, lignes, lab, id, o = "";
       if (s.p) {
         var v = verdictDe(s.p.id);
-        cls = "seg " + s.p.branche + " " + familleDe(s.p.id) + " " + s.p.fiabilite + (v === "valide" ? " validee" : v === "invalide" ? " contestee" : "") + (s.p.id === choisi ? " sel" : "");
+        cls = "seg " + s.p.branche + " " + familleArbre(s.p.id) + " " + s.p.fiabilite + (v === "valide" ? " validee" : v === "invalide" ? " contestee" : "") + (s.p.id === choisi ? " sel" : "");
         o = (0.08 + 0.34 * s.p.certitude / 100).toFixed(2);
         lignes = [{ t: prenom(s.p) }, { t: (s.p.nom || "").toUpperCase() + insignesTexte(s.p), c: "nf" }, { t: vie(s.p), c: "an" }];
         lab = nomTexte(s.p) + insignesLabel(s.p) + ", " + (vie(s.p) || "dates à trouver") + (s.p.profession ? ", " + metierCourt(s.p) : "") + ", certitude " + s.p.certitude + " %" + (aAnecdote(s.p) ? ", avec une anecdote" : "") + (v === "valide" ? ", validé" : v === "invalide" ? ", contesté" : "");
@@ -2084,7 +2124,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     if (mode === "eventail") dessinerEventail(); else dessinerBranches();
     if (cle) { var f = toile.querySelector(cle); if (f) f.focus({ preventScroll: true }); }
     dessinerReglette(); appliquer();
-    dessinerRacines(); marquerHeros(); marquerLigne();
+    dessinerRacines(); marquerHeros(); marquerLigne(); legendeFamilles();
   }
 
   // ---------- Se déplacer et zoomer ----------
@@ -4855,12 +4895,6 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
   // ---------- Démarrage ----------
   document.getElementById("titre").textContent = D.titre || "Arbre de famille";
   document.title = D.titre || "Arbre de famille";
-  Array.prototype.forEach.call(document.querySelectorAll("[data-legende-familles]"), function (el) {
-    el.innerHTML = FAMS.map(function (f, k) {
-      return '<span><i class="pastille" style="background:var(--f-' + (k + 1) + ')"></i><b style="color:var(--f-' + (k + 1) + '-t)">' + esc(f.nom || "Famille " + (k + 1)) + "</b></span>";
-    }).join("");
-    if (!FAMS.length) el.parentNode.hidden = true;
-  });
   document.body.classList.add("sur-arbre"); majReglages();
   majCompte(); dessinerListe(); dessinerValider(); dessinerQuestions(); choisir(DEPART, true);
   montrer("arbre");

@@ -157,11 +157,26 @@ devient une carte « Message à … ».
   `/api/piece/<id>`. `python3 outils/pieces.py` les liste avec la fiche visée ;
   `python3 outils/pieces.py <id>` en écrit une dans `recherches/pieces/`. Une photo
   d'acte reçue va ensuite dans `actes/` (via `outils/reduire.py`) avec sa source.
-- **Photos** : chacune a une `description` (qui est qui, de gauche à droite, où,
-  quand). Si l'identification n'est pas sûre, ajouter une question (`a_qui` = la
-  personne qui a envoyé la photo, `personnes` = les fiches). Une fois établi,
-  recadrer le visage pour le portrait de la fiche et garder la photo entière comme
-  source (`s-photo-<clé>`, avec la description et qui l'a donnée).
+- **Photos : tout va sur la fiche, sans attendre.** À chaque séance,
+  `python3 outils/pieces.py`, puis ouvrir **chaque** pièce qui contient une photo de
+  personne, y compris dans un PDF (carte d'identité, livret, carton de souvenir :
+  `sips -s format png x.pdf --out x.png` sur Mac pour la voir). Celui qui dépose ne
+  sait pas que la page ne montre pas un PDF comme une image : c'est à toi d'en
+  tirer la photo.
+  1. Mettre la photo sur la fiche où elle a été déposée, même si on ne sait pas qui
+     est dessus : visage recadré en **portrait**
+     (`actes/famille-…/portrait_<Prénom>_<Nom>[_<année>].jpg`, rapport ~0,88, sans
+     tampons) si la personne est sûre ; sinon la photo entière dans `photo.autres`,
+     légende « Personne(s) non identifiée(s) : question posée à <prénom> ». Ne
+     verser dans `actes/` que la photo ou le visage, jamais une pièce d'identité
+     entière (adresse, signature).
+  2. Ajouter une question à la personne qui l'a déposée (`a_qui` = son libellé
+     habituel, `personnes` = la fiche, `statut` « ouverte ») : « Peux-tu décrire
+     la photo que tu as mise sur la fiche de X : qui est dessus (de gauche à
+     droite), où, quand, à quelle occasion ? »
+  3. À la réponse : corriger la légende, déplacer le visage en portrait sur la
+     bonne fiche, ajouter la source `s-photo-<clé>` (description et donateur),
+     clore la question.
 - **Voix** : l'audio reste tel quel. La transcription est une option avancée
   (`outils/avance/transcrire.py`, transcription en local ; installation à la
   demande de la personne). Elle écrit la collection `transcriptions` et

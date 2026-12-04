@@ -22,6 +22,15 @@ d'erreur s'il y en a un. Il vaut mieux un message copié qu'un résumé.
 > **Rien n'est perdu** : avant de te le demander, Claude a noté dans son journal où
 > vous en étiez.
 
+> **Aide le template à s'améliorer**
+>
+> Chaque fois que tu bloques, hésites ou ne comprends pas une phrase de ce guide,
+> Claude le note dans `retours-template.md` (sans aucun nom de ta famille). Avec
+> ton accord, il l'envoie au créateur du template : c'est une « issue » sur la page
+> GitHub du template (onglet *Issues* → *New issue*). Tu peux aussi le faire
+> toi-même. Le créateur lit ces retours chaque mois et corrige le guide pour tout
+> le monde. Phrase à dire : « envoie mes retours ».
+
 Les demandes de permission de Claude Code (« Do you trust the files in this
 folder? », Yes / No) sont expliquées dans l'encadré « Quand Claude Code te demande
 la permission » de l'[étape 2](02-installer-claude.md).

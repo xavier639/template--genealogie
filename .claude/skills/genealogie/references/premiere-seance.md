@@ -8,6 +8,13 @@ parents, et sait ce qui vient ensuite.
 Si `moi.json` existe déjà, ne redemande pas ce qu'il contient : reprends là où la
 première séance s'est arrêtée (voir `journal.md`).
 
+Pendant toute la première séance (et l'installation), noter dans
+`retours-template.md` chaque endroit où la personne bloque, hésite ou ne comprend
+pas une phrase, et chaque consigne qui t'a fait hésiter (`retours.md` §2). En fin
+de séance, poser la question de l'envoi au créateur du template (`retours.md` §3) ;
+à la première mise à jour, initialiser `famille.json` → `mise_a_jour.derniere` à la
+date du jour (la copie vient d'être faite, elle est à jour).
+
 ## Accueil
 
 Une ou deux phrases, pas plus : « Bonjour ! On va commencer ton arbre ensemble.

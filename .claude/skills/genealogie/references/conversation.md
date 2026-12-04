@@ -60,6 +60,16 @@ continuer, pour des tâches simples ; jamais pour lire et saisir un acte.
 - **Un agent interrompu se reprend** (en lui renvoyant un message) au lieu d'être
   relancé de zéro.
 - Préférer lire soi-même les vues ciblées (tables, actes repérés).
+- **Un agent qui « lit vite » et conclut « rien » n'a rien prouvé.** Les images
+  quittent sa mémoire au bout de quelques appels : un agent à qui l'on donne des
+  centaines de vues s'arrête souvent après une vingtaine sans le dire. Lui demander
+  d'écrire ce qu'il lit après chaque zoom (une ou deux vues par appel, moitié gauche
+  puis moitié droite), et de **lister les vues vraiment lues** ; ne compter comme
+  « vu » que ce qui est dans cette liste. Au-delà de ~25 vues, découper en plusieurs
+  agents successifs.
+- Avec l'outil de captures d'écran, attendre au moins une seconde après chaque
+  navigation : sinon l'image affichée peut être celle de la vue précédente. La
+  capture ne marche que sur l'onglet actif de la fenêtre.
 
 ## 3. Surveiller le remplissage de la conversation
 

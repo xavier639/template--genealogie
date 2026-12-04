@@ -48,7 +48,10 @@ au lieu de `python3`, et les chemins `~/genealogie-donnees/` deviennent
 | « installe ce qu'il faut pour piloter mon navigateur, et montre-moi que ça marche » | `references/installation.md` |
 | « reprends l'installation » | `references/installation.md`, partie « Après le redémarrage » |
 | « mets mon arbre en ligne » | `references/site.md`, partie « Mettre l'arbre en ligne » |
-| « mets à jour la méthode » | `references/mise-a-jour.md` |
+| « mets à jour la méthode » | `references/mise-a-jour.md` (elle se fait aussi d'elle-même une fois par mois) |
+| « reviens à l'ancienne version du site » | `references/mise-a-jour.md` §4 |
+| « ça coince », une étape bloque, une phrase n'est pas claire | aider d'abord, puis noter : `references/retours.md` |
+| « envoie mes retours » / « propose mon amélioration au template » | `references/retours.md` §3 et §4 |
 | « branche ma boîte mail » | `references/courriers.md`, partie « Boîte branchée » |
 | « fais-moi un export de mon arbre (sans les vivants) » | `python3 outils/exporter_gedcom.py` (avec `--sans-vivants` si demandé) ; dire où est le fichier (`partage/`) et qu'il ne contient pas les images |
 | « installe la transcription des voix » | `outils/avance/transcrire.py` (lire sa notice : installation de Whisper hors du dossier) |
@@ -58,6 +61,8 @@ que soit la phrase.
 
 ## Déroulé d'une séance (« reprends mon arbre »)
 
+0. **Mise à jour mensuelle** : si `famille.json` → `mise_a_jour.derniere` manque
+   ou date de plus de 30 jours, la faire d'abord (`references/mise-a-jour.md`).
 1. **Relire le contexte.** `CLAUDE.md`, `moi.json`, `famille.json`, puis la fin de
    `journal.md` : le dernier point de reprise, ce qui a échoué, ce qui reste. Ne
    refais pas une recherche déjà notée négative sans raison nouvelle.
@@ -98,7 +103,15 @@ que soit la phrase.
    le point de reprise (`references/conversation.md`).
 10. **En fin de séance** : point de reprise au journal, page reconstruite,
     enregistrement, et une phrase sur ce qui a avancé et ce qui vient ensuite.
-    Ajouter les leçons réutilisables dans `references/lecons.md`.
+    Ajouter les leçons réutilisables dans `references/lecons.md`. Envoyer les
+    retours en attente de `retours-template.md` (`references/retours.md` §3) et,
+    si une leçon ou une amélioration vaut pour d'autres familles, proposer de la
+    partager (§4).
+
+**Pendant toute séance** : chaque fois que la personne ou toi bloquez, hésitez ou
+ne comprenez pas une phrase (du guide, du skill, d'un de tes messages), l'écrire
+aussitôt dans `retours-template.md` (`references/retours.md` §2), sans donnée de
+famille.
 
 ## Règles de vérité
 
@@ -321,7 +334,9 @@ l'abonnement. Tableau, mise à jour des noms et garde-fous :
 | `references/courriers.md` | écrire à une mairie ou aux archives, suivre une réponse, brancher la boîte mail |
 | `references/installation.md` | navigateur piloté, GitHub, fichier Insee, redémarrage, pannes |
 | `references/conversation.md` | choix du modèle, agents, conversation qui s'allonge, redémarrage |
-| `references/mise-a-jour.md` | « mets à jour la méthode » |
+| `references/mise-a-jour.md` | « mets à jour la méthode », mise à jour mensuelle, retour à l'ancienne version du site |
+| `references/retours.md` | une étape bloque, une phrase pas claire, envoyer les retours, proposer une amélioration au template |
+| `references/pays-etrangers.md` | un ancêtre né hors de France : sources, sites, pièges, demande d'acte par pays |
 | `references/lecons.md` | à relire avant une recherche dans un service déjà visité ; à compléter après chaque séance |
 | `bonnes-pratiques.md` (racine) | standards des professionnels, déontologie, sources |
 

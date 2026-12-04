@@ -29,6 +29,16 @@ Règles communes à tous les sites :
 - **Visionneuses à `data-visionneuse-url`** (Paris, Maine-et-Loire…) : chaque ligne
   de résultat porte un lien JSON qui donne les adresses des vues.
 
+## 02 Aisne
+
+- Images IIIF ouvertes directement :
+  `/iiif/FRAD002_EC/FRAD002_<film>/FRAD002_<film>_<nnnn>.jpg/full/1600,/0/default.jpg`
+  (ou `pct:x,y,l,h` à la place de `full` pour recadrer).
+- Fin d'Ancien Régime : beaucoup de curés ont ajouté à la fin de chaque année un
+  **index alphabétique** (naissances, mariages, puis décès à part) avec numéro et
+  date. Afficher les vignettes du registre, repérer les pages en colonnes, lire
+  l'index, puis aller à l'acte.
+
 ## 12 Aveyron
 
 Recensements à partir de 1876 seulement (`/archive/recherche/rencensement/n:127`,
@@ -202,11 +212,28 @@ numéro de vue dans l'adresse de l'image en cache ; registres anciens (`EDT…`)
 image produite à la demande, passer par la visionneuse. Registres où naissances,
 mariages et décès sont mêlés dans l'ordre des dates : un acte peut commencer en bas
 d'une vue et finir sur la suivante.
+Beaucoup de petites communes ont une **table à la fin de chaque année** : quand la
+commune du mariage est inconnue, remonter année par année depuis le premier enfant.
+L'identifiant de visionneuse du registre de la décennie précédente est souvent
+celui-ci moins 1, et les registres paroissiaux d'une commune sont souvent à l'id du
+premier registre d'état civil moins 1.
 
 ## 61 Orne
 
 Le site a déjà été fermé plusieurs mois pour travaux : vérifier qu'il est ouvert
 avant de prévoir une recherche.
+
+## 70 Haute-Saône
+
+- Fonds « Etat civil 1792 1872 » (`/archive/fonds/FRAD070_Etatcivil17921872/view:33097`),
+  cliquer la commune, puis lire les arks dans le HTML (titre « COMMUNE 1813/1822 »
+  suivi de son ark).
+- Les registres de 1792-1822 commencent souvent par la **table décennale** (vues
+  2-12) et chaque année finit par une **table annuelle** : deux raccourcis avant de
+  feuilleter. Le premier registre « 1792-1802 » peut commencer par le registre
+  paroissial de 1792.
+- Registres matricules (« Soldats ») : bon second acte pour un homme né après
+  1850 (date et lieu de naissance, noms des parents).
 
 ## 72 Sarthe
 
@@ -272,6 +299,20 @@ téléchargement direct.
   particule : chercher aux deux lettres.
 - Dans certaines communes, chaque décennie de la table décennale commence par les
   mariages.
+- **Sans visionneuse** : dans une page du site, `fetch(<adresse visionneuse-infos>)`
+  donne `medias[0].sources[i].src` = `/_recherche-images/show/<n>/image/<id>/<vue>` ;
+  cette adresse renvoie le JPEG (dans la page seulement : session requise), et
+  `…/<vue>/pct:x,y,l,h/1500,/0/default.jpg` le recadre. On compose ses planches
+  (4 vues par écran) puis on zoome.
+- **Ancien Régime : chercher le double du greffe.** Pour les mêmes années, il y a
+  souvent une collection communale et une copie du greffe, avec des numéros voisins.
+  Si une vue est illisible (taches, encre qui traverse), ouvrir la même date dans
+  l'autre collection avant d'abandonner.
+- Chercher aussi, dans la liste des registres de la commune, une « collection
+  communale » couvrant toute la période (« 1606-1792 », quelques dizaines de vues) :
+  c'est parfois un **répertoire annuel des noms**.
+- Pour repérer les bornes d'un registre : chercher la dernière vue qui répond, puis
+  lire la date en tête des première, médiane et dernière vues.
 
 ## 88 Vosges
 
@@ -320,6 +361,17 @@ sauter à une vue ; la table décennale (`4 E …`) donne date et graphie en une
   d'acte à partir de la vue (n° ≈ actes par vue × (vue − 1re vue de l'année) + 1),
   puis ajuster.
 - Lien d'une source : `/data/images/…/0_NNNN`.
+- L'index « Analyses d'actes » des mariages après ~1850 donne souvent les **quatre
+  grands-parents** des époux : le mariage d'un petit-enfant sert de second acte pour
+  une génération entière. Les boutons « Consulter » ouvrent un onglet : remplacer
+  d'abord `window.open` par une fonction qui garde l'adresse, cliquer, puis naviguer
+  vers les adresses `/fr/search/genealogie/<id>` gardées.
+- Un décès survenu dans une autre commune est **recopié** dans le registre de la
+  commune de domicile (acte de transcription) : la table de celle-ci le liste.
+- Le titre d'un registre peut être faux (une paroisse voisine sous le nom d'une
+  autre) : lire l'en-tête des premières pages.
+- Dans les tables et actes de décès, beaucoup d'enfants homonymes : lire l'âge
+  avant tout le reste.
 
 ## Annuaire de tous les départements
 

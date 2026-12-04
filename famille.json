@@ -5,11 +5,22 @@
  "depart": null,
  "raccourcis": [],
  "familles": [],
- "libelles_branches": {"paternelle": "Côté paternel", "maternelle": "Côté maternel", "conjoint": "Côté du conjoint"},
+ "libelles_branches": {
+  "paternelle": "Côté paternel",
+  "maternelle": "Côté maternel",
+  "conjoint": "Côté du conjoint"
+ },
  "ordre_questions": [],
  "familles_demarches": [],
  "mail_reponses": "",
  "copie_courriers": [],
  "vivants": "inclus",
- "messagerie": "bouton"
+ "messagerie": "bouton",
+ "mise_a_jour": {
+  "derniere": null,
+  "tag": null,
+  "installees": [],
+  "refusees": []
+ },
+ "retours_template": "demander"
 }

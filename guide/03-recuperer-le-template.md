@@ -8,11 +8,11 @@ Le template est un dossier tout prêt : la méthode de Claude, la page de l'arbr
 outils. Tu vas en faire **ta copie privée** sur GitHub, puis la faire venir sur ton
 ordinateur.
 
-## A. Ton compte GitHub et l'accès au template
+## A. Ton compte GitHub
 
-Si tu lis ce guide sur GitHub, c'est déjà fait : tu as un compte et tu as accepté
-l'invitation au template. Sinon, suis l'« Étape 0 » du fichier
-[LISEZ-MOI](../LISEZ-MOI.md), puis reviens ici.
+Le template est public : pas besoin d'invitation. Il te faut seulement un compte
+GitHub gratuit ; si tu n'en as pas encore, suis « Avant l'étape 3 : un compte
+GitHub » dans le fichier [LISEZ-MOI](../LISEZ-MOI.md), puis reviens ici.
 
 GitHub garde des dossiers en lieu sûr, avec l'historique de chaque changement : si
 une séance se passe mal, on peut revenir en arrière. Ta copie y sera **privée** :

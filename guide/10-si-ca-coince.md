@@ -92,10 +92,6 @@ ordinateur sans rien perdre. »
 
 ## GitHub
 
-**L'invitation au template a expiré.**
-Une invitation ne dure que 7 jours. Demande-en une nouvelle à la personne qui t'a
-proposé le template, puis accepte-la dans l'e-mail (« Accept invitation »).
-
 **GitHub me demande un second code (double authentification) et je suis perdu.**
 C'est une protection de ton compte : en plus du mot de passe, un code à usage
 unique. Dans la discussion claude.ai : « GitHub me demande d'activer la double
@@ -107,10 +103,12 @@ pas. »
 faire. » Le plus souvent, ta connexion à GitHub a expiré (tu te reconnectes quand
 Claude te le demande), ou un fichier est trop gros (Claude le réduit).
 
-**J'ai modifié quelque chose sur la page du template au lieu de ma copie.**
-Ne touche plus à rien et préviens la personne qui t'a invité. À dire à Claude :
-« J'ai modifié par erreur le template sur GitHub au lieu de ma copie : aide-moi à voir
-ce que j'ai changé. »
+**J'ai voulu modifier un fichier sur la page du template, et GitHub me parle de
+« fork » ou de « pull request ».**
+Tu n'as rien cassé : seul le créateur peut modifier le template, GitHub te
+proposait d'en faire une copie à toi. Abandonne (bouton « Cancel ») et travaille
+dans ta copie. Si tu as déjà fait une copie par erreur, dis à Claude : « J'ai fait
+par erreur un fork du template : aide-moi à le supprimer. »
 
 ## Le navigateur piloté
 

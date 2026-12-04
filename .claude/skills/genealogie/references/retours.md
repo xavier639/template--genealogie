@@ -64,7 +64,8 @@ date d'un proche, le retirer.
 
 **Comment** (dans cet ordre) :
 1. GitHub connecté (`gh auth status` répond) :
-   `gh issue create --repo <dépôt> --title "<étape> : <résumé>" --body-file <fichier temporaire>`.
+   `gh issue create --repo <dépôt> --title "<étape> : <résumé>" --label retour-onboarding --body-file <fichier temporaire>`
+   (pour une amélioration : `--label amelioration-methode` ou `amelioration-fonction`).
 2. Sinon, navigateur piloté : ouvrir `https://github.com/<dépôt>/issues/new/choose`,
    choisir « Retour : blocage ou phrase pas claire », remplir, envoyer (la personne
    doit être connectée à GitHub ; sinon elle crée un compte gratuit elle-même).

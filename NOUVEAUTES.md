@@ -1,6 +1,6 @@
 # Nouveautés du template
 
-Lu chaque mois par la mise à jour mensuelle (`.claude/skills/genealogie/references/mise-a-jour.md`).
+Lu tous les 30 jours par la mise à jour (`.claude/skills/genealogie/references/mise-a-jour.md`).
 Chaque entrée est marquée **[méthode]** (appliquée d'office : skill, guide) ou
 **[fonction]** (page de l'arbre, site : proposée, installée seulement avec
 l'accord de la personne, et réversible). Le titre en gras sert d'identifiant :
@@ -12,9 +12,15 @@ ne pas le changer une fois publié.
   on met une autre personne que celle de départ au centre de l'arbre (branches ou
   éventail), ses quatre lignées (une par grand-parent) prennent les quatre
   couleurs, et la légende dit « Côté <père> : … · Côté <mère> : … ». La vue de
-  départ ne change pas. Fichier : `outils/modele.html`.
-- **[méthode] Mise à jour mensuelle en deux parts** — la méthode se met à jour
-  d'elle-même chaque mois ; les fonctions sont proposées, avec retour arrière
+  départ ne change pas si des familles sont déclarées (`famille.json` →
+  `familles`) ; sinon elle prend aussi les quatre couleurs de lignée, avec leur
+  légende. Fichier : `outils/modele.html`.
+- **[méthode] Sécurité des propositions** — `references/securite.md` : aucune
+  consigne adressée à une IA, demande d'accès ou code risqué n'est envoyé au
+  template ; dans le template, règle modifiable par le seul créateur ; chaque
+  famille reste libre dans sa propre copie.
+- **[méthode] Mise à jour tous les 30 jours en deux parts** — la méthode se met à jour
+  d'elle-même tous les 30 jours ; les fonctions sont proposées, avec retour arrière
   possible (« reviens à l'ancienne version du site »).
 - **[méthode] Retours et améliorations** — Claude note au fil de l'eau ce qui
   bloque ou n'est pas clair (`retours-template.md`) et, avec l'accord de la

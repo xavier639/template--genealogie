@@ -2,9 +2,9 @@
 
 ## Étape 0 : tu lis ceci sur GitHub
 
-Si tu vois cette page, tu es sur GitHub, dans le template de l'arbre : tu as un compte
-GitHub et tu as accepté l'invitation. **Garde cet onglet ouvert** : tu en auras
-besoin à l'étape 3 du guide.
+Si tu vois cette page, tu es sur GitHub, dans le template de l'arbre. Il est public :
+tout le monde peut le lire, mais seul son créateur peut le modifier. **Garde cet
+onglet ouvert** : tu en auras besoin à l'étape 3 du guide.
 
 Pour lire le guide, clique sur le dossier `guide` dans la liste des fichiers en haut
 de cette page, puis sur `00-sommaire.md`. GitHub affiche ces fichiers mis en forme,
@@ -14,23 +14,16 @@ navigateur.
 Ne modifie rien sur cette page ni dans ses fichiers : à l'étape 3, tu crées **ta
 copie** du template, et c'est le seul endroit où tu travailleras.
 
-### Si on t'a seulement parlé du template
+### Avant l'étape 3 : un compte GitHub
 
-Tu n'as pas encore accès à cette page ? Trois gestes :
-
-1. **Crée un compte GitHub** gratuit sur [github.com](https://github.com). Le site
-   est en anglais. Il t'envoie un code de vérification par e-mail, et te demandera
-   ensuite d'activer la double authentification (un second code à chaque
-   connexion, pour protéger ton compte). La discussion Claude sur
-   [claude.ai](https://claude.ai) peut t'y guider pas à pas.
-2. **Donne ton identifiant GitHub** (ton nom d'utilisateur) à la personne qui t'a
-   proposé le template : elle t'invite.
-3. **Accepte l'invitation** : dans l'e-mail reçu de GitHub, clique sur le bouton
-   « Accept invitation ». Une invitation expire au bout de 7 jours ; si c'est le cas,
-   il suffit d'en redemander une.
+Pour faire ta copie privée (étape 3), il te faut un **compte GitHub** gratuit, sur
+[github.com](https://github.com). Le site est en anglais. Il t'envoie un code de
+vérification par e-mail, et te demandera ensuite d'activer la double
+authentification (un second code à chaque connexion, pour protéger ton compte).
+La discussion Claude sur [claude.ai](https://claude.ai) peut t'y guider pas à pas.
+Pas besoin d'invitation : le template est public.
 
 <!-- capture : la page d'inscription de github.com -->
-<!-- capture : l'e-mail d'invitation de GitHub et le bouton pour accepter -->
 
 ## Ce que c'est
 
@@ -80,7 +73,7 @@ méthode, des outils et du site sans toucher à ton arbre, dis à Claude
 Template conçu par Xavier Sourceau
 ([LinkedIn](https://www.linkedin.com/in/xaviersourceau)), à partir de son propre
 atelier de généalogie. Usage personnel et familial : voir [`LICENCE.md`](LICENCE.md).
-Dépôt d'origine du template (privé, sur invitation) :
+Dépôt d'origine du template (public, modifiable par son seul créateur) :
 https://github.com/xavier639/template--genealogie
 L'aide passe par ce guide et par Claude : il n'y a pas d'assistance individuelle.
 Un blocage, une phrase pas claire, une amélioration à proposer : voir

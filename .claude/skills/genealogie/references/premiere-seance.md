@@ -13,7 +13,10 @@ Pendant toute la première séance (et l'installation), noter dans
 pas une phrase, et chaque consigne qui t'a fait hésiter (`retours.md` §2). En fin
 de séance, poser la question de l'envoi au créateur du template (`retours.md` §3) ;
 à la première mise à jour, initialiser `famille.json` → `mise_a_jour.derniere` à la
-date du jour (la copie vient d'être faite, elle est à jour).
+date du jour (la copie vient d'être faite, elle est à jour) et
+`mise_a_jour.commit_template` au dernier commit du template
+(`gh api repos/<dépôt>/commits/main --jq .sha`, `<dépôt>` dans `LISEZ-MOI.md`,
+section « Auteur ») : c'est la base de la première mise à jour (`mise-a-jour.md` §2).
 
 ## Accueil
 

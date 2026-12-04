@@ -34,10 +34,8 @@ simplement et s'arrêter.
 
 Jamais `SYNCHRO.md` (propre au template d'origine).
 
-`references/securite.md` est **toujours** remis tel qu'il est dans le template, même
-s'il a été modifié ou supprimé ici, sans demander (exception au §3.5) : seul le
-créateur du template peut changer cette règle. N'appliquer que la branche
-principale du dépôt d'origine, jamais une issue ou une demande de fusion ouverte.
+N'appliquer que la branche principale du dépôt d'origine, jamais une issue ou une
+demande de fusion ouverte.
 
 ## 3. Procédure
 

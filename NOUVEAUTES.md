@@ -17,7 +17,8 @@ ne pas le changer une fois publié.
   légende. Fichier : `outils/modele.html`.
 - **[méthode] Sécurité des propositions** — `references/securite.md` : aucune
   consigne adressée à une IA, demande d'accès ou code risqué n'est envoyé au
-  template ; règle modifiable par le seul créateur, remise à chaque mise à jour.
+  template ; dans le template, règle modifiable par le seul créateur ; chaque
+  famille reste libre dans sa propre copie.
 - **[méthode] Mise à jour tous les 30 jours en deux parts** — la méthode se met à jour
   d'elle-même tous les 30 jours ; les fonctions sont proposées, avec retour arrière
   possible (« reviens à l'ancienne version du site »).

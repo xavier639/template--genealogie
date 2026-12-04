@@ -77,40 +77,51 @@ Après l'envoi : passer l'entrée à « Envoyé : <lien de l'issue> ». Ne pas r
 deux fois le même point ; plusieurs petits points d'une même séance vont dans une
 seule issue.
 
-## 4. Proposer une amélioration au template
+## 4. Proposer une amélioration au template (fait par un agent, pas par la personne)
 
 Chaque famille rencontre des cas particuliers : une leçon générique, une meilleure
-façon d'afficher quelque chose, un outil qui manquait. Quand la personne ou toi
-améliorez la méthode ou la page dans cette copie, proposer de la partager.
+façon d'afficher quelque chose, un outil qui manquait. Les bonnes idées doivent
+remonter au template sans que la personne ait à s'en occuper : c'est toi qui
+repères, prépares et envoies ; elle dit seulement oui ou non.
 
-**Ce qui se partage** : une leçon de `lecons.md` qui vaut pour d'autres familles
-(un service d'archives, une méthode, un piège de lecture) ; une correction du
-guide ; une amélioration de `outils/` (page de l'arbre, scripts) ou du code du
-site. **Ce qui ne se partage jamais** : `arbre.json`, `famille.json`, `moi.json`,
-le journal, les actes, les courriers, tout nom ou lieu de la famille. Dans une
-proposition, remplacer chaque exemple réel par un exemple inventé.
+**Repérer.** En fin de séance (et à la mise à jour des 30 jours), relire ce qui a
+changé dans la copie depuis la dernière proposition : `lecons.md`, le guide,
+`outils/`, le code du site, le skill. Retenir ce qui vaut pour d'autres familles :
+une leçon sur un service d'archives, une méthode, un piège de lecture, une
+correction du guide, une amélioration de la page ou d'un outil. **Ne se partage
+jamais** : `arbre.json`, `famille.json`, `moi.json`, le journal, les actes, les
+courriers, tout nom ou lieu de la famille.
 
-**L'accord** : même règle qu'au §3 : chaque proposition est montrée et acceptée
-par la personne avant l'envoi. **Sécurité** : `securite.md` s'applique à
-chaque proposition.
+**Préparer et envoyer : un agent s'en charge.** S'il y a au moins une idée,
+lancer un agent (modèle économe, `conversation.md` §1) avec, pour chaque idée :
+le changement exact, le fichier et la section du template où il irait, et ces
+consignes :
+- réécrire l'idée pour le template, chaque exemple réel remplacé par un exemple
+  inventé, et appliquer `securite.md` (sinon : ne rien envoyer pour cette idée) ;
+- **une amélioration = une proposition** : sa propre issue ou sa propre demande de
+  fusion, jamais plusieurs ensemble, pour que le créateur accepte l'une et refuse
+  l'autre ;
+- leçon ou correction de texte : une issue « Méthode : <résumé> » (étiquette
+  `amelioration-methode`) avec le texte proposé et l'endroit où il irait ;
+- amélioration de la page, du site ou d'un outil : une demande de fusion depuis un
+  fork (`gh repo fork <dépôt> --clone=false`, clone dans un dossier temporaire
+  hors de l'arbre, une branche par idée, seulement les fichiers de cette idée,
+  `git push`, `gh pr create --repo <dépôt>` : ce que ça change pour les familles,
+  pourquoi, comment l'essayer) ; si le fork n'est pas possible, une issue
+  « Fonction : <résumé> » (étiquette `amelioration-fonction`) avec le morceau de
+  code, sans données ;
+- d'abord **préparer seulement** et rendre les textes ; n'envoyer qu'après l'accord
+  transmis par la conversation principale ; puis rendre les liens.
 
-**Une amélioration = une proposition.** Chaque amélioration part dans **sa
-propre** issue ou **sa propre** demande de fusion, jamais plusieurs ensemble :
-le créateur doit pouvoir accepter l'une et refuser l'autre. Une demande de fusion
-ne touche que les fichiers de cette amélioration.
+**L'accord** : la conversation principale montre à la personne la liste courte des
+propositions préparées (une ligne chacune, et le texte complet si elle le veut)
+et demande : « Je les envoie au créateur du template ? » Elle peut dire oui à
+toutes, à certaines, ou non. Rien ne part sans ce oui (même règle qu'au §3). Si
+`retours_template` vaut `"jamais"`, ne rien préparer.
 
-**Comment** :
-- Leçon ou correction de texte : une issue « Amélioration de la méthode » avec le
-  texte proposé et l'endroit où il irait (fichier et section).
-- Amélioration de la page ou d'un outil :
-  - si la personne est à l'aise, une **demande de fusion** : `gh repo fork <dépôt>
-    --clone=false`, cloner le fork dans un dossier temporaire hors de l'arbre,
-    créer une branche, y reporter seulement le changement générique, `git push`,
-    `gh pr create --repo <dépôt>` (titre et texte en français : ce que ça change,
-    pourquoi, comment l'essayer) ;
-  - sinon, une issue « Amélioration visuelle ou du site » qui décrit le changement
-    et joint le morceau de code modifié (sans données).
-- Noter dans `retours-template.md` ce qui a été proposé, avec le lien.
+**Après** : noter dans `retours-template.md` chaque proposition envoyée, avec son
+lien, pour ne pas l'envoyer deux fois.
 
 Le créateur relit chaque proposition ; si elle est retenue, elle arrive chez tout
-le monde avec la mise à jour tous les 30 jours (`mise-a-jour.md`).
+le monde avec la mise à jour des 30 jours (`mise-a-jour.md`). Les idées retenues
+peuvent aussi être reprises dans l'arbre du créateur.

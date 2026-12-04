@@ -104,9 +104,11 @@ Claude remet la page comme avant, sans toucher à ton arbre, et ne te la
 reproposera pas.
 
 Tu as amélioré quelque chose (une astuce de recherche, une idée pour la page) ?
-Dis « propose mon amélioration au template » : Claude la prépare sans aucune
-donnée de ta famille et, avec ton accord, l'envoie au créateur. Les améliorations
-retenues arrivent ensuite chez tout le monde.
+Tu n'as rien à faire : en fin de séance, Claude repère ce qui pourrait servir à
+d'autres familles, le prépare sans aucune donnée de ta famille et te demande
+seulement « je l'envoie au créateur du template ? ». Les améliorations retenues
+arrivent ensuite chez tout le monde. Ta copie reste à toi : tu peux y changer ce
+que tu veux.
 
 ## Tu sais que c'est bon quand…
 

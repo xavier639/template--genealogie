@@ -316,12 +316,14 @@ numérotés qui ouvrent la source citée.
 
 ## Agents et modèle
 
-Trois rôles, dont les noms changent avec les versions de Claude : le **modèle de
+Quatre rôles, dont les noms changent avec les versions de Claude : le **modèle de
 travail** pour la conversation (meilleur équilibre entre qualité de lecture et
 consommation, inclus dans l'abonnement ; aujourd'hui Opus), le **modèle de pointe**
 seulement pour un passage qui résiste et avec l'accord de la personne (aujourd'hui
 Fable, parfois facturé à part), le **modèle économe** pour les agents qui
-dépouillent un registre (aujourd'hui Sonnet). Le but : bien lire sans épuiser
+dépouillent un registre (aujourd'hui Sonnet), le **modèle léger** pour les
+agents sur du texte seul dont le résultat se vérifie (trier une liste, rapprocher
+des codes Insee ; aujourd'hui Haiku), toujours relu. Le but : bien lire sans épuiser
 l'abonnement. Tableau, mise à jour des noms et garde-fous :
 `references/conversation.md`. Les dire à la personne quand tu lances un agent.
 

@@ -12,11 +12,21 @@ des actes, sans épuiser l'abonnement de la personne ni la bloquer trop vite.
 | **Modèle de travail** | la conversation : déchiffrer, vérifier chaque acte sur l'image, trancher, tenir l'arbre | le meilleur équilibre entre qualité de lecture et consommation, inclus dans l'abonnement : Opus (modèle par défaut) |
 | **Modèle de pointe** | un passage précis qui résiste (écriture très difficile, contradiction serrée), ponctuellement, puis retour au modèle de travail | le plus puissant du moment : Fable ; il peut être facturé en plus de l'abonnement ou avoir sa propre limite : ne le proposer qu'en le disant, avec l'accord de la personne |
 | **Modèle économe** | les assistants qui dépouillent un registre entier pour repérer des noms (des centaines de vues : c'est ce travail qui use la limite) | un modèle moins cher qui lit bien les images : Sonnet |
+| **Modèle léger** | les assistants sur du **texte seul**, dont le résultat se vérifie facilement : trier ou dédoublonner une liste, rapprocher des noms de communes de leur code Insee, comparer deux fichiers, remettre des notes en forme | le moins cher du moment : Haiku ; jamais pour une image, jamais pour décider qui est qui, jamais pour écrire dans l'arbre |
 | **Sans modèle** | tâches mécaniques (lister des images, télécharger) | un script, pas d'assistant |
 
 Les assistants sur du texte (extraire des dates de transcriptions, histoire des
 lieux, anecdotes) sont très utiles, sans le risque des images ; le modèle économe
 leur suffit.
+
+**Le modèle léger, sans perte de qualité.** On ne lui confie que ce qu'on peut
+vérifier d'un coup d'œil : le modèle de travail relit son résultat (en entier
+s'il est court, sinon par sondage d'une dizaine de lignes) avant de s'en servir.
+À la moindre erreur, ou si l'assistant hésite, signale un cas douteux ou doit
+interpréter (une écriture, une parenté, un lieu ambigu), refaire la tâche avec le
+modèle économe, et le noter dans `lecons.md` pour ne plus confier ce genre de
+tâche au modèle léger. Dans le doute, prendre le modèle économe : l'écart de coût
+est faible sur du texte.
 
 **Quand les modèles changent.** À chaque « mets à jour la méthode », et quand la
 personne signale un nouveau modèle, relire la page officielle des modèles de

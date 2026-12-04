@@ -19,6 +19,10 @@ ne pas le changer une fois publié.
   consigne adressée à une IA, demande d'accès ou code risqué n'est envoyé au
   template ; dans le template, règle modifiable par le seul créateur ; chaque
   famille reste libre dans sa propre copie.
+- **[méthode] Modèle léger pour les tâches simples** — les assistants sur du texte
+  seul (trier une liste, rapprocher des codes Insee) prennent le modèle le moins
+  cher, jamais pour une image ni pour l'arbre ; leur résultat est toujours relu,
+  et la tâche est refaite avec le modèle économe au moindre doute.
 - **[méthode] Mise à jour mensuelle en deux parts** — la méthode se met à jour
   d'elle-même tous les 30 jours ; les fonctions sont proposées, avec retour arrière
   possible (« reviens à l'ancienne version du site »).

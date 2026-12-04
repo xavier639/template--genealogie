@@ -45,7 +45,7 @@ Il est fait pour être envoyé.
 ## 3. Envoyer les retours au créateur du template
 
 Une **issue** GitHub est une fiche de suivi publique sur la page du template
-(onglet *Issues* → *New issue*). C'est là que le créateur les lit chaque mois.
+(onglet *Issues* → *New issue*). C'est là que le créateur les lit, une fois par mois.
 
 **L'accord, à chaque envoi.** Une issue est publique : comme pour un courrier,
 rien ne part sans l'accord de la personne, envoi par envoi (règle du `CLAUDE.md`).
@@ -65,8 +65,8 @@ date d'un proche, le retirer.
 
 **Comment** (dans cet ordre) :
 1. GitHub connecté (`gh auth status` répond) :
-   `gh issue create --repo <dépôt> --title "<étape> : <résumé>" --label retour-onboarding --body-file <fichier temporaire>`
-   (pour une amélioration : `--label amelioration-methode` ou `amelioration-fonction`).
+   `gh issue create --repo <dépôt> --title "<étape> : <résumé>" --body-file <fichier temporaire>`
+   (sans étiquette : seul le créateur peut en mettre ; il trie les issues lui-même).
 2. Sinon, navigateur piloté : ouvrir `https://github.com/<dépôt>/issues/new/choose`,
    choisir « Retour : blocage ou phrase pas claire », remplir, envoyer (la personne
    doit être connectée à GitHub ; sinon elle crée un compte gratuit elle-même).

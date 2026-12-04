@@ -42,8 +42,12 @@ qu'elle (ou toi pour elle) a changé dans un fichier de la méthode ou des fonct
 est gardé à chaque mise à jour. Une mise à jour n'**ajoute** que ce que le template
 a changé ; elle n'efface jamais une retouche. Pour chaque fichier qui a changé dans
 le template, comparer trois versions :
-- **base** : le fichier tel que le template l'avait installé la dernière fois
-  (`git -C ~/genealogie-donnees/modele-a-jour show <mise_a_jour.commit_template>:<fichier>`) ;
+- **base** : le fichier tel que le template l'avait installé **la dernière fois
+  qu'il a été appliqué** : `mise_a_jour.bases[<fichier>]` donne le commit du
+  template d'où il vient (à défaut, `mise_a_jour.commit_template`) ;
+  `git -C ~/genealogie-donnees/modele-a-jour show <commit>:<fichier>`. Une
+  nouveauté refusée ne change pas la base de ses fichiers : ils restent à
+  l'ancienne version, qui reste leur base ;
 - **sienne** : le fichier aujourd'hui dans sa copie ;
 - **nouvelle** : le fichier dans le template à jour.
 
@@ -104,7 +108,9 @@ au template (`retours.md` §4), mais restent dans sa copie quoi qu'il arrive.
    on les prend alors ensemble ou pas du tout ; le dire à la personne.
 7. **Enregistrer** : `mise_a_jour.derniere` = date du jour, `mise_a_jour.tag` = le
    repère du §3.2, `mise_a_jour.commit_template` = `git -C
-   ~/genealogie-donnees/modele-a-jour rev-parse HEAD`, `mise_a_jour.installees` += les titres acceptés ; un commit
+   ~/genealogie-donnees/modele-a-jour rev-parse HEAD`, et pour **chaque fichier
+   réellement appliqué** (pas ceux d'une nouveauté refusée ou remise à plus
+   tard) `mise_a_jour.bases[<fichier>]` = ce même commit, `mise_a_jour.installees` += les titres acceptés ; un commit
    « Mise à jour du template (date) » qui ne contient **que** la mise à jour
    (c'est lui qu'on défait au §4), push. Le site se reconstruit seul.
 8. **Dire à la personne**, en cinq lignes au plus : ce qui change dans la méthode,
@@ -127,12 +133,16 @@ l'arbre n'est jamais touché par un retour arrière.
 2. Défaire **seulement ce que la mise à jour a apporté**, pas les retouches que la
    personne a faites avant ou après : retrouver le commit « Mise à jour du
    template (<date>) » (`git log --oneline --grep "Mise à jour du template"`), puis
-   `git revert --no-commit <commit>` ; garder la méthode telle qu'elle est :
-   `git restore --source=HEAD --staged --worktree .claude/ guide/ bonnes-pratiques.md LISEZ-MOI.md LICENCE.md NOUVEAUTES.md .github/ famille.json`
-   (ignorer ceux qui n'existent pas). Si git signale un conflit (la personne a
-   retouché depuis les mêmes lignes que la nouveauté), garder sa version de ces
-   lignes et le lui dire. Vérifier avec `git status` que **seuls** des fichiers de
-   la part « Fonctions » ont changé.
+   défaire ce commit **seulement sur les fichiers de la part « Fonctions »**, sans
+   toucher l'arbre, ses champs ni ses caches :
+   `git show <commit> -- outils/ site/functions/ site/schema.sql .gitignore ':(exclude)outils/*.json' | git apply -R --3way`
+   Si git signale un conflit (la personne a retouché depuis les mêmes lignes que
+   la nouveauté), garder sa version de ces lignes et le lui dire. Vérifier avec
+   `git status` que **seuls** des fichiers de la part « Fonctions » ont changé ;
+   sinon, `git restore --staged --worktree <fichier>` sur les autres, et
+   recommencer la vérification. Les champs ajoutés à `arbre.json` ou
+   `famille.json` par la mise à jour restent : ils ne gênent pas l'ancienne
+   version.
    Pour retirer une seule nouveauté parmi plusieurs installées le même jour :
    défaire seulement ses fichiers (`git diff <commit>~1 <commit> -- <fichiers>`
    montre ce qu'elle a changé) ; si elle partage un fichier avec une autre, le dire
@@ -154,7 +164,8 @@ l'arbre n'est jamais touché par un retour arrière.
 "mise_a_jour": {
   "derniere": "AAAA-MM-JJ",
   "tag": "avant-maj-AAAA-MM-JJ-HHMM",
-  "commit_template": "identifiant du commit du template installé",
+  "commit_template": "identifiant du commit du template de la dernière mise à jour",
+  "bases": {"outils/modele.html": "commit du template d'où vient ce fichier"},
   "installees": ["titre d'une nouveauté de NOUVEAUTES.md"],
   "refusees": []
 },

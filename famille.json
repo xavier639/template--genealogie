@@ -21,7 +21,8 @@
   "tag": null,
   "installees": [],
   "refusees": [],
-  "commit_template": null
+  "commit_template": null,
+  "bases": {}
  },
  "retours_template": "demander"
 }

@@ -42,7 +42,8 @@ bien lire tes actes sans user trop vite ton abonnement.
   nom : Claude lance des **assistants**, d'autres Claude sur un modèle moins cher
   qui lit bien les images (aujourd'hui **Sonnet**). Il te le dit quand il le fait.
   Chaque trouvaille d'un assistant est relue par Claude sur l'image avant d'entrer
-  dans l'arbre.
+  dans l'arbre. Pour des tâches simples sur du texte (trier une liste), il peut
+  prendre un modèle encore moins cher (aujourd'hui **Haiku**), et relit le résultat.
 
 Les noms entre parenthèses changeront. Quand tu dis « mets à jour la méthode »,
 Claude vérifie quels modèles conviennent le mieux au moment où tu le fais.

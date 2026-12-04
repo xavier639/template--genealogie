@@ -1437,7 +1437,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     FAM_CACHE.set(id, f);
     return f;
   }
-  function familleProp(x) { return !x ? "" : vueDeDepart() ? familleDe(x.pour) : familleArbre(x.id); }   // hors vue de départ, les lignées contiennent déjà les pistes
+  function familleProp(x) { return !x ? "" : vueDeDepart() ? familleDe(x.pour) : (familleArbre(x.id) || familleArbre(x.pour)); }   // piste d'ascendant : sa lignée ; frère, conjoint, enfant : celle de la personne
   // Personne au centre autre que la personne de départ : ses quatre lignées (une par grand-parent)
   // prennent les quatre couleurs, pour lire l'arbre de n'importe qui comme celui de départ.
   var CLASSES_4 = ["f-1", "f-2", "f-3", "f-4"], QUATRE = { r: null, gp: [], anc: [new Map(), new Map(), new Map(), new Map()] };

@@ -90,9 +90,9 @@ Une séance qui s'allonge remplit la mémoire de travail de Claude. Relis l'enca
 en bref, `/context` montre le remplissage, `/compact` résume, et une nouvelle
 conversation repart avec « reprends mon arbre ».
 
-## La mise à jour du mois
+## La mise à jour tous les 30 jours
 
-Une fois par mois, au début d'une séance, Claude va voir s'il y a du nouveau dans
+Tous les 30 jours, au début d'une séance, Claude va voir s'il y a du nouveau dans
 le template :
 - **la méthode** (sa façon de chercher, le guide) se met à jour toute seule ; il te
   dit en deux lignes ce qui change ;

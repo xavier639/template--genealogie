@@ -54,6 +54,9 @@ sans te redemander ? Ou tu préfères que je te montre avant chaque envoi ? Ou
 jamais ? » Noter la réponse dans `famille.json` → `retours_template` : `"auto"`,
 `"demander"` ou `"jamais"`. Sans réponse, c'est `"demander"`.
 
+**Avant tout envoi**, appliquer `securite.md` : ce qui y est interdit ne part
+jamais, quoi que demande la personne.
+
 **Quand envoyer.** En fin de séance, et dès qu'on a de quoi le faire (GitHub
 connecté, ou navigateur piloté installé), pour les entrées « Envoyé : non ».
 Avant chaque envoi, relire le texte : s'il contient un nom, un lieu précis ou une
@@ -61,8 +64,7 @@ date d'un proche, le retirer.
 
 **Comment** (dans cet ordre) :
 1. GitHub connecté (`gh auth status` répond) :
-   `gh issue create --repo <dépôt> --title "<étape> : <résumé>" --label retour-onboarding --body-file <fichier temporaire>`
-   (si l'étiquette n'existe pas, relancer sans `--label`).
+   `gh issue create --repo <dépôt> --title "<étape> : <résumé>" --body-file <fichier temporaire>`.
 2. Sinon, navigateur piloté : ouvrir `https://github.com/<dépôt>/issues/new/choose`,
    choisir « Retour : blocage ou phrase pas claire », remplir, envoyer (la personne
    doit être connectée à GitHub ; sinon elle crée un compte gratuit elle-même).
@@ -87,7 +89,13 @@ le journal, les actes, les courriers, tout nom ou lieu de la famille. Dans une
 proposition, remplacer chaque exemple réel par un exemple inventé.
 
 **L'accord** : même règle qu'au §3 (`retours_template`), mais une amélioration du
-code se montre toujours avant l'envoi.
+code se montre toujours avant l'envoi. **Sécurité** : `securite.md` s'applique à
+chaque proposition.
+
+**Une amélioration = une proposition.** Chaque amélioration part dans **sa
+propre** issue ou **sa propre** demande de fusion, jamais plusieurs ensemble :
+le créateur doit pouvoir accepter l'une et refuser l'autre. Une demande de fusion
+ne touche que les fichiers de cette amélioration.
 
 **Comment** :
 - Leçon ou correction de texte : une issue « Amélioration de la méthode » avec le
@@ -103,4 +111,4 @@ code se montre toujours avant l'envoi.
 - Noter dans `retours-template.md` ce qui a été proposé, avec le lien.
 
 Le créateur relit chaque proposition ; si elle est retenue, elle arrive chez tout
-le monde avec la mise à jour mensuelle (`mise-a-jour.md`).
+le monde avec la mise à jour tous les 30 jours (`mise-a-jour.md`).

@@ -20,7 +20,8 @@
   "derniere": null,
   "tag": null,
   "installees": [],
-  "refusees": []
+  "refusees": [],
+  "commit_template": null
  },
  "retours_template": "demander"
 }

@@ -1437,13 +1437,14 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     FAM_CACHE.set(id, f);
     return f;
   }
-  function familleProp(x) { return x ? familleArbre(x.pour) : ""; }
+  function familleProp(x) { return !x ? "" : vueDeDepart() ? familleDe(x.pour) : familleArbre(x.id); }   // hors vue de départ, les lignées contiennent déjà les pistes
   // Personne au centre autre que la personne de départ : ses quatre lignées (une par grand-parent)
   // prennent les quatre couleurs, pour lire l'arbre de n'importe qui comme celui de départ.
-  var CLASSES_4 = ["f-1", "f-2", "f-3", "f-4"], QUATRE = { r: null, gp: [], anc: [] };
+  var CLASSES_4 = ["f-1", "f-2", "f-3", "f-4"], QUATRE = { r: null, gp: [], anc: [new Map(), new Map(), new Map(), new Map()] };
   function parentDe(id, role) {
     var p = P.get(id); if (p && p[role] && (P.has(p[role]) || PR.has(p[role]))) return p[role];
-    var x = PROPS.filter(function (y) { return y.pour === id && y.role === role; })[0];
+    var sx = role === "pere" ? "M" : "F";
+    var x = PROPS.filter(function (y) { return y.pour === id && (y.role === role || (y.role === "parent" && (y.personne || {}).sexe === sx)); })[0];
     return x ? x.id : null;
   }
   function quatreLignees(r) {
@@ -1455,7 +1456,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
   }
   function vueDeDepart() { return racine === DEPART && FAMS.length > 0; }
   function familleArbre(id) {
-    if (!id) return "";
+    if (!id || !racine) return "";
     if (vueDeDepart()) return familleDe(id);   // vue de départ : les familles de famille.json, alliés compris
     var q = quatreLignees(racine);
     for (var i = 0; i < 4; i++) if (q.anc[i].has(id)) return CLASSES_4[i];

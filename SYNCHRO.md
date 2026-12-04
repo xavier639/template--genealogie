@@ -11,3 +11,4 @@ l'accord de l'auteur.
 | Date | Dernier commit examiné | Reporté | Écarté (et pourquoi) |
 |---|---|---|---|
 | 2026-12-02 | d1a6b73 | Première version : méthode, outils, page de l'arbre, site, guide | Tout ce qui concerne l'arbre d'origine (données, actes, journal, courriers, réglages) |
+| 2026-12-04 | 78dff46 | Couleurs des quatre lignées pour toute personne au centre ; leçons génériques (avant 1792, double du greffe, agents de lecture, photos déposées, repères Aisne, Cantal, Haute-Saône, Oise, Yvelines, Belgique) ; fiche des pays étrangers ; nouveau : retours des utilisateurs (issues), contributions, mise à jour mensuelle en deux parts avec retour arrière, `NOUVEAUTES.md` | Données de l'arbre d'origine, journal, cotes et vues des registres consultés, annuaire des départements (le template a déjà le sien), `outils/suivi.json` |

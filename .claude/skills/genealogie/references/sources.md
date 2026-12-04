@@ -152,6 +152,11 @@ pareil.
 | Royaume-Uni | GRO (index gratuits), FreeBMD, paroisses (souvent payant) | recensements 1841-1921 (payants, index FreeCEN) | The National Archives : Medal Index Cards WO 372 (index gratuit), dossiers WO 363/364 | CWGC (gratuit), *Lives of the First World War* (IWM) |
 | Algérie, Maroc (Français) | ANOM, état civil d'Algérie (gratuit) | — | matricules du département d'origine en France | Mémoire des hommes |
 
+**Fiche détaillée par pays** (Algérie, Maroc, Tunisie, Sénégal, Royaume-Uni,
+Irlande, Allemagne, Autriche, Suisse, Pays-Bas, Pologne, Espagne, Portugal, Italie,
+Grèce, Finlande, Norvège) : `pays-etrangers.md`, à lire avant d'aborder un ancêtre
+né hors de France.
+
 Ce tableau se complète quand une nouvelle lignée passe une frontière (et la leçon
 va dans `lecons.md`). Les modes d'emploi d'AGATHA sont dans
 `archives-par-departement.md`.

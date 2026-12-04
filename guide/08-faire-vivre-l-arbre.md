@@ -90,6 +90,24 @@ Une séance qui s'allonge remplit la mémoire de travail de Claude. Relis l'enca
 en bref, `/context` montre le remplissage, `/compact` résume, et une nouvelle
 conversation repart avec « reprends mon arbre ».
 
+## La mise à jour du mois
+
+Une fois par mois, au début d'une séance, Claude va voir s'il y a du nouveau dans
+le template :
+- **la méthode** (sa façon de chercher, le guide) se met à jour toute seule ; il te
+  dit en deux lignes ce qui change ;
+- **les nouveautés de la page et du site** te sont **proposées**, une par une : rien
+  ne change sans ton accord.
+
+Une nouveauté ne te plaît pas ? Dis « reviens à l'ancienne version du site » :
+Claude remet la page comme avant, sans toucher à ton arbre, et ne te la
+reproposera pas.
+
+Tu as amélioré quelque chose (une astuce de recherche, une idée pour la page) ?
+Dis « propose mon amélioration au template » : Claude la prépare sans aucune
+donnée de ta famille et, avec ton accord, l'envoie au créateur. Les améliorations
+retenues arrivent ensuite chez tout le monde.
+
 ## Tu sais que c'est bon quand…
 
 - un proche a pu entrer sur le site, ou t'a renvoyé ses réponses par e-mail ;

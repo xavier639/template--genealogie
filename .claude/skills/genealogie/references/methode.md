@@ -298,3 +298,67 @@ validation.
 - Dans cet arbre, la place des vivants est le choix de la personne, posé à la
   première séance (`famille.json` → `vivants`). La réglementation sert surtout à
   savoir ce qui est en ligne et ce qui se demande en mairie.
+
+## 11. Avant 1792 : remonter sans tables
+
+**Les sources, dans l'ordre d'usage.** Toujours vérifier sur l'acte original, jamais
+sur une table ou un index seuls.
+1. **Registres paroissiaux** (baptêmes, mariages, sépultures) : la base. Baptême →
+   parents, parrain et marraine (familles alliées) ; mariage → parents des deux
+   époux, parfois leur paroisse d'origine ; sépulture → âge, donc naissance approchée.
+2. **Notaires** : contrats de mariage, testaments, partages, inventaires. On trouve
+   le notaire par le **contrôle des actes** (à partir de 1693, série C ou 2 C aux
+   archives départementales), puis on lit la minute (série 3 E). Le contrat précède
+   le mariage de quelques jours ou semaines. À ouvrir quand un mariage reste
+   introuvable ou qu'un acte ne nomme pas les parents.
+3. **Terriers, rôles d'impôt, justice, hôpitaux, contrôles des troupes** (dès 1716,
+   Service historique de la Défense) : pour confirmer une présence ou départager des
+   homonymes, rarement pour prouver une filiation seuls.
+
+**Repères.** L'état civil laïc date du décret du 20 septembre 1792 (registres
+ouverts fin 1792 - début 1793). Les tables décennales commencent en l'an X-XI ;
+**avant 1792 il n'y en a pas** : chercher un répertoire ancien de la paroisse, un
+relevé de cercle généalogique ou un index en ligne, sinon lire année par année (en
+tête de chaque année, la date). Les registres sont surtout en français depuis 1539 ;
+le latin domine en Alsace, Lorraine, Roussillon, dans une partie de la Bretagne et
+du Sud, et en Belgique (*baptizavi*, *filium legitimum*, *patrinus/matrina*,
+*conjunxi in matrimonio*, *sepultus est*, *quondam* = feu).
+
+**Ce qui marche.**
+- **Passer par le décès civil** de la personne morte après 1792 : la table décennale
+  le trouve vite, l'acte donne les parents et un âge, parfois au jour près, qui mène
+  droit au baptême. Bien plus court que de dépouiller les mariages paroissiaux.
+- **Croiser les âges, puis viser la fête du saint** : intersecter les fenêtres de
+  naissance données par chaque acte (âge à telle date) ; si le prénom est celui d'un
+  saint fêté dans la fenêtre, ouvrir ce jour-là d'abord (un Jean né fin juin est
+  souvent baptisé le 24, à la Saint-Jean).
+- Un mariage d'après 1833 cite souvent la date et le lieu exacts de naissance des
+  époux (acte annexé) ; un mariage d'Ancien Régime qui cite « l'extrait baptistaire
+  délivré par le curé de X » donne la paroisse de baptême.
+- **Mariage introuvable** : le chercher dans la paroisse de l'épouse (coutume) ;
+  sinon dans les paroisses des parrains et témoins des premiers baptêmes.
+- **Un nom mal écrit se tranche par la fratrie** et par la table décennale de la
+  commune (écrite au propre, elle sert de dictionnaire des noms locaux).
+- Baptêmes courts (prénom réduit, pas d'âge) : l'identité passe par les parents, le
+  métier, le lieu-dit et les parrains. Un métier de migrant (« maçon limousin ») :
+  chercher son mariage pour sa paroisse d'origine.
+- Garder les deux exemplaires d'un registre (communal et copie du greffe, parfois
+  classée sous une autre paroisse) ; si l'un est illisible, lire l'autre.
+- Registres de l'an II à l'an X : cahiers séparés naissances, mariages, décès par
+  année, chacun avec sa table à la fin (la table des décès a une colonne âge : ne pas
+  la prendre pour celle des naissances).
+- Les dates et lieux de naissance cités dans un mariage de l'an XIII, ou les âges
+  « 60 ans » des actes d'après 1800, peuvent être faux de 5 à 10 ans.
+
+**Homonymes et seconds actes.**
+- Un « défunt Jean X » n'est pas le Jean X vivant du même village : comparer
+  l'épouse et les dates avant de fusionner deux mentions.
+- Second acte pour une mère : son décès déclaré par un fils (« fils de la
+  défunte »). Il ne vaut pas second acte pour le père s'il ne le nomme que comme
+  mari. Le décès d'un homme (« époux de … ») fixe souvent le nom de sa femme quand il
+  varie d'un acte à l'autre.
+- Si un prénom de mère diffère entre deux actes, valider le père seul et laisser la
+  mère en piste, conflit écrit : deux épouses successives ou erreur d'un acte, seul
+  un troisième acte tranche. « Beau-fils » au XVIIIe siècle veut souvent dire
+  **fils du conjoint** (enfant d'un premier lit), pas gendre : vérifier avant d'en
+  tirer une mère.

@@ -83,3 +83,6 @@ atelier de généalogie. Usage personnel et familial : voir [`LICENCE.md`](LICEN
 Dépôt d'origine du template (privé, sur invitation) :
 https://github.com/xavier639/template--genealogie
 L'aide passe par ce guide et par Claude : il n'y a pas d'assistance individuelle.
+Un blocage, une phrase pas claire, une amélioration à proposer : voir
+[`CONTRIBUTING.md`](CONTRIBUTING.md) (Claude peut le faire pour toi). Les nouveautés
+de chaque mois sont dans [`NOUVEAUTES.md`](NOUVEAUTES.md).

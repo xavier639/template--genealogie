@@ -12,6 +12,12 @@ terminal, va dans ton dossier, lance Claude, et redemande-moi. »
 
 Consignes données pour son système seulement (`moi.json` → `systeme`).
 
+**Si une étape coince** : aider d'abord (§8 « Pannes connues », une action à la
+fois), puis noter le blocage dans `retours-template.md` (`retours.md` §2), même s'il
+a été résolu : c'est ce qui permet d'améliorer le guide. Noter aussi tes propres
+hésitations sur ces consignes. Dès que GitHub ou le navigateur piloté marche,
+envoyer ces retours selon `retours.md` §3 (accord de la personne d'abord).
+
 ## 1. Regrouper pour un seul redémarrage
 
 Claude Code ne voit un nouveau connecteur, un skill modifié ou un réglage changé

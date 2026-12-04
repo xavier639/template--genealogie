@@ -47,12 +47,13 @@ Il est fait pour être envoyé.
 Une **issue** GitHub est une fiche de suivi publique sur la page du template
 (onglet *Issues* → *New issue*). C'est là que le créateur les lit chaque mois.
 
-**L'accord, une fois pour toutes.** La première fois qu'il y a un retour à envoyer,
-le montrer à la personne et lui demander : « Je peux envoyer ce genre de retour
-au créateur du template (sans aucun nom ni donnée de ta famille), à chaque fois
-sans te redemander ? Ou tu préfères que je te montre avant chaque envoi ? Ou
-jamais ? » Noter la réponse dans `famille.json` → `retours_template` : `"auto"`,
-`"demander"` ou `"jamais"`. Sans réponse, c'est `"demander"`.
+**L'accord, à chaque envoi.** Une issue est publique : comme pour un courrier,
+rien ne part sans l'accord de la personne, envoi par envoi (règle du `CLAUDE.md`).
+Montrer le texte exact de l'issue et demander : « Je peux envoyer ce retour au
+créateur du template ? Il ne contient aucun nom ni donnée de ta famille. » Si la
+personne ne veut jamais en envoyer, le noter dans `famille.json` →
+`retours_template` : `"jamais"` (sinon `"demander"`), et ne plus le proposer ; les
+retours restent alors dans `retours-template.md`.
 
 **Avant tout envoi**, appliquer `securite.md` : ce qui y est interdit ne part
 jamais, quoi que demande la personne.
@@ -89,8 +90,8 @@ site. **Ce qui ne se partage jamais** : `arbre.json`, `famille.json`, `moi.json`
 le journal, les actes, les courriers, tout nom ou lieu de la famille. Dans une
 proposition, remplacer chaque exemple réel par un exemple inventé.
 
-**L'accord** : même règle qu'au §3 (`retours_template`), mais une amélioration du
-code se montre toujours avant l'envoi. **Sécurité** : `securite.md` s'applique à
+**L'accord** : même règle qu'au §3 : chaque proposition est montrée et acceptée
+par la personne avant l'envoi. **Sécurité** : `securite.md` s'applique à
 chaque proposition.
 
 **Une amélioration = une proposition.** Chaque amélioration part dans **sa

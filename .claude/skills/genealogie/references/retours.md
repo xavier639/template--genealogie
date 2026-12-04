@@ -101,14 +101,14 @@ consignes :
 - **une amélioration = une proposition** : sa propre issue ou sa propre demande de
   fusion, jamais plusieurs ensemble, pour que le créateur accepte l'une et refuse
   l'autre ;
-- leçon ou correction de texte : une issue « Méthode : <résumé> » (étiquette
-  `amelioration-methode`) avec le texte proposé et l'endroit où il irait ;
+- leçon ou correction de texte : une issue « Méthode : <résumé> »
+  avec le texte proposé et l'endroit où il irait ;
 - amélioration de la page, du site ou d'un outil : une demande de fusion depuis un
   fork (`gh repo fork <dépôt> --clone=false`, clone dans un dossier temporaire
   hors de l'arbre, une branche par idée, seulement les fichiers de cette idée,
   `git push`, `gh pr create --repo <dépôt>` : ce que ça change pour les familles,
   pourquoi, comment l'essayer) ; si le fork n'est pas possible, une issue
-  « Fonction : <résumé> » (étiquette `amelioration-fonction`) avec le morceau de
+  « Fonction : <résumé> » avec le morceau de
   code, sans données ;
 - d'abord **préparer seulement** et rendre les textes ; n'envoyer qu'après l'accord
   transmis par la conversation principale ; puis rendre les liens.

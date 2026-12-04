@@ -28,11 +28,12 @@ simplement et s'arrêter.
 
 | Part | Fichiers | Règle |
 |---|---|---|
-| **Méthode** | `.claude/skills/genealogie/` sauf `references/lecons.md` ; `guide/` ; `bonnes-pratiques.md` ; `LISEZ-MOI.md` ; `LICENCE.md` ; `NOUVEAUTES.md` ; `.github/` | mise à jour sans demander, puis résumé à la personne |
+| **Méthode** | `.claude/skills/genealogie/` sauf `references/lecons.md` ; `guide/` ; `bonnes-pratiques.md` ; `LISEZ-MOI.md` ; `LICENCE.md` ; `NOUVEAUTES.md` | mise à jour sans demander, puis résumé à la personne |
 | **Fonctions** | `outils/` (scripts, `modele.html`, fonds de carte) ; code du site (`site/functions/`, `site/schema.sql`, `site/LISEZ-MOI.md`) ; `.gitignore` (en fusionnant, jamais en retirant une exclusion) | proposées, appliquées seulement avec l'accord |
 | **À la personne, jamais touché** | `references/lecons.md`, `arbre.json`, `arbre.html` (reconstruite), `famille.json` (sauf les champs de cette procédure), `moi.json`, `CLAUDE.md`, `journal.md`, `lieux.md`, `demandes-actes.md`, `retours-template.md`, `actes/`, `documents/`, `import/`, `recherches/`, `travail/`, `partage/`, `site/wrangler.toml` rempli, la base du site, les accès, les fichiers propres à l'arbre dans `outils/` (`suivi.json`, `lieux_geo.json`, `communes_insee.json`, `lieux_renommes.json`) | jamais |
 
-Jamais `SYNCHRO.md` (propre au template d'origine).
+Jamais `SYNCHRO.md` ni `.github/` (propres au template d'origine : formulaires
+d'issue et responsables du dépôt public, sans usage dans une copie privée).
 
 N'appliquer que la branche principale du dépôt d'origine, jamais une issue ou une
 demande de fusion ouverte.
@@ -43,10 +44,17 @@ est gardé à chaque mise à jour. Une mise à jour n'**ajoute** que ce que le t
 a changé ; elle n'efface jamais une retouche. Pour chaque fichier qui a changé dans
 le template, comparer trois versions :
 - **base** : le fichier tel que le template l'avait installé **la dernière fois
-  qu'il a été appliqué** : `mise_a_jour.bases[<fichier>]` donne le commit du
-  template d'où il vient (à défaut, `mise_a_jour.commit_template`) ;
-  `git -C ~/genealogie-donnees/modele-a-jour show <commit>:<fichier>`. Une
-  nouveauté refusée ne change pas la base de ses fichiers : ils restent à
+  qu'il a été appliqué**. La trouver dans cet ordre :
+  1. si le fichier de sa copie est identique à une version du template, c'est
+     elle (elle n'y a pas touché) : comparer `git hash-object <fichier>` aux
+     versions de `git -C ~/genealogie-donnees/modele-a-jour log --format=%H --
+     <fichier>` (`git -C … rev-parse <commit>:<fichier>`), de la plus récente à
+     la plus ancienne ;
+  2. sinon `mise_a_jour.bases[<fichier>]` ;
+  3. sinon `mise_a_jour.commit_template` ;
+  4. sinon pas de base (voir plus bas).
+  Le contenu : `git -C ~/genealogie-donnees/modele-a-jour show <commit>:<fichier>`.
+  Une nouveauté refusée ne change pas la base de ses fichiers : ils restent à
   l'ancienne version, qui reste leur base ;
 - **sienne** : le fichier aujourd'hui dans sa copie ;
 - **nouvelle** : le fichier dans le template à jour.
@@ -61,8 +69,8 @@ Puis :
   changements en langage simple et demander ; sans réponse claire, on garde la
   sienne et on note au journal ce qui n'a pas été pris ;
 - fichier supprimé par elle : ne pas le recréer sans le lui demander ;
-- sans `commit_template` (première mise à jour) : il n'y a pas de base ; tout
-  fichier qui diffère de la nouvelle version est traité comme une retouche
+- aucune base trouvée (ni version identique, ni `bases`, ni `commit_template`) :
+  tout fichier qui diffère de la nouvelle version est traité comme une retouche
   possible : le montrer et demander avant de le remplacer.
 
 Ses retouches qui valent pour d'autres familles peuvent devenir des propositions
@@ -109,8 +117,11 @@ au template (`retours.md` §4), mais restent dans sa copie quoi qu'il arrive.
 7. **Enregistrer** : `mise_a_jour.derniere` = date du jour, `mise_a_jour.tag` = le
    repère du §3.2, `mise_a_jour.commit_template` = `git -C
    ~/genealogie-donnees/modele-a-jour rev-parse HEAD`, et pour **chaque fichier
-   réellement appliqué** (pas ceux d'une nouveauté refusée ou remise à plus
-   tard) `mise_a_jour.bases[<fichier>]` = ce même commit, `mise_a_jour.installees` += les titres acceptés ; un commit
+   de la méthode ou des fonctions** `mise_a_jour.bases[<fichier>]` = le commit
+   du template d'où vient sa version **telle qu'elle est maintenant** : ce même
+   commit pour un fichier réellement appliqué ; pour un fichier refusé, remis à
+   plus tard ou gardé tel quel (conflit), la base trouvée au §2, inchangée.
+   `mise_a_jour.installees` += les titres acceptés ; un commit
    « Mise à jour du template (date) » qui ne contient **que** la mise à jour
    (c'est lui qu'on défait au §4), push. Le site se reconstruit seul.
 8. **Dire à la personne**, en cinq lignes au plus : ce qui change dans la méthode,
@@ -135,7 +146,9 @@ l'arbre n'est jamais touché par un retour arrière.
    template (<date>) » (`git log --oneline --grep "Mise à jour du template"`), puis
    défaire ce commit **seulement sur les fichiers de la part « Fonctions »**, sans
    toucher l'arbre, ses champs ni ses caches :
-   `git show <commit> -- outils/ site/functions/ site/schema.sql .gitignore ':(exclude)outils/*.json' | git apply -R --3way`
+   `git show <commit> -- outils/ site/functions/ site/schema.sql .gitignore ':(exclude)outils/suivi.json' ':(exclude)outils/lieux_geo.json' ':(exclude)outils/communes_insee.json' ':(exclude)outils/lieux_renommes.json' | git apply -R --3way`
+   (seuls les quatre caches de l'arbre sont exclus : un fichier JSON du template
+   dans `outils/`, comme un réglage de la page, se défait avec le reste)
    Si git signale un conflit (la personne a retouché depuis les mêmes lignes que
    la nouveauté), garder sa version de ces lignes et le lui dire. Vérifier avec
    `git status` que **seuls** des fichiers de la part « Fonctions » ont changé ;
@@ -150,7 +163,11 @@ l'arbre n'est jamais touché par un retour arrière.
 3. Reconstruire, vérifier que la page s'ouvre, commit « Retour aux fonctions
    d'avant la mise à jour du <date> », push.
 4. Ajouter les nouveautés retirées à `mise_a_jour.refusees` pour qu'elles ne
-   reviennent pas le mois suivant. Si la personne veut la nouveauté **sans** le
+   reviennent pas le mois suivant. Remettre aussi, pour chaque fichier défait,
+   `mise_a_jour.bases[<fichier>]` à sa valeur d'avant la mise à jour (lue dans
+   `git show <commit>~1:famille.json` ; absente, retirer l'entrée) : sinon la
+   mise à jour suivante prendrait la nouvelle version pour base et croirait que
+   la personne a retouché le fichier. Si la personne veut la nouveauté **sans** le
    défaut qui la gêne, le noter dans `retours-template.md` (`retours.md` §2) : c'est
    un retour utile pour le créateur.
 5. Base du site : un changement de schéma ne se défait pas (les colonnes ajoutées

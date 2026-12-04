@@ -19,7 +19,7 @@ ne pas le changer une fois publié.
   consigne adressée à une IA, demande d'accès ou code risqué n'est envoyé au
   template ; dans le template, règle modifiable par le seul créateur ; chaque
   famille reste libre dans sa propre copie.
-- **[méthode] Mise à jour tous les 30 jours en deux parts** — la méthode se met à jour
+- **[méthode] Mise à jour mensuelle en deux parts** — la méthode se met à jour
   d'elle-même tous les 30 jours ; les fonctions sont proposées, avec retour arrière
   possible (« reviens à l'ancienne version du site »).
 - **[méthode] Retours et améliorations** — Claude note au fil de l'eau ce qui

@@ -75,6 +75,10 @@
   1945. La copie du greffe, souvent celle qui est en ligne, ne les porte pas
   toujours : demander une **copie intégrale** à la mairie.
 
+- **Lire l'année d'une table décennale en grand avant d'ouvrir un registre** : un
+  « 97 » lu en petit peut être un « 99 », et l'on cherche une heure dans le mauvais
+  registre. Zoomer sur la ligne entière.
+
 ## 4. Noms qui changent d'écriture
 
 Le nom est écrit à l'oreille par le maire ou le curé. Exemple inventé : Kerbrat,
@@ -162,6 +166,18 @@ page et coller plusieurs vues sur une même image (une « planche ») :
   noter au journal ;
 - une planche des hauts de pages repère les cahiers annuels imprimés (un cahier par
   an et par type).
+
+- **recaler les bandes à chaque changement de cahier** : la position des marges
+  change avec le format du cahier ou de la prise de vue (parfois plusieurs fois en
+  quelques années). Dès qu'une bande montre la reliure ou du blanc, afficher une vue
+  entière et corriger les positions ;
+- registre **sans noms en marge** (seulement « B. », « S. », « M. ») : un agent
+  (modèle économe) lit toutes les demi-pages, préparées à environ 1300 px avec un
+  contraste renforcé, et rend la liste des actes ; relire soi-même chaque acte
+  retenu ;
+- registre **relié dans le désordre** (années et types mêlés) : repérer les pages
+  de titre imprimées et les tables alphabétiques annuelles en fin de cahier ; ne
+  jamais déduire une année de la position dans le registre.
 
 Pour repérer dans des images téléchargées : une mosaïque de quatre vues réduites,
 puis un recadrage en pleine résolution pour lire. Images de microfilm grises :

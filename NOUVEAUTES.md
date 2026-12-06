@@ -41,3 +41,33 @@ ne pas le changer une fois publié.
   PDF) va sur la fiche sans attendre, avec une question à son auteur.
 - **[méthode] Agents de lecture** — un agent qui conclut « rien » doit lister les
   vues vraiment lues ; ~25 vues au plus par agent.
+- **[fonction] Patterns et statistiques de famille** — nouvel onglet, le dernier de
+  la barre : calculé tout seul, pour toute la famille ou par famille de
+  `famille.json`, ce qui se répète (durée de vie par sexe, prénoms transmis ou
+  redonnés, remariages, enfants morts jeunes, mères mortes peu après une naissance,
+  métiers, dates qui se répondent). Une lecture psychogénéalogique reste repliée et
+  toujours présentée comme hypothèse. Fichier : `outils/modele.html`.
+- **[fonction] Éventail par époque et faits des héros** — l'éventail peut colorer
+  chaque case selon l'époque (règne, régime) et ses générations sont plus lisibles ;
+  la fiche d'un héros porte un encart « Ses faits ». Les grands-parents en piste
+  prennent eux aussi la couleur de leur lignée. Fichier : `outils/modele.html`.
+- **[méthode] Un sondage n'est pas un négatif** — écrire les vues lues et les
+  années non lues ; lire les années autour de l'acte cherché (`methode.md` §2).
+- **[méthode] Deux séries par paroisse, transcriptions, notoriété** — une lacune de
+  l'original n'est pas une lacune du double du greffe ; décès à l'hôpital recopié
+  au domicile ; acte de notoriété = naissance introuvable (`methode.md` §4).
+- **[méthode] Mariages successifs et âges gonflés** — la sépulture du père dit
+  combien de fois il s'est marié ; borner un remariage par les naissances ;
+  « originaire de » ouvre la paroisse de baptême ; âge d'un vieillard à vérifier
+  par « mineur / majeur » (`methode.md` §5).
+- **[méthode] Qui est un héros** — fait de guerre ou acte de bravoure documenté
+  seulement ; le reste va dans les anecdotes (`methode.md` §7).
+- **[méthode] Lire vite un registre, suite** — recaler les bandes de marges à chaque
+  cahier ; registres sans noms en marge lus par un agent ; registres reliés dans le
+  désordre ; année d'une table décennale lue en grand (`lire-un-acte.md` §3 et §7).
+- **[méthode] Repères d'archives** — cinq départements complétés ou ajoutés dans
+  `archives-par-departement.md` (deux séries par paroisse, numéros d'un registre,
+  recherche accentuée, grande ville avant 1852).
+- **[méthode] Aides au téléchargement sans faux navigateur** — `iiif.py` et
+  `visualiseur.py` se présentent sous un nom honnête, jamais sous celui d'un
+  navigateur.

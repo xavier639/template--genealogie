@@ -326,6 +326,10 @@ agents sur du texte seul dont le résultat se vérifie (trier une liste, rapproc
 des codes Insee ; aujourd'hui Haiku), toujours relu. Le but : bien lire sans épuiser
 l'abonnement. Tableau, mise à jour des noms et garde-fous :
 `references/conversation.md`. Les dire à la personne quand tu lances un agent.
+**Taille d'une tâche d'agent de lecture** : une paroisse, ou ~25 vues à lire en entier
+(voir `references/conversation.md`), par agent. Chaque image remplit sa mémoire de travail : au-delà,
+il s'arrête à mi-chemin. Découper en plusieurs agents en parallèle ; une relance
+repart de son rapport et des vues déjà téléchargées.
 
 ## Quand lire quel fichier
 

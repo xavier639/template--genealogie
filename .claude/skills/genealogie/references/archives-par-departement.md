@@ -175,6 +175,9 @@ Site archives.meuse.fr. Recherche :
 `…/search/results?formUuid=32239fba-c3ac-416c-b0f7-889cfa87214a&mode=list&facet_media=image&0-controlledAccessGeographicName[]=<COMMUNE>`
 (nom en capitales). Pas de manifeste IIIF : passer par le navigateur piloté.
 Conditions gratuites, pas d'anti-robot.
+Deux séries par paroisse : l'original resté à la commune (« E dépôt NNN ») et le
+double du greffe (« 2 E NNN ») ; une lacune de l'une est souvent couverte par
+l'autre.
 
 ## 57 Moselle, 80 Somme
 
@@ -197,6 +200,16 @@ les parents des futurs époux.
 - La collection du greffe a souvent des lacunes de plusieurs décennies : voir
   `lire-un-acte.md` §1 (vérifier une paroisse voisine, puis chercher la collection
   communale et les notaires).
+- Recherche par commune : le mot-clé doit porter les accents et les tirets
+  (`/search/results?target=controlledAccessGeographicName&keyword=<COMMUNE EN
+  MAJUSCULES ACCENTUÉES>`) ; sans eux, « Aucun résultat ». Un lieu absent est souvent
+  un hameau : ses actes sont dans la paroisse mère.
+- Tables décennales `5 Mi TD` : à partir de 1802. Pour 1793-1802, lire les tables
+  annuelles en fin de cahier.
+- Notaires d'Ancien Régime : l'inventaire est en ligne (formulaire « Notaires », par
+  étude et par année ; la facette « Multimédias » dit si c'est numérisé), mais peu
+  d'images avant les répertoires de la fin du XVIIIe siècle. Vérifier avant de
+  promettre une piste.
 
 ## 59 Nord
 
@@ -223,6 +236,14 @@ premier registre d'état civil moins 1.
 Le site a déjà été fermé plusieurs mois pour travaux : vérifier qu'il est ouvert
 avant de prévoir une recherche.
 
+## 69 Rhône (Lyon)
+
+- Avant 1852, la Guillotière, la Croix-Rousse et Vaise ont leurs propres registres,
+  aux Archives municipales de Lyon (recherches.archives-lyon.fr, plateforme Ligeo,
+  accès sans protection anti-robot).
+- Un acte déclaré par des voisins peut porter « parents sans renseignements » : il
+  ne donne que le lieu de naissance déclaré, à vérifier.
+
 ## 70 Haute-Saône
 
 - Fonds « Etat civil 1792 1872 » (`/archive/fonds/FRAD070_Etatcivil17921872/view:33097`),
@@ -245,6 +266,11 @@ avant de prévoir une recherche.
   marges en `canvas` (deux bandes par vue), puis zoom sur chaque moitié.
 - La commune se choisit dans une fenêtre surgissante ; un mot partiel liste
   plusieurs communes.
+- Trouver les numéros d'un registre : sur la page de résultats, chaque ligne porte
+  un attribut `data-visionneuse-url` ; un `fetch` de cette adresse renvoie un JSON
+  dont le texte contient `show/<n>/image/<id>/<vue>`. Un même registre peut être
+  coupé en deux fiches (« BMS 1690-1720 » et « … (suite) »), avec des numéros
+  différents.
 
 ## 75 Paris
 
@@ -330,6 +356,7 @@ paroissial par an (greffe, série 4 E), visionneuse page par page.
   chaque commune. Une année rognée dans la reliure se retrouve par les tables
   annuelles en fin de registre.
 - La collection du greffe a parfois des lacunes de plusieurs décennies : chercher la collection communale.
+- Deux séries : « 4E/… » (greffe) et « EDEPOTnn 2E/… » ou « GG » (communale).
 
 ## 92 Hauts-de-Seine, 93 Seine-Saint-Denis
 

@@ -14,7 +14,7 @@ import json, os, re, sys, time, urllib.request
 from PIL import Image, ImageOps
 
 def lire(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "arbre-genealogique"})  # nom honnete, jamais celui d un navigateur
     with urllib.request.urlopen(req, timeout=90) as r:
         return r.read()
 

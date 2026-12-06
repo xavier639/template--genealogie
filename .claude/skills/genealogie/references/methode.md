@@ -34,6 +34,11 @@ recherches réelles. Les exemples à noms sont inventés et signalés comme tels
   de l'événement) ou secondaire (âge au décès, date de naissance citée dans un
   mariage) ; preuve directe, indirecte ou négative. Le dire dans `pourquoi`. Un
   résultat négatif (pas trouvé) n'est pas une preuve négative.
+- **Un sondage n'est pas un négatif.** Dans le journal, écrire « sondé (vues …) » et
+  la liste des années **non lues**, jamais « rien trouvé » pour toute la période.
+  Avant 1792, lire aussi en entier les années autour de l'acte cherché : les
+  baptêmes des frères et sœurs, les parrains et les témoins disent d'où vient la
+  famille.
 - **Principe FAN (amis, associés, voisins)** : relever tous les témoins avec âge,
   domicile et lien ; quand une piste bloque, suivre les témoins, les parrains, les
   voisins. Les gens se déplaçaient en groupe.
@@ -133,6 +138,19 @@ recherches réelles. Les exemples à noms sont inventés et signalés comme tels
 - **Écrire aux archives ou à la mairie** quand une piste bloque : une réponse peut
   donner l'acte en une matinée (`courriers.md`).
 
+- **Deux séries pour une même paroisse : un trou dans l'une n'est pas un trou dans
+  l'autre.** Avant d'écrire « lacune », lister toutes les séries en ligne pour la
+  paroisse et les années : l'original resté à la commune (souvent « E dépôt »,
+  « EDEPOT » ou « GG ») et le double du greffe (souvent « 2 E », « 4 E » ou « 5 Mi »).
+  Les cotes changent d'un département à l'autre : voir
+  `archives-par-departement.md`.
+- **Mort à l'hôpital d'une autre commune = transcription chez soi.** Le décès est
+  recopié dans le registre de la commune du domicile, à la date de la transcription
+  (parfois l'année suivante), avec la mention « transcription » dans la table
+  décennale. La copie reprend l'acte entier, parents compris.
+- **« Acte de notoriété » à un mariage = acte de naissance introuvable** : la
+  famille l'a déjà cherché sans succès ; ne pas y passer des heures.
+
 ## 5. Homonymes, fratries, fusions
 
 - **Connaître le village, pas seulement la branche.** Regarder les actes voisins :
@@ -181,6 +199,23 @@ recherches réelles. Les exemples à noms sont inventés et signalés comme tels
   rencontres entre familles ; les noter en anecdote des deux côtés, en distinguant
   le prouvé de l'hypothèse.
 
+- **Deux noms de mère pour les enfants d'un même père : chercher d'abord la
+  sépulture du père.** Elle dit souvent « sa seconde (troisième) femme » et liste
+  les enfants « de ladite » : un enfant absent de la liste est sans doute d'un lit
+  précédent. Ne pas conclure à une erreur du curé avant cela.
+- **Borner un remariage par les naissances** : le dernier enfant de la première
+  femme et le premier de la seconde encadrent le mariage (par exemple entre juin de
+  l'année N et l'automne de N + 2). Lire cette fenêtre dans toutes les paroisses
+  voisines plutôt que des années au hasard.
+- **« Originaire de X » dans un décès ouvre la paroisse de baptême** ; l'âge au
+  décès borne l'année. Si le baptême manque, relever tout couple du même nom dans
+  la paroisse à la même époque : c'est une piste de parents (hypothèse), jamais une
+  preuve tant qu'aucun acte ne nomme le fils.
+- **Âge au décès d'un vieillard : souvent gonflé.** Une femme dite « 80 ans » peut
+  avoir été « fille mineure » (moins de 25 ans) à un mariage cinquante ans plus tôt.
+  Quand un âge rend une naissance ou une maternité invraisemblable, chercher le
+  mariage : « mineur(e) » ou « majeur(e) » borne la naissance.
+
 ## 6. Le père n'est pas toujours le père
 
 L'acte donne le père *légal*, pas forcément le père biologique :
@@ -219,6 +254,12 @@ une branche, il ne remplace pas un acte.
 - **Noblesse et notables** : relever tout parrain ou témoin qualifié (« écuyer »,
   « seigneur de », « messire », curé, notaire, officier, bourgeois) ; ne jamais
   déduire une ascendance noble d'un nom de famille.
+
+- **Qui est un héros** : seulement un fait de guerre (combattant, blessé, cité,
+  prisonnier, mort pour la France, résistant, déporté) ou un acte de bravoure
+  documenté (sauvetage, dévouement au péril de sa vie). Un métier, une fonction ou
+  une vie difficile ne suffisent pas (garde-chasse, gendarme en temps de paix,
+  enfant trouvé) : cela va dans les `anecdotes`.
 
 ## 8. Papiers de famille, récits, imports
 

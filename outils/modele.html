@@ -222,6 +222,30 @@ svg path.lien-frat { stroke-dasharray: 3 3; }
 #toile.mode-heros [data-id]:not(.hero) { opacity: .22; filter: grayscale(1); transition: opacity .2s; }
 #toile.mode-heros .hero { box-shadow: 0 0 0 3px #c9a227, 0 4px 14px rgba(201,162,39,.35); }
 #toile.mode-heros g.hero path { stroke: #c9a227; stroke-width: 3px; }
+.motifs { max-width: 900px; padding-block: 8px 64px; display: grid; gap: 22px; }
+.motifs-tete p { color: var(--encre-2); margin: 6px 0 12px; max-width: 70ch; }
+.m-opt { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--encre-2); margin: 10px 0; }
+.m-sommaire { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; margin-top: 8px; }
+.m-sommaire a { color: var(--tampon); }
+.motif { border: 1px solid var(--filet); border-radius: 12px; padding: 14px 16px; display: grid; gap: 8px; scroll-margin-top: 16px; }
+.motif h3 { font-size: 19px; margin: 0; }
+.motif h4 { font-size: 15px; margin: 8px 0 2px; }
+.m-res { margin: 0; }
+.m-aide, .m-base, .m-vide { margin: 0; font-size: 13px; color: var(--encre-2); }
+.m-tab { border-collapse: collapse; width: 100%; font-size: 14px; }
+.m-tab th, .m-tab td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--filet); vertical-align: top; }
+.m-tab thead th { font-size: 12px; color: var(--encre-2); font-weight: 600; }
+.m-tab td { position: relative; min-width: 90px; }
+.m-tab .m-n { font-size: 11px; color: var(--encre-2); margin-left: 6px; }
+.m-tab .m-barre { display: block; height: 4px; border-radius: 2px; background: var(--tampon); opacity: .55; margin-top: 4px; max-width: 100%; }
+.m-tab tr.m-sel th { color: var(--tampon); }
+.m-cas { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; }
+.m-q { color: var(--encre-2); }
+.m-psy { border-left: 3px solid var(--doute); padding: 4px 10px; background: color-mix(in oklch, var(--doute) 8%, transparent); border-radius: 0 8px 8px 0; }
+.m-psy summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--encre-2); }
+.m-psy p { margin: 6px 0 2px; font-size: 14px; }
+.m-psy-l { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; }
+.m-plus summary { cursor: pointer; font-size: 13px; color: var(--tampon); }
 .heros { max-width: 860px; padding-block: 8px 48px; display: grid; gap: 24px; }
 .heros-tete p { color: var(--encre-2); margin: 6px 0 12px; }
 .cat-heros h3 { font-size: 18px; margin: 0 0 10px; }
@@ -236,6 +260,14 @@ svg path.lien-frat { stroke-dasharray: 3 3; }
 .ch-parcours li { display: grid; gap: 2px; font-size: 14px; line-height: 1.5; position: relative; }
 .ch-parcours li::before { content: ""; position: absolute; left: -20px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--papier); border: 2px solid var(--tampon); }
 .ch-parcours b { font-size: 13px; color: var(--tampon); }
+.fiche-heros { border: 1px solid var(--filet); border-left: 4px solid #c9a227; border-radius: 12px; padding: 10px 14px 12px; margin: 12px 0; background: color-mix(in oklab, #c9a227 7%, transparent); }
+.fiche-heros h3 { margin: 0 0 6px; font-size: 15px; color: #8a6d12; }
+.fiche-heros ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; display: grid; gap: 6px; }
+.fiche-heros .fh-cat { display: block; font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--encre-2); }
+.fiche-heros .ch-h { margin: 10px 0 0; }
+.fiche-heros .ch-h summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--tampon); }
+@media (prefers-color-scheme: dark) { .fiche-heros h3 { color: #e0c25a; } }
+[data-theme="dark"] .fiche-heros h3 { color: #e0c25a; }
 .carte-heros .ch-h p { margin: 6px 0 0; font-size: 14px; line-height: 1.5; }
 .carte-heros .ch-f { font-size: 13px; color: var(--encre-2); font-style: italic; margin-top: 2px; }
 .carte-heros ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; }
@@ -932,6 +964,26 @@ nav.onglets {
 .eventail .nf { font-weight: 700; letter-spacing: 0; }
 .eventail .seg.centre circle { fill: var(--carte); stroke: var(--tampon); stroke-width: 2.5; }
 
+/* Éventail : générations bien lisibles (bandes, encoche numérotée, panneau) et couleurs d'époque. */
+.eventail .anneau { stroke: var(--encre-2); stroke-opacity: 0.35; stroke-dasharray: none; stroke-width: 1.2; }
+.eventail .bande { fill: var(--filet); fill-opacity: 0.45; pointer-events: none; }
+.eventail .num-gen circle { fill: var(--carte); stroke: var(--encre-2); stroke-width: 1.2; }
+.eventail .num-gen text { font-family: var(--f-cote); font-size: 13px; font-weight: 700; fill: var(--encre); }
+.eventail .pan-gen text { fill: var(--encre); font-family: var(--f-texte); }
+.eventail .pg-titre { font-size: 15px; font-weight: 700; }
+.eventail .pg-nom { font-size: 13.5px; font-weight: 600; }
+.eventail .pg-n { font-size: 12px; fill: var(--encre-2) !important; font-family: var(--f-cote); }
+.eventail .pg-ans { font-size: 12px; fill: var(--encre-2) !important; }
+.eventail .pg-regle text { font-size: 10.5px; font-family: var(--f-cote); fill: var(--encre-2) !important; }
+.eventail .pg-regle rect, .eventail .pg-ep { fill: var(--epc); }
+.eventail.mode-epoque .seg:not(.piste):not(.trou):not(.centre) path { fill: var(--epc, var(--filet)) !important; fill-opacity: 1; }
+.eventail.mode-epoque .seg.estime path { fill-opacity: 0.55; }
+.eventail.mode-epoque .seg:not(.piste):not(.trou):not(.centre):hover path { fill-opacity: 0.8; }
+.eventail .pg-regle, .eventail .pg-ep { opacity: 0.35; }
+.eventail.mode-epoque .pg-regle, .eventail.mode-epoque .pg-ep { opacity: 1; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .eventail.mode-epoque .seg:not(.piste):not(.trou):not(.centre) path, :root:not([data-theme="light"]) .eventail .pg-regle rect, :root:not([data-theme="light"]) .eventail .pg-ep { fill: var(--epcd, var(--filet)) !important; } }
+:root[data-theme="dark"] .eventail.mode-epoque .seg:not(.piste):not(.trou):not(.centre) path, :root[data-theme="dark"] .eventail .pg-regle rect, :root[data-theme="dark"] .eventail .pg-ep { fill: var(--epcd, var(--filet)) !important; }
+
 /* Fiche : grand nom, sections étiquetées en petites capitales mono. */
 .fiche { border-radius: 22px; padding: 20px 22px; box-shadow: 0 24px 50px -32px var(--ombre); }
 .fiche h2 { font-family: var(--f-titre); font-weight: 500; font-size: 25px; line-height: 1.12; letter-spacing: -0.02em; padding-bottom: 12px; margin-bottom: 10px; border-bottom: 1px solid var(--filet); }
@@ -1129,6 +1181,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
   <button role="tab" id="tab-heros" aria-selected="false" data-vue="heros"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l-1.5 5h-5zM12 8v2"/><circle cx="12" cy="15" r="5"/><path d="m12 12.4.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg>Héros</button>
   <button role="tab" id="tab-frise" aria-selected="false" data-vue="frise"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M4 12h14M4 17h7"/><circle cx="15.5" cy="7" r="1.6"/><circle cx="20" cy="12" r="1.6"/><circle cx="13.5" cy="17" r="1.6"/></svg>Frise du temps</button>
   <button role="tab" id="tab-liste" aria-selected="false" data-vue="liste"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.8a3 3 0 0 1 0 5.4M18 19a5.5 5.5 0 0 0-2.4-4.5"/></svg>Toutes les personnes</button>
+  <button role="tab" id="tab-motifs" aria-selected="false" data-vue="motifs"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2"/><circle cx="12" cy="7" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="6" cy="17" r="2"/><circle cx="12" cy="17" r="2"/><circle cx="18" cy="17" r="2"/><path d="M6 9v6M12 9v6M18 9v6"/></svg>Patterns et statistiques de famille</button>
 </nav>
 
 <main>
@@ -1144,6 +1197,11 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
           <div class="segment" role="group" aria-label="Affichage de l'arbre">
             <button data-mode="branches" aria-pressed="true">Branches</button>
             <button data-mode="eventail" aria-pressed="false">Éventail</button>
+          </div>
+          <div class="segment pour-eventail" role="group" aria-label="Couleurs de l'éventail">
+            <span class="lbl">Couleurs</span>
+            <button data-couleurs="familles" aria-pressed="true" title="Couleur de chaque famille ; plus elle est franche, plus je suis sûr">Familles</button>
+            <button data-couleurs="epoque" aria-pressed="false" title="Couleur de l'époque de naissance : plus c'est foncé, plus c'est ancien">Époque</button>
           </div>
           <div class="segment" role="group" aria-label="Mettre en avant les héros">
             <button data-heros="1" aria-pressed="false" title="Mettre en avant les héros de la famille : morts pour la France, combattants, blessés, cités, prisonniers, résistants, destins singuliers">★ Héros</button>
@@ -1261,6 +1319,10 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
         </div>
       </form>
     </dialog>
+  </section>
+
+  <section class="vue" id="vue-motifs" hidden>
+    <div class="motifs" id="motifs"></div>
   </section>
 
   <section class="vue" id="vue-heros" hidden>
@@ -1437,9 +1499,10 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     FAM_CACHE.set(id, f);
     return f;
   }
-  function familleProp(x) { return !x ? "" : vueDeDepart() ? familleDe(x.pour) : (familleArbre(x.id) || familleArbre(x.pour)); }   // piste d'ascendant : sa lignée ; frère, conjoint, enfant : celle de la personne
+  function familleProp(x) { if (!x) return ""; if (vueDeDepart()) return familleDe(x.pour); var f = familleArbre(x.id); return f || familleArbre(x.pour); }   // la piste elle-même d'abord (grand-parent en piste), sinon la personne pour qui elle est
   // Personne au centre autre que la personne de départ : ses quatre lignées (une par grand-parent)
   // prennent les quatre couleurs, pour lire l'arbre de n'importe qui comme celui de départ.
+  function vueDeDepart() { return racine === DEPART && FAMS.length > 0; }
   var CLASSES_4 = ["f-1", "f-2", "f-3", "f-4"], QUATRE = { r: null, gp: [], anc: [new Map(), new Map(), new Map(), new Map()] };
   function parentDe(id, role) {
     var p = P.get(id); if (p && p[role] && (P.has(p[role]) || PR.has(p[role]))) return p[role];
@@ -1454,30 +1517,22 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     QUATRE = { r: r, pe: pe, me: me, gp: gp, anc: gp.map(function (g) { return g ? montee(g) : new Map(); }) };
     return QUATRE;
   }
-  function vueDeDepart() { return racine === DEPART && FAMS.length > 0; }
   function familleArbre(id) {
     if (!id || !racine) return "";
-    if (vueDeDepart()) return familleDe(id);   // vue de départ : les familles de famille.json, alliés compris
     var q = quatreLignees(racine);
+    if (vueDeDepart()) return familleDe(id);   // vue de départ : les familles de famille.json, alliés compris
     for (var i = 0; i < 4; i++) if (q.anc[i].has(id)) return CLASSES_4[i];
     return "";
   }
   // Légende des couleurs, recalculée pour la personne au centre.
   function legendeFamilles() {
-    var h;
-    if (vueDeDepart()) {
-      h = FAMS.map(function (f, k) {
-        return '<span><i class="pastille" style="background:var(--f-' + (k + 1) + ')"></i><b style="color:var(--f-' + (k + 1) + '-t)">' + esc(f.nom || "Famille " + (k + 1)) + "</b></span>";
-      }).join("");
-    } else {
-      var q = quatreLignees(racine), nomDe = function (i) { var x = P.get(i) || (PR.get(i) || {}).personne; return x ? String(x.nom || "").replace(/\s*\[[^\]]*\]/g, "") : ""; };
-      var cote = function (par, a, b) {
-        var l = [a, b].map(function (k) { return q.gp[k] ? '<span><i class="pastille" style="background:var(--' + CLASSES_4[k] + ')"></i><b style="color:var(--' + CLASSES_4[k] + '-t)">' + esc(nomDe(q.gp[k])) + "</b></span>" : ""; }).join("");
-        return l ? "Côté " + esc(prenom(P.get(par) || (PR.get(par) || {}).personne || {}) || "parent") + " : " + l : "";
-      };
-      h = [cote(q.pe, 0, 1), cote(q.me, 2, 3)].filter(Boolean).join(" · ") || "Pas encore de grands-parents connus : pas de couleurs de lignée.";
-    }
-    document.querySelectorAll("[data-legende-familles]").forEach(function (el) { el.innerHTML = h; el.parentNode.hidden = false; });
+    var q = quatreLignees(racine), nomDe = function (i) { var x = P.get(i) || (PR.get(i) || {}).personne; return x ? String(x.nom || "").replace(/\s*\[[^\]]*\]/g, "") : ""; };
+    var cote = function (par, a, b) {
+      var l = [a, b].map(function (k) { return q.gp[k] ? '<span><i class="pastille" style="background:var(--' + CLASSES_4[k] + ')"></i><b style="color:var(--' + CLASSES_4[k] + '-t)">' + esc(nomDe(q.gp[k])) + "</b></span>" : ""; }).join("");
+      return l ? "Côté " + esc(prenom(P.get(par) || (PR.get(par) || {}).personne || {}) || "parent") + " : " + l : "";
+    };
+    var h = [cote(q.pe, 0, 1), cote(q.me, 2, 3)].filter(Boolean).join(" · ");
+    document.querySelectorAll("[data-legende-familles]").forEach(function (el) { el.innerHTML = h || "Pas encore de grands-parents connus : pas de couleurs de lignée."; });
   }
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -1528,8 +1583,20 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     });
   }
   function etoileFiche(p) {
-    if (!guerre(p) && !resistant(p)) return "";
-    return " " + insignesHtml(p) + '<span class="ins-txt">' + (guerre(p) ? "<span>" + ICO_MPF + esc(p.deces.guerre) + "</span>" : "") + (resistant(p) ? "<span>" + ICO_LOR + esc(p.resistance) + "</span>" : "") + "</span>";
+    return guerre(p) || resistant(p) ? " " + insignesHtml(p) : "";
+  }
+  // Encart « Ses faits » en haut de la fiche d'un héros : les faits, puis le parcours daté.
+  function blocHeros(p) {
+    var l = herosDe(p);
+    if (!l.length) return "";
+    var f = p.sexe === "F" ? "e" : "";
+    var cat = { mpf: "Mort" + f + " pour la France ou au combat", cite: "Cité" + f + " ou décoré" + f, blesse: "Blessé" + f + " au combat", prisonnier: "Prisonni" + (f ? "ère" : "er") + " de guerre", combattant: "Combattant" + f, resistant: "Résistant" + f, singulier: "Destin singulier" };
+    var h = '<section class="fiche-heros"><h3>★ Ses faits</h3><ul>' + l.map(function (x) {
+      return "<li>" + (cat[x.type] ? '<span class="fh-cat">' + esc(cat[x.type]) + "</span>" : "") + esc(x.texte) + "</li>";
+    }).join("") + "</ul>";
+    if ((p.parcours || []).length) h += '<details class="ch-h" open><summary>' + (p.deces && p.deces.guerre ? "Son parcours, de l'incorporation à sa mort" : "Son parcours pendant la guerre") + "</summary>"
+      + '<ol class="ch-parcours">' + p.parcours.map(function (x) { return "<li><b>" + esc(x[0]) + "</b><span>" + esc(x[1]) + "</span></li>"; }).join("") + "</ol></details>";
+    return h + "</section>";
   }
   function nomHtml(p, complet) {
     var pr = complet ? p.prenoms : prenom(p);
@@ -1638,15 +1705,16 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
   // Réglages d'affichage (Branches ou Éventail, nombre de générations), gardés dans ce navigateur seulement.
   // « Famille » : les descendants des parents (frères, sœurs, neveux),
   // des grands-parents (oncles, cousins) ou des arrière-grands-parents de la personne choisie.
-  var mode = "branches", limite = 0, fratrieOn = true;
+  var mode = "branches", limite = 0, fratrieOn = true, couleursEp = false;
   try {
     var regl = JSON.parse(localStorage.getItem("arbre-affichage-2") || "{}");
     if (regl.mode === "eventail") mode = "eventail";
     // Le nombre de générations n'est pas gardé : on rouvre toujours sur toutes les générations ; on réduit
     // à 4 ou 6 si on le souhaite.
     if (regl.fratrie === false) fratrieOn = false;
+    if (regl.epoque) couleursEp = true;
   } catch (e) {}
-  function garderReglages() { try { localStorage.setItem("arbre-affichage-2", JSON.stringify({ mode: mode, gen: limite, fratrie: fratrieOn })); } catch (e) {} }
+  function garderReglages() { try { localStorage.setItem("arbre-affichage-2", JSON.stringify({ mode: mode, gen: limite, fratrie: fratrieOn, epoque: couleursEp })); } catch (e) {} }
   // Branches repliées ou dépliées à la main ; « forces » ouvre le chemin jusqu'à une personne cherchée.
   var fermes = new Set(), ouverts = new Set(), forces = new Set(), fratOuv = new Set();
   // Autres unions d'un ancêtre (conjoint sans enfant commun dans l'arbre) et la descendance de ce conjoint,
@@ -2024,23 +2092,28 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     var rIn = function (g) { return g <= NT ? r0 + (g - 1) * W1 : r0 + NT * W1 + (g - 1 - NT) * W2; };
     var rOut = function (g) { return rIn(g) + (g <= NT ? W1 : W2); };
     var R = rOut(maxG), M = 14, cx = R + M, cy = R + M, T = 2 * (R + M);
+    // Encoche en bas (entre côté père et côté mère) pour numéroter les générations ; panneau des générations à droite.
+    var GAP = 0.2, PW = 410, LT = T + PW;
     var pt = function (r, t) { return (cx + r * Math.sin(t)).toFixed(1) + " " + (cy - r * Math.cos(t)).toFixed(1); };
     var secteur = function (r1, r2, t0, t1) {
       var gd = t1 - t0 > Math.PI + 1e-6 ? 1 : 0;
       return "M" + pt(r2, t0) + "A" + r2 + " " + r2 + " 0 " + gd + " 1 " + pt(r2, t1) + "L" + pt(r1, t1) + "A" + r1 + " " + r1 + " 0 " + gd + " 0 " + pt(r1, t0) + "Z";
     };
     var segs = [];
-    (function poser(id, k, g) {
+    (function poser(id, k, g, anEnf) {
       var p = P.get(id);
-      if (g > 0) segs.push({ k: k, g: g, p: p });
+      // Année de naissance (ou de baptême) ; sinon estimée à 30 ans avant l'enfant, pour la couleur d'époque.
+      var an = anNum(p.naissance) || anNum(p.bapteme), est = false;
+      if (!an && anEnf) { an = anEnf - 30; est = true; }
+      if (g > 0) segs.push({ k: k, g: g, p: p, an: an, est: est });
       if (g >= maxG) return;
       [["pere", "M"], ["mere", "F"]].forEach(function (r, j) {
         var q = p[r[0]], kk = 2 * k + j;
-        if (connu(q)) poser(q, kk, g + 1);
+        if (connu(q)) poser(q, kk, g + 1, an);
         else if (manque(p, r[0])) { var x = pisteDe(id, r[1]); segs.push({ k: kk, g: g + 1, piste: x && x.piste, de: id, role: r[0] }); if (x) poserPiste(x.piste.id, kk, g + 1); }
         else if (r[0] === "pere" && pereInconnu(p)) segs.push({ k: kk, g: g + 1, de: id, role: "pere", inconnu: true });
       });
-    })(racine, 1, 0);
+    })(racine, 1, 0, null);
     function poserPiste(pid, k, g) {
       if (g >= maxG) return;
       ["M", "F"].forEach(function (sx, j) {
@@ -2073,16 +2146,30 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
         }).join("") + "</text>";
     }
     var h = "", dernier = "";
-    for (var g = 1; g <= maxG; g++) h += '<circle class="anneau" cx="' + cx + '" cy="' + cy + '" r="' + rOut(g) + '"/>';
+    // Bandes de générations : un anneau sur deux teinté, filets pleins entre les anneaux.
+    for (var g = 1; g <= maxG; g++) {
+      if (g % 2 === 0) h += '<path class="bande" fill-rule="evenodd" d="M' + (cx - rOut(g)) + " " + cy + "a" + rOut(g) + " " + rOut(g) + " 0 1 0 " + 2 * rOut(g) + " 0a" + rOut(g) + " " + rOut(g) + " 0 1 0 " + -2 * rOut(g) + " 0M" + (cx - rIn(g)) + " " + cy + "a" + rIn(g) + " " + rIn(g) + " 0 1 0 " + 2 * rIn(g) + " 0a" + rIn(g) + " " + rIn(g) + " 0 1 0 " + -2 * rIn(g) + ' 0Z"/>';
+      h += '<circle class="anneau" cx="' + cx + '" cy="' + cy + '" r="' + rOut(g) + '"/>';
+    }
+    // Statistiques par génération, pour l'encoche et le panneau.
+    var stat = [];
+    for (g = 1; g <= maxG; g++) stat[g] = { n: 0, ans: [] };
+    segs.forEach(function (s) { if (s.p) { stat[s.g].n++; if (s.an && !s.est) stat[s.g].ans.push(s.an); } });
+    var tousAns = segs.filter(function (s) { return s.p && s.an; }).map(function (s) { return s.an; });
+    var anR = anNum(P.get(racine).naissance) || new Date().getFullYear();
+    EP_A1 = Math.max(anR, Math.max.apply(null, tousAns.concat([anR])));
+    EP_A0 = Math.min(EP_A1 - 120, Math.floor(Math.min.apply(null, tousAns.concat([EP_A1])) / 10) * 10);
     segs.forEach(function (s) {
-      var n = Math.pow(2, s.g), span = 2 * Math.PI / n, t0 = -Math.PI + (s.k - n) * span, t1 = t0 + span;
-      var cls, lignes, lab, id, o = "";
+      var n = Math.pow(2, s.g), span = (2 * Math.PI - GAP) / n, t0 = -Math.PI + GAP / 2 + (s.k - n) * span, t1 = t0 + span;
+      var cls, lignes, lab, id, o = "", ep = "";
       if (s.p) {
         var v = verdictDe(s.p.id);
-        cls = "seg " + s.p.branche + " " + familleArbre(s.p.id) + " " + s.p.fiabilite + (v === "valide" ? " validee" : v === "invalide" ? " contestee" : "") + (s.p.id === choisi ? " sel" : "");
+        cls = "seg " + s.p.branche + " " + familleArbre(s.p.id) + " " + s.p.fiabilite + (v === "valide" ? " validee" : v === "invalide" ? " contestee" : "") + (s.p.id === choisi ? " sel" : "") + (s.est ? " estime" : "");
         o = (0.08 + 0.34 * s.p.certitude / 100).toFixed(2);
+        if (s.an) ep = ";--epc:" + couleurEpoque(s.an, false) + ";--epcd:" + couleurEpoque(s.an, true);
         lignes = [{ t: prenom(s.p) }, { t: (s.p.nom || "").toUpperCase() + insignesTexte(s.p), c: "nf" }, { t: vie(s.p), c: "an" }];
-        lab = nomTexte(s.p) + insignesLabel(s.p) + ", " + (vie(s.p) || "dates à trouver") + (s.p.profession ? ", " + metierCourt(s.p) : "") + ", certitude " + s.p.certitude + " %" + (aAnecdote(s.p) ? ", avec une anecdote" : "") + (v === "valide" ? ", validé" : v === "invalide" ? ", contesté" : "");
+        lab = nomTexte(s.p) + insignesLabel(s.p) + ", " + (vie(s.p) || "dates à trouver") + (s.p.profession ? ", " + metierCourt(s.p) : "") + ", certitude " + s.p.certitude + " %" + (aAnecdote(s.p) ? ", avec une anecdote" : "") + (v === "valide" ? ", validé" : v === "invalide" ? ", contesté" : "")
+          + (s.an ? ", " + (s.est ? "né(e) vers " : "né(e) en ") + s.an + ", " + epoqueDe(s.an) : "");
         id = s.p.id;
       } else if (s.piste) {
         var pe = s.piste.personne || {};
@@ -2099,7 +2186,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
         lab = (s.role === "pere" ? "Père" : "Mère") + " de " + nomTexte(P.get(s.de)) + " à trouver";
         id = s.de;
       }
-      var el = '<g class="' + esc(cls) + '" data-seg="1" data-id="' + esc(id) + '" data-k="' + s.k + '" tabindex="0" role="button" aria-label="' + esc(lab) + '"' + (o ? ' style="--o:' + o + '"' : "") + ">"
+      var el = '<g class="' + esc(cls) + '" data-seg="1" data-id="' + esc(id) + '" data-k="' + s.k + '" tabindex="0" role="button" aria-label="' + esc(lab) + '"' + (o ? ' style="--o:' + o + ep + '"' : "") + ">"
         + "<title>" + esc(lab) + "</title>"
         + '<path d="' + secteur(rIn(s.g), rOut(s.g), t0, t1) + '"/>' + texte(lignes, s.g, t0, t1)
         + (s.p && aAnecdote(s.p) ? '<circle class="marque-anec" r="3.5" cx="' + (cx + (rOut(s.g) - 7) * Math.sin((t0 + t1) / 2)).toFixed(1) + '" cy="' + (cy - (rOut(s.g) - 7) * Math.cos((t0 + t1) / 2)).toFixed(1) + '"/>' : "") + "</g>";
@@ -2112,8 +2199,61 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
       + '<text text-anchor="middle" font-size="14" transform="translate(' + cx + " " + cy + ')">'
       + '<tspan x="0" y="-12">' + esc(prenom(pr)) + '</tspan><tspan x="0" y="6" class="nf">' + esc((pr.nom || "").toUpperCase()) + "</tspan>"
       + (vie(pr) ? '<tspan x="0" y="23" class="an" font-size="11.5">' + esc(vie(pr)) + "</tspan>" : "") + "</text></g>";
-    toile.style.width = T + "px"; toile.style.height = T + "px";
-    toile.innerHTML = '<svg class="eventail" width="' + T + '" height="' + T + '" viewBox="0 0 ' + T + " " + T + '" style="pointer-events:auto">' + h + dernier + centre + "</svg>";
+    // Encoche : numéro de chaque génération, en bas de la roue.
+    var enc = "";
+    for (g = 1; g <= maxG; g++) {
+      var ry = cy + (rIn(g) + rOut(g)) / 2;
+      enc += '<g class="num-gen"><circle cx="' + cx + '" cy="' + ry.toFixed(1) + '" r="13"/><text x="' + cx + '" y="' + (ry + 4.5).toFixed(1) + '" text-anchor="middle">' + g + "</text></g>";
+    }
+    // Panneau à droite : une ligne par génération (nom, trouvés, années de naissance, époque).
+    var KP = Math.max(1, R / 360), px = 6, py = 24, pan = "";
+    pan += '<text class="pg-titre" x="' + px + '" y="' + py + '">Les générations</text>';
+    py += 14;
+    // Règle des époques (sert de légende en mode « Époque »).
+    var A0 = EP_A0, A1 = EP_A1, RW = PW - 30, rx = function (a) { return px + (a - A0) / (A1 - A0) * RW; };
+    pan += '<g class="pg-regle">';
+    for (var a = A0; a < A1; a += 5) pan += '<rect x="' + rx(a).toFixed(1) + '" y="' + py + '" width="' + (RW * 5 / (A1 - A0) + 0.6).toFixed(1) + '" height="10" style="--epc:' + couleurEpoque(a + 5, false) + ";--epcd:" + couleurEpoque(a + 5, true) + '"/>';
+    [1600, 1700, 1789, 1900, 2000].filter(function (a) { return a >= A0 + 30 && a <= A1 - 30; }).concat([A0, A1]).forEach(function (a) { pan += '<text x="' + rx(a).toFixed(1) + '" y="' + (py + 22) + '" text-anchor="middle">' + a + "</text>"; });
+    pan += "</g>";
+    py += 44;
+    for (g = 1; g <= maxG; g++) {
+      var st = stat[g], tot = Math.pow(2, g), l = st.ans.slice().sort(function (x, y) { return x - y; });
+      var plage = l.length ? (l[0] === l[l.length - 1] ? "nés en " + l[0] : "nés de " + l[0] + " à " + l[l.length - 1]) : "dates à trouver";
+      var med = l.length ? l[Math.floor(l.length / 2)] : null;
+      pan += '<g class="pg-ligne" transform="translate(' + px + " " + py + ')">'
+        + '<g class="num-gen"><circle cx="10" cy="0" r="10"/><text x="10" y="4" text-anchor="middle">' + g + "</text></g>"
+        + (med ? '<rect class="pg-ep" x="26" y="-8" width="6" height="30" rx="2" style="--epc:' + couleurEpoque(med, false) + ";--epcd:" + couleurEpoque(med, true) + '"/>' : "")
+        + '<text x="40" y="0"><tspan class="pg-nom">' + esc(nomGeneration(g)) + '</tspan><tspan class="pg-n" dx="8">' + st.n + " / " + tot + "</tspan></text>"
+        + '<text class="pg-ans" x="40" y="16">' + esc(plage) + (med ? " · " + esc(epoqueDe(med)) : "") + "</text></g>";
+      py += 44;
+    }
+    var PH = (py + 10) * KP, PY0 = Math.max(0, cy - PH / 2);
+    pan = '<g class="pan-gen" data-zone="' + [T, PY0, T + PW * KP, PY0 + PH].map(function (v) { return v.toFixed(0); }).join(",") + '" transform="translate(' + T + " " + PY0.toFixed(1) + ") scale(" + KP.toFixed(3) + ')">' + pan + "</g>";
+    LT = T + PW * KP;
+    var HH = Math.max(T, PY0 + PH);
+    toile.style.width = LT + "px"; toile.style.height = HH + "px";
+    toile.innerHTML = '<svg class="eventail' + (couleursEp ? " mode-epoque" : "") + '" width="' + LT + '" height="' + HH + '" viewBox="0 0 ' + LT + " " + HH + '" style="pointer-events:auto">' + h + dernier + centre + enc + pan + "</svg>";
+  }
+  // Nom d'une génération vue depuis la personne au centre.
+  function nomGeneration(g) {
+    return ["", "Parents", "Grands-parents", "Arrière-grands-parents", "Trisaïeux", "Quadrisaïeux"][g] || g + "ᵉ génération";
+  }
+  // Époque d'une année : règnes pour l'Ancien Régime, puis les grandes périodes de la France.
+  var EPOQUES_EV = [[1547, "sous Henri II"], [1559, "guerres de Religion"], [1589, "sous Henri IV"], [1610, "sous Louis XIII"], [1643, "sous Louis XIV"],
+    [1715, "sous Louis XV"], [1774, "sous Louis XVI"], [1789, "Révolution"], [1799, "Consulat et Empire"], [1815, "Restauration"],
+    [1830, "monarchie de Juillet"], [1848, "IIᵉ République"], [1852, "Second Empire"], [1870, "IIIᵉ République"], [1914, "Grande Guerre"],
+    [1919, "entre-deux-guerres"], [1939, "Seconde Guerre mondiale"], [1946, "IVᵉ République"], [1958, "Vᵉ République"]];
+  function epoqueDe(a) {
+    var t = "avant 1547";
+    EPOQUES_EV.forEach(function (e) { if (a >= e[0]) t = e[1]; });
+    return t;
+  }
+  // Couleur d'une année : une seule teinte (sépia), du clair (récent) au foncé (ancien) ; en sombre, l'inverse.
+  var EP_A0 = 1600, EP_A1 = 2020;
+  function couleurEpoque(a, sombre) {
+    var t = Math.max(0, Math.min(1, (EP_A1 - a) / Math.max(1, EP_A1 - EP_A0)));
+    return sombre ? "oklch(" + (25 + 25 * t).toFixed(1) + "% " + (0.02 + 0.08 * t).toFixed(3) + " 62)"
+      : "oklch(" + (96 - 34 * t).toFixed(1) + "% " + (0.02 + 0.11 * t).toFixed(3) + " 62)";
   }
 
   function dessinerArbre() {
@@ -2176,6 +2316,8 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     Array.prototype.forEach.call(toile.querySelectorAll("[data-seg]"), function (g) {
       var b = g.getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height);
     });
+    var pg = toile.querySelector(".pan-gen[data-zone]");
+    if (pg) { var r = pg.getAttribute("data-zone").split(",").map(Number); x0 = Math.min(x0, r[0]); y0 = Math.min(y0, r[1]); x1 = Math.max(x1, r[2]); y1 = Math.max(y1, r[3]); }
     return x0 < x1 ? { x: x0 - 8, y: y0 - 8, w: x1 - x0 + 16, h: y1 - y0 + 16 } : { x: 0, y: 0, w: toile.offsetWidth, h: toile.offsetHeight };
   }
   function echelleTout(z) {
@@ -2329,10 +2471,17 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     Array.prototype.forEach.call(document.querySelectorAll("#reglages button[data-mode]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-mode") === mode)); });
     Array.prototype.forEach.call(document.querySelectorAll("#reglages button[data-gen]"), function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-gen") === limite)); });
     Array.prototype.forEach.call(document.querySelectorAll("#reglages button[data-fratrie]"), function (b) { b.setAttribute("aria-pressed", String(fratrieOn)); });
+    Array.prototype.forEach.call(document.querySelectorAll("#reglages button[data-couleurs]"), function (b) { b.setAttribute("aria-pressed", String((b.getAttribute("data-couleurs") === "epoque") === couleursEp)); });
     cadre.setAttribute("aria-label", mode === "eventail" ? "Éventail des ancêtres" : "Arbre des ancêtres, frères, sœurs et descendants");
   }
   document.getElementById("reglages").addEventListener("click", function (e) {
-    var b = e.target.closest("button[data-fratrie]");
+    var b = e.target.closest("button[data-couleurs]");
+    if (b) {
+      couleursEp = b.getAttribute("data-couleurs") === "epoque"; garderReglages(); majReglages();
+      var sv = toile.querySelector("svg.eventail"); if (sv) sv.classList.toggle("mode-epoque", couleursEp);
+      return;
+    }
+    b = e.target.closest("button[data-fratrie]");
     if (b) { fratrieOn = !fratrieOn; garderReglages(); majReglages(); dessinerArbre(); vueDepart(true); return; }
     b = e.target.closest("button[data-mode]");
     if (b) {
@@ -3622,7 +3771,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     h += '<div class="fermer"><span>Piste</span><button class="bouton" id="fermer-fiche">Fermer</button></div>';
     h += '<div class="outils-fiche">' + boutonImprimer() + "</div>";
     h += '<h2>' + nomHtml(pe, true) + etoileFiche(pe) + " " + pastille(x.certitude) + "</h2>" + blocPortraits(pe) + blocParente(id) + blocAlertes(id);
-    h += resumeFiche(pe, true);
+    h += resumeFiche(pe, true) + blocHeros(pe);
     h += '<div class="puces"><span class="puce ouverte">Piste à valider</span><span class="puce">' + esc(x.lien + " " + de(nomTexte(P.get(x.pour) || (PR.get(x.pour) || {}).personne || {}))) + "</span>" + puceNouveau(id) + puceVerdict(id) + "</div>";
     var man = (D.manques || {})[id] || [];
     h += '<div class="encart piste-e"><b>Piste à ' + esc(x.certitude) + " % : je pense avoir trouvé cette personne, sans preuve suffisante.</b>" + (man.length ? "<p>Pour la confirmer : " + esc(man.map(manqueLisible).join(" ; ")) + ".</p>" : "<p>" + esc(x.pourquoi || "") + "</p>") + "</div>";
@@ -3653,7 +3802,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     h += "<h2>" + nomHtml(p, true) + etoileFiche(p) + " " + pastille(p.certitude) + "</h2>";
     h += blocPortraits(p);
     if (nomEpouse(p)) h += '<p class="ep">(' + esc(nomEpouse(p).replace(/^ép\. /, "épouse ")) + ")</p>";
-    h += blocParente(id) + resumeFiche(p, false) + blocAlertes(id);
+    h += blocParente(id) + resumeFiche(p, false) + blocHeros(p) + blocAlertes(id);
     var puceVal = p.validation_auto ? '<span class="puce prouve" title="' + esc("Règle : " + p.validation_auto.regle + ". Tu peux la contester.") + '">Validé par la règle, ' + esc(dateLongue({ date: p.validation_auto.date })) + "</span>" : p.valide_claude ? '<span class="puce" title="Certitude fondée sur des actes lus : sortie des pistes. Tu peux la contester.">Vérifié par Claude</span>' : "";
     h += '<div class="puces"><span class="puce ' + esc(p.fiabilite) + '">' + esc(FIAB[p.fiabilite] || "") + "</span>"
       + (BRANCHE[p.branche] ? '<span class="puce">Branche ' + BRANCHE[p.branche].toLowerCase() + "</span>" : "")
@@ -4128,7 +4277,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     if (v !== "raconter" && AENV.recit && !document.getElementById("vue-raconter").hidden) bandeau("recit");
     if (v !== "arbre" && choisi && AENV["avis:" + choisi] && !document.getElementById("vue-arbre").hidden) bandeau("avis:" + choisi);
     document.body.classList.toggle("sur-arbre", v === "arbre");
-    ["histoires", "frise", "arbre", "raconter", "demarches", "valider", "questions", "liste", "carte", "heros"].forEach(function (x) {
+    ["histoires", "frise", "arbre", "raconter", "demarches", "valider", "questions", "liste", "carte", "heros", "motifs"].forEach(function (x) {
       document.getElementById("vue-" + x).hidden = x !== v;
       document.getElementById("tab-" + x).setAttribute("aria-selected", String(x === v));
     });
@@ -4141,12 +4290,269 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     if (v === "histoires") dessinerHistoires();
     if (v === "frise") dessinerFrise();
     if (v === "heros") dessinerHeros();
+    if (v === "motifs") dessinerMotifs();
     if (v === "raconter") dessinerRaconter();
     if (v === "demarches") dessinerDemarches();
     if (v === "arbre" && !arbreCadre) { arbreCadre = true; requestAnimationFrame(function () { vueDepart(false); }); }
   }
   document.querySelector(".onglets").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-vue]"); if (b) montrer(b.getAttribute("data-vue"));
+  });
+
+  // ---------- Patterns et statistiques de famille, ex-« Motifs » ----------
+  // Tout est calculé ici à partir de l'arbre : personnes et pistes (frères et sœurs trouvés dans les registres compris).
+  // Deux registres séparés : « ce que montrent les actes » (calcul) et « lecture psychogénéalogique » (hypothèses, repliées).
+  var MOT = { fam: "", pistes: true };
+  try { MOT.fam = localStorage.getItem("motifs-fam") || ""; MOT.pistes = localStorage.getItem("motifs-pistes") !== "0"; } catch (e) {}
+  function motGroupes() {
+    var nomF = function (i, d) { var p = P.get(i); return p ? String(p.nom || "").replace(/\s*\[[^\]]*\]/g, "") : d; };
+    return [["", "Toute la famille"]].concat(FAM_COULEURS.map(function (f, k) { return [f[1], (FAMS[k] || {}).nom || nomF(f[0], "Famille " + (k + 1))]; }));
+  }
+  function motDate(e) {
+    var m = e && e.date ? /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/.exec(String(e.date)) : null;
+    return m ? { y: +m[1], m: m[2] ? +m[2] : 0, d: m[3] ? +m[3] : 0, approx: !!e.approx } : null;
+  }
+  function motJours(a, b) { return (Date.UTC(b.y, (b.m || 7) - 1, b.d || 1) - Date.UTC(a.y, (a.m || 7) - 1, a.d || 1)) / 864e5; }
+  // Âge en années : exact si les deux dates sont complètes, sinon différence des années.
+  function motAge(a, b) { if (!a || !b) return null; return a.d && b.d ? motJours(a, b) / 365.2425 : b.y - a.y; }
+  function motNorm(s) { return sansAccent(String(s || "").replace(/\s*\[[^\]]*\]/g, "").replace(/\(.*?\)/g, "")).trim(); }
+  function motPrenom(p) { var l = motNorm(p.prenoms).split(/[\s,-]+/).filter(Boolean); return l[0] && /^(jean|marie)$/.test(l[0]) && l[1] ? l[0] + " " + l[1] : (l[0] || ""); }   // « Jean Baptiste » ≠ « Jean Pierre »
+  function motCommune(e) { return e && e.lieu ? motNorm(String(e.lieu).split(/[,(]/)[0]) : ""; }
+  // La liste de travail : personnes, puis pistes si demandé (sauf conjoints et enfants hors lignée).
+  function motEntites() {
+    var l = D.personnes.map(function (p) { return { id: p.id, p: p, piste: false }; });
+    var cle = function (p) { return motNorm(p.prenoms) + "|" + motNorm(p.nom) + "|" + annee(p.naissance); }, deja = new Set(D.personnes.map(cle));
+    if (MOT.pistes) PROPS.forEach(function (x) { if (x.personne && /^(pere|mere|parent|fratrie)$/.test(x.role) && !deja.has(cle(x.personne))) l.push({ id: x.id, p: x.personne, piste: true, x: x }); });
+    l.forEach(function (e) {
+      var base = e.piste && e.x.role === "fratrie" ? e.x.pour : e.id;
+      e.pere = parentDe(base, "pere"); e.mere = parentDe(base, "mere");
+      if (!MOT.pistes) { if (e.pere && !P.has(e.pere)) e.pere = null; if (e.mere && !P.has(e.mere)) e.mere = null; }
+      e.fam = familleDe(e.piste ? basePiste(e.id) : e.id) || (e.piste ? familleDe(e.x.pour) : "");
+      e.n = motDate(e.p.naissance); e.dc = motDate(e.p.deces);
+      e.age = e.n && e.dc && !e.p.vivant ? motAge(e.n, e.dc) : null;
+      if (e.age != null && (e.age < 0 || e.age > 110)) e.age = null;
+    });
+    return l;
+  }
+  function motGarde(e) { return !MOT.fam || e.fam === MOT.fam; }
+  function motAncien(e) { return !e.p.vivant && (!e.n || e.n.y < 1925); }   // motifs sensibles : seulement les cas anciens
+  function motLien(e) { return lienSeul(e.id) + (e.n || e.dc ? ' <span class="date">' + esc((e.n ? e.n.y : "?") + (e.dc ? "–" + e.dc.y : "")) + "</span>" : ""); }
+  function motMoy(l) { return l.length ? l.reduce(function (s, x) { return s + x; }, 0) / l.length : null; }
+  function motMed(l) { if (!l.length) return null; var s = l.slice().sort(function (a, b) { return a - b; }), k = s.length >> 1; return s.length % 2 ? s[k] : (s[k - 1] + s[k]) / 2; }
+  function motAns(x) { return x == null ? "—" : Math.round(x) + " ans"; }
+  function motPct(a, b) { return b ? Math.round(100 * a / b) + " %" : "—"; }
+  function motCarte(id, titre, resume, corps, psy, base) {
+    return '<section class="motif" id="motif-' + id + '"><h3>' + esc(titre) + "</h3>" + (resume ? '<p class="m-res">' + resume + "</p>" : "")
+      + (corps || "") + (base ? '<p class="m-base">' + esc(base) + "</p>" : "")
+      + (psy ? '<details class="m-psy"><summary>Lecture psychogénéalogique (hypothèse, pas un fait)</summary><p>' + psy + "</p></details>" : "") + "</section>";
+  }
+  function motListe(l, max) {
+    if (!l.length) return '<p class="m-vide">Aucun cas dans l\'arbre pour l\'instant.</p>';
+    var v = l.slice(0, max || 12), r = l.slice(max || 12);
+    return '<ul class="m-cas">' + v.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>"
+      + (r.length ? '<details class="m-plus"><summary>' + r.length + " autres cas</summary><ul class=\"m-cas\">" + r.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></details>" : "");
+  }
+
+  function dessinerMotifs() {
+    var TOUS = motEntites(), E = TOUS.filter(motGarde), G = motGroupes(), PAR = new Map(TOUS.map(function (e) { return [e.id, e]; }));
+    var enf = new Map();   // couple « père|mère » → enfants
+    TOUS.forEach(function (e) { if (!e.pere && !e.mere) return; var k = (e.pere || "?") + "|" + (e.mere || "?"); if (!enf.has(k)) enf.set(k, []); enf.get(k).push(e); });
+    enf.forEach(function (l) { l.sort(function (a, b) { return (a.n ? a.n.y * 400 + a.n.m * 32 + a.n.d : 1e9) - (b.n ? b.n.y * 400 + b.n.m * 32 + b.n.d : 1e9); }); });
+    var nomCouple = function (k) { var x = k.split("|").map(function (i) { return PAR.get(i) ? nomTexte(PAR.get(i).p) : "?"; }); return x.join(" et "); };
+    var h = '<div class="motifs-tete"><h2>Patterns et statistiques de famille</h2><p>Ce qui se répète d\'une génération à l\'autre, calculé à partir des actes de l\'arbre. Chaque motif donne le nombre de cas et les personnes concernées ; touche un nom pour ouvrir sa fiche. Sous chaque motif, une « lecture psychogénéalogique » repliée rapporte ce que certains auteurs y voient : ce sont des hypothèses, pas des faits, et avec des centaines d\'ancêtres des coïncidences arrivent forcément par hasard.</p>'
+      + '<div class="segment filtre-famille" role="group" aria-label="Famille"><span class="lbl">Famille</span>' + G.map(function (g) { return '<button data-motifs-fam="' + g[0] + '" aria-pressed="' + (MOT.fam === g[0]) + '">' + esc(g[1]) + "</button>"; }).join("") + "</div>"
+      + '<label class="m-opt"><input type="checkbox" data-motifs-pistes' + (MOT.pistes ? " checked" : "") + "> Compter aussi les pistes (frères, sœurs et ancêtres trouvés dans les registres, pas encore validés)</label>"
+      + '<nav class="m-sommaire" aria-label="Motifs">' + [["vie", "Durée de vie"], ["prenom", "Prénom redonné"], ["transmis", "Prénoms transmis"], ["avant", "Naissance avant 9 mois"], ["naturel", "Enfants naturels"], ["remariage", "Veuvages et remariages"], ["couches", "Mère et enfant"], ["enfants", "Enfants morts jeunes"], ["metier", "Métiers"], ["lieux", "Rester ou partir"], ["mariage", "Âge au mariage"], ["alliances", "Alliances répétées"], ["dates", "Dates qui coïncident"], ["memoires", "Mémoires de famille"]].map(function (s) { return '<a href="#motif-' + s[0] + '">' + esc(s[1]) + "</a>"; }).join("") + "</nav></div>";
+
+    // 1. Durée de vie : par famille, hommes / femmes / ensemble ; toutes les vies et vies d'adultes (après 15 ans).
+    var cellule = function (l) { var m = motMoy(l); return '<td><b>' + motAns(m) + '</b><span class="m-n">' + l.length + "</span>" + (m != null ? '<i class="m-barre" style="width:' + Math.round(m) + '%"></i>' : "") + "</td>"; };
+    var tableVie = function (min) {
+      return '<table class="m-tab"><thead><tr><th>Famille</th><th>Hommes</th><th>Femmes</th><th>Ensemble</th><th>Médiane</th></tr></thead><tbody>' + G.map(function (g) {
+        var l = TOUS.filter(function (e) { return e.age != null && e.age >= min && (!g[0] || e.fam === g[0]); });
+        var ages = function (s) { return l.filter(function (e) { return !s || e.p.sexe === s; }).map(function (e) { return e.age; }); };
+        return '<tr' + (MOT.fam === g[0] ? ' class="m-sel"' : "") + "><th>" + esc(g[1]) + "</th>" + cellule(ages("M")) + cellule(ages("F")) + cellule(ages("")) + "<td>" + motAns(motMed(ages(""))) + "</td></tr>";
+      }).join("") + "</tbody></table>";
+    };
+    var siecles = {}; E.forEach(function (e) { if (e.age == null || e.age < 15) return; var s = Math.floor(e.n.y / 100) + 1; (siecles[s] = siecles[s] || { M: [], F: [] })[e.p.sexe === "F" ? "F" : "M"].push(e.age); });
+    var doyens = E.filter(function (e) { return e.age != null; }).sort(function (a, b) { return b.age - a.age; }).slice(0, 5);
+    h += motCarte("vie", "Durée de vie moyenne",
+      "Âge au décès des personnes dont on connaît la naissance et la mort (le petit nombre gris dit sur combien de vies porte la moyenne).",
+      "<h4>Toutes les vies, enfants morts jeunes compris</h4>" + tableVie(0)
+      + "<h4>Vies d'adultes (morts après 15 ans)</h4><p class=\"m-aide\">Autrefois, beaucoup d'enfants mouraient avant 5 ans : ils font baisser la moyenne. Ce second tableau montre combien de temps vivaient ceux qui avaient passé l'enfance.</p>" + tableVie(15)
+      + "<h4>Par siècle de naissance (adultes" + (MOT.fam ? ", famille choisie" : "") + ")</h4><table class=\"m-tab\"><thead><tr><th>Né au</th><th>Hommes</th><th>Femmes</th></tr></thead><tbody>"
+      + Object.keys(siecles).sort().map(function (s) { return "<tr><th>" + s + "<sup>e</sup> siècle</th>" + cellule(siecles[s].M) + cellule(siecles[s].F) + "</tr>"; }).join("") + "</tbody></table>"
+      + "<h4>Les plus longues vies</h4>" + motListe(doyens.map(function (e) { return motLien(e) + " : " + motAns(e.age); })),
+      "Les familles se racontent souvent par leurs « âges de mort » (« chez nous, les hommes partent jeunes »). La psychogénéalogie y voit parfois une loyauté : ne pas dépasser l'âge d'un parent. Les chiffres ci-dessus suivent surtout l'histoire (épidémies, guerres, accouchements, conditions de travail) ; voir aussi « Dates qui coïncident ».",
+      "Les âges calculés à partir d'un âge au décès (« environ 60 ans ») sont comptés ; les vivants ne le sont pas.");
+
+    // 2. Prénom redonné après la mort d'un enfant.
+    var redon = [];
+    enf.forEach(function (l, k) {
+      if (!l.some(motGarde)) return;
+      l.forEach(function (b, j) { for (var i = 0; i < j; i++) { var a = l[i]; if (motPrenom(a.p) && motPrenom(a.p) === motPrenom(b.p) && a.p.sexe === b.p.sexe) {
+        var mort = a.dc && b.n ? (motJours(a.dc, b.n) >= 0 ? "l'aîné" + (a.p.sexe === "F" ? "e" : "") + " était mort" + (a.p.sexe === "F" ? "e" : "") + " en " + a.dc.y : "les deux ont vécu en même temps") : "décès de l'aîné" + (a.p.sexe === "F" ? "e" : "") + " inconnu";
+        redon.push(esc((String(a.p.prenoms || "").match(motPrenom(a.p).indexOf(" ") > 0 ? /^[^\s,-]+[\s-]+[^\s,-]+/ : /^[^\s,-]+/) || [""])[0]) + " : " + motLien(a) + " puis " + motLien(b) + ' <span class="m-q">— ' + esc(mort) + ", enfants de " + esc(nomCouple(k)) + "</span>"); break; } } });
+    });
+    h += motCarte("prenom", "Prénom redonné dans une même fratrie", "<b>" + redon.length + "</b> fois, un enfant a reçu le prénom d'un frère ou d'une sœur aîné(e).", motListe(redon),
+      "Pratique courante jusqu'au XIX<sup>e</sup> siècle : on redonnait le prénom d'un enfant mort, souvent celui du parrain ou d'un grand-parent. Françoise Dolto et Anne Ancelin Schützenberger parlent d'« enfant de remplacement », qui porterait le deuil de celui dont il a reçu le nom. Rien ne permet de le vérifier pour nos ancêtres.");
+
+    // 3. Prénoms transmis par les parents et grands-parents.
+    var nPar = 0, nGp = 0, nBase = 0, ex = [];
+    E.forEach(function (e) {
+      var pr = motPrenom(e.p); if (!pr) return;
+      var par = PAR.get(e.p.sexe === "F" ? e.mere : e.pere), gps = [e.pere, e.mere].map(function (i) { var x = PAR.get(i); return x ? [x.pere, x.mere] : []; }).reduce(function (a, b) { return a.concat(b); }, []).map(function (i) { return PAR.get(i); }).filter(Boolean);
+      if (!par && !gps.length) return;
+      nBase++;
+      var tous = function (x) { return motNorm(x.p.prenoms).split(/[\s,-]+/); };
+      var deP = par && tous(par).indexOf(pr) >= 0, deG = gps.filter(function (g) { return g.p.sexe === e.p.sexe && tous(g).indexOf(pr) >= 0; })[0];
+      if (deP) nPar++; if (deG) nGp++;
+      if ((deP || deG) && ex.length < 40) ex.push(motLien(e) + ' <span class="m-q">— comme ' + (deP ? (e.p.sexe === "F" ? "sa mère " : "son père ") + esc(nomTexte(par.p)) : "") + (deP && deG ? " et " : "") + (deG ? (e.p.sexe === "F" ? "sa grand-mère " : "son grand-père ") + esc(nomTexte(deG.p)) : "") + "</span>");
+    });
+    h += motCarte("transmis", "Prénoms transmis", "Parmi les " + nBase + " personnes dont on connaît un parent ou un grand-parent, <b>" + motPct(nPar, nBase) + "</b> portent un prénom de leur père (fils) ou de leur mère (fille), <b>" + motPct(nGp, nBase) + "</b> un prénom d'un grand-parent du même sexe.", motListe(ex),
+      "Transmettre un prénom, c'est souvent honorer un parrain ou un aïeul. Certains psychogénéalogistes y lisent une « mission » confiée à l'enfant. Pour la recherche, c'est surtout un indice précieux pour départager des homonymes.");
+
+    // 4. Naissance moins de 9 mois après le mariage des parents (cas anciens seulement).
+    var avant = [], nPrem = 0;
+    enf.forEach(function (l, k) {
+      var ids = k.split("|"), pe = PAR.get(ids[0]), me = PAR.get(ids[1]); if (!pe || !me) return;
+      var u = (pe.p.conjoints || []).filter(function (c) { return c.id === ids[1] && c.date; })[0] || (me.p.conjoints || []).filter(function (c) { return c.id === ids[0] && c.date; })[0];
+      var dm = u && motDate(u); if (!dm || !dm.d) return;
+      var a = l.filter(function (e) { return e.n && e.n.d; })[0]; if (!a || !motAncien(a) || !motGarde(a)) return;
+      nPrem++;
+      var j = motJours(dm, a.n);
+      if (j < 245) avant.push(motLien(a) + ' <span class="m-q">— ' + (j < 0 ? "né" + (a.p.sexe === "F" ? "e" : "") + " " + Math.round(-j / 30.4) + " mois avant le mariage de ses parents (" + dm.y + ")" : "né" + (a.p.sexe === "F" ? "e" : "") + " " + (j < 61 ? Math.round(j) + " jours" : Math.round(j / 30.4) + " mois") + " après le mariage") + "</span>");
+    });
+    h += motCarte("avant", "Naissance moins de 9 mois après le mariage", "Sur " + nPrem + " premiers enfants dont on connaît le jour de naissance et le jour du mariage des parents, <b>" + avant.length + "</b> sont nés moins de 8 mois après le mariage ou avant.", motListe(avant),
+      "Le mariage « réparait » une grossesse : c'était fréquent à la campagne (souvent 10 à 20 % des premières naissances au XVIII<sup>e</sup> siècle selon les démographes). La psychogénéalogie y cherche parfois des « secrets » transmis sans être dits ; ici, l'acte le dit simplement.",
+      "Cas anciens seulement (personnes nées avant 1925 et décédées).");
+
+    // 5. Enfants naturels, père non nommé.
+    var nat = E.filter(function (e) { return motAncien(e) && (/naturel/i.test(e.p.filiation || "") || e.p.sansPere || /enfant naturel|fils naturel|fille naturelle|père (non dénommé|inconnu)/i.test(e.p.notes || "")); });
+    h += motCarte("naturel", "Enfants naturels et pères non nommés", "<b>" + nat.length + "</b> personne(s) dans l'arbre.", motListe(nat.map(function (e) { return motLien(e) + (e.p.filiation ? ' <span class="m-q">— ' + esc(e.p.filiation) + "</span>" : ""); })),
+      "Un père absent de l'acte n'est pas un père inconnu de la famille : reconnaissance plus tard, légitimation au mariage de la mère, ou silence voulu. Nicolas Abraham et Maria Torok parlent de « fantôme » quand un secret de filiation pèse sur les générations suivantes ; c'est une théorie, pas une observation.",
+      "Cas anciens seulement.");
+
+    // 6. Veuvages et remariages.
+    var rem = E.filter(function (e) { var ids = {}; (e.p.conjoints || []).forEach(function (c) { if (c.id) ids[c.id] = 1; }); return Object.keys(ids).length >= 2 || /(secondes|deuxièmes|troisièmes|quatrièmes) noces/i.test(e.p.notes || ""); });
+    var cnt = function (s) { var b = E.filter(function (e) { return e.p.sexe === s && (e.p.conjoints || []).length; }).length, r = rem.filter(function (e) { return e.p.sexe === s; }).length; return r + " sur " + b + " (" + motPct(r, b) + ")"; };
+    h += motCarte("remariage", "Veuvages et remariages", "Mariés plusieurs fois : hommes " + cnt("M") + ", femmes " + cnt("F") + ".",
+      motListe(rem.map(function (e) { var n = (e.p.conjoints || []).length; var t = /troisièmes noces/i.test(e.p.notes || "") ? "trois mariages" : n >= 2 ? n + " conjoints connus" : "remarié" + (e.p.sexe === "F" ? "e" : ""); return motLien(e) + ' <span class="m-q">— ' + t + "</span>"; })),
+      "Autrefois, un veuf avec de jeunes enfants se remariait souvent dans l'année : c'était une nécessité, pas un oubli. La psychogénéalogie parle de « deuils non faits » quand les remariages rapides se répètent dans une lignée.");
+
+    // 7. Mère morte peu après une naissance ; enfant mort peu après sa mère.
+    var couches = [];
+    E.forEach(function (e) {
+      var me = PAR.get(e.mere); if (!me || !me.dc || !e.n || !motGarde(e)) return;
+      var j = motJours(e.n, me.dc);
+      if (j >= 0 && j <= 60 && e.n.d && me.dc.d) couches.push(motLien(me) + ' <span class="m-q">— morte ' + Math.round(j) + " jours après la naissance de</span> " + motLien(e));
+      if (e.dc && e.dc.d && me.dc.d) { var k = motJours(me.dc, e.dc); if (k >= 0 && k <= 60 && motAge(e.n, e.dc) < 3) couches.push(motLien(e) + ' <span class="m-q">— mort' + (e.p.sexe === "F" ? "e" : "") + " " + Math.round(k) + " jours après sa mère</span> " + motLien(me)); }
+    });
+    h += motCarte("couches", "Une mère et son enfant, à quelques jours d'écart", "<b>" + couches.length + "</b> cas : une mère morte dans les deux mois d'un accouchement, ou un tout-petit mort dans les deux mois après sa mère.", motListe(couches),
+      "La cause n'est presque jamais écrite : « sans doute des suites de l'accouchement » reste une lecture. Ces morts marquent les familles ; certains auteurs y relient des peurs de l'accouchement transmises sans être dites.");
+
+    // 8. Enfants morts jeunes : par siècle et par couple.
+    var parS = {}, parCouple = [];
+    E.forEach(function (e) { if (!e.n || !e.dc) return; var s = Math.floor(e.n.y / 100) + 1, x = parS[s] = parS[s] || [0, 0, 0]; x[0]++; if (e.age < 1) x[1]++; if (e.age < 5) x[2]++; });
+    enf.forEach(function (l, k) { if (!l.some(motGarde)) return; var m = l.filter(function (e) { return e.age != null && e.age < 5; }); if (m.length >= 2) parCouple.push([m.length, l.length, k]); });
+    parCouple.sort(function (a, b) { return b[0] - a[0]; });
+    h += motCarte("enfants", "Enfants morts jeunes",
+      "Parmi les personnes dont on connaît naissance et décès, part de celles mortes avant 1 an et avant 5 ans, par siècle de naissance.",
+      '<table class="m-tab"><thead><tr><th>Né au</th><th>Vies connues</th><th>Mort avant 1 an</th><th>Avant 5 ans</th></tr></thead><tbody>'
+      + Object.keys(parS).sort().map(function (s) { var x = parS[s]; return "<tr><th>" + s + "<sup>e</sup> siècle</th><td>" + x[0] + "</td><td>" + motPct(x[1], x[0]) + "</td><td>" + motPct(x[2], x[0]) + "</td></tr>"; }).join("") + "</tbody></table>"
+      + "<h4>Couples qui ont perdu au moins deux enfants avant 5 ans</h4>" + motListe(parCouple.map(function (c) { return esc(nomCouple(c[2])) + ' <span class="m-q">— ' + c[0] + " enfant(s) sur " + c[1] + " connus</span>"; })),
+      "Avant 1850, un enfant sur quatre environ mourait avant un an en France : ces chiffres sont d'abord ceux de l'époque. La psychogénéalogie s'intéresse aux enfants « oubliés », jamais nommés dans les récits de famille : les retrouver dans les registres leur rend une place.",
+      "Les enfants morts jeunes sont mieux connus dans les familles où les registres ont été lus page à page : les écarts entre familles disent aussi où l'on a cherché.");
+
+    // 9. Métiers : de père en fils.
+    var mot1 = function (s) { return motNorm(s).split(/[\s,;]+/).filter(function (w) { return w.length > 2 && !/^(dans|chez|pour|puis|avec|aux|des|les)$/.test(w); })[0] || ""; };
+    var meme = 0, paires = 0, lm = [], metiers = {}, jolis = {};
+    E.forEach(function (e) {
+      var w = mot1(e.p.profession); if (w) { metiers[w] = (metiers[w] || 0) + 1; if (!jolis[w]) jolis[w] = (String(e.p.profession).match(/[^\s,;]+/g) || []).filter(function (x) { return motNorm(x) === w; })[0] || w; }
+      if (e.p.sexe !== "M" || !w) return; var pe = PAR.get(e.pere), wp = pe && mot1(pe.p.profession); if (!wp) return;
+      paires++; if (wp === w) { meme++; lm.push(motLien(e) + ' <span class="m-q">— ' + esc(jolis[w] || w) + " comme son père</span> " + motLien(pe)); }
+    });
+    var top = Object.keys(metiers).sort(function (a, b) { return metiers[b] - metiers[a]; }).slice(0, 10);
+    h += motCarte("metier", "Métiers de père en fils", "Sur " + paires + " pères et fils dont on connaît les deux métiers, <b>" + motPct(meme, paires) + "</b> exercent le même métier.",
+      '<p class="m-aide">Métiers les plus fréquents : ' + top.map(function (w) { return esc(jolis[w] || w) + " (" + metiers[w] + ")"; }).join(", ") + ".</p>" + motListe(lm),
+      "Ivan Boszormenyi-Nagy parle de « loyautés invisibles » : refaire le métier du père, ou au contraire s'en affranchir, comme une dette envers sa lignée. Historiquement, le métier se transmettait surtout avec la terre, l'atelier et l'apprentissage.",
+      "Seul le premier mot du métier est comparé (« manœuvre », « laboureur »…).");
+
+    // 10. Rester ou partir.
+    var b1 = 0, s1 = 0, b2 = 0, s2 = 0, partis = [];
+    E.forEach(function (e) {
+      var cn = motCommune(e.p.naissance), cd = motCommune(e.p.deces);
+      if (cn && cd) { b1++; if (cn === cd) s1++; }
+      var pe = PAR.get(e.pere) || PAR.get(e.mere), cp = pe && motCommune(pe.p.naissance);
+      if (cn && cp) { b2++; if (cn === cp) s2++; else if (partis.length < 60) partis.push(motLien(e) + ' <span class="m-q">— né' + (e.p.sexe === "F" ? "e" : "") + " à " + esc(e.p.naissance.lieu) + ", son parent à " + esc(pe.p.naissance.lieu) + "</span>"); }
+    });
+    h += motCarte("lieux", "Rester au village ou partir", "<b>" + motPct(s1, b1) + "</b> meurent dans leur commune de naissance (sur " + b1 + ") ; <b>" + motPct(s2, b2) + "</b> naissent dans la même commune que leur parent (sur " + b2 + ").",
+      "<h4>Naissances ailleurs que celle du parent</h4>" + motListe(partis, 10),
+      "Les départs (exode rural, guerres, mariages) se lisent sur l'onglet Carte. La psychogénéalogie parle parfois de « répétition de l'exil » quand plusieurs générations quittent leur lieu au même âge.");
+
+    // 11. Âge au mariage et écart d'âge.
+    var am = { M: [], F: [] }, ecarts = [], ageMar = function (e, c) { var d = motDate(c); return d && e.n ? motAge(e.n, d) : null; };
+    E.forEach(function (e) { (e.p.conjoints || []).forEach(function (c) {
+      var a = ageMar(e, c); if (a != null && a >= 12 && a < 90) am[e.p.sexe === "F" ? "F" : "M"].push(a);
+      var o = PAR.get(c.id); if (e.p.sexe === "M" && o && o.n && e.n && c.date) ecarts.push(e.n && o.n ? o.n.y - e.n.y : null);
+    }); });
+    ecarts = ecarts.filter(function (x) { return x != null; });
+    h += motCarte("mariage", "Âge au mariage", "Âge moyen au mariage : hommes <b>" + motAns(motMoy(am.M)) + "</b> (" + am.M.length + " mariages), femmes <b>" + motAns(motMoy(am.F)) + "</b> (" + am.F.length + "). L'homme est en moyenne <b>" + (ecarts.length ? Math.round(motMoy(ecarts) * 10) / 10 : "—") + " ans</b> plus âgé que sa femme (" + ecarts.length + " couples).", "",
+      "Se marier au même âge que son père ou sa mère est une des « répétitions » que relève Anne Ancelin Schützenberger. Les démographes y voient d'abord la règle de l'époque : vers 27 ans pour les hommes et 25 ans pour les femmes au XVIII<sup>e</sup> siècle.",
+      "Remariages compris ; âge exact quand les deux dates sont complètes.");
+
+    // 12. Alliances répétées entre deux noms, et ancêtres présents deux fois (implexe).
+    var paireN = {};
+    E.forEach(function (e) { if (e.p.sexe !== "M") return; (e.p.conjoints || []).forEach(function (c) { var o = PAR.get(c.id); if (!o) return; var k = [motNorm(e.p.nom), motNorm(o.p.nom)].sort().join(" × "); (paireN[k] = paireN[k] || []).push(motLien(e) + " et " + motLien(o)); }); });
+    var rep = Object.keys(paireN).filter(function (k) { return paireN[k].length >= 2 && k.split(" × ")[0] !== k.split(" × ")[1]; });
+    var chemins = new Map(), pile = [[D.racine, 0]];
+    while (pile.length) { var x = pile.pop(); if (x[1] > 30) continue; chemins.set(x[0], (chemins.get(x[0]) || 0) + 1); var px = P.get(x[0]); if (px) { if (px.pere) pile.push([px.pere, x[1] + 1]); if (px.mere) pile.push([px.mere, x[1] + 1]); } }
+    var implexe = []; chemins.forEach(function (n, i) { if (n >= 2 && P.has(i) && motGarde(PAR.get(i) || {})) implexe.push(motLien(PAR.get(i)) + ' <span class="m-q">— ' + n + " fois ancêtre</span>"); });
+    h += motCarte("alliances", "Alliances répétées et ancêtres en double",
+      "<b>" + rep.length + "</b> paire(s) de noms de famille se sont unies plusieurs fois ; <b>" + implexe.length + "</b> ancêtre(s) apparaissent deux fois ou plus dans l'ascendance (mariages entre cousins : c'est l'« implexe »).",
+      rep.map(function (k) { return "<h4>" + esc(k) + "</h4>" + motListe(paireN[k], 6); }).join("") + (implexe.length ? "<h4>Ancêtres présents plusieurs fois</h4>" + motListe(implexe) : ""),
+      "Dans un village, on épousait souvent dans les mêmes familles : la terre restait groupée. Avant la Révolution, un mariage entre cousins proches demandait une dispense, notée dans l'acte. La psychogénéalogie y voit parfois des « clans » qui se referment ; l'histoire y voit d'abord des villages de quelques centaines d'habitants.",
+      "Alliances : deux couples ou plus entre les mêmes noms. Implexe : calculé à partir de la personne en tête de l'arbre.");
+
+    // 13. Dates qui coïncident : même jour et même mois entre parent et enfant ; mort au même âge que le parent du même sexe.
+    var evts = function (e) { var l = []; [["naissance", "naît"], ["deces", "meurt"]].forEach(function (k) { var d = motDate(e.p[k[0]]); if (d && d.d) l.push([d, k[1]]); }); (e.p.conjoints || []).forEach(function (c) { var d = motDate(c); if (d && d.d) l.push([d, "se marie"]); }); return l; };
+    var coin = [], comp = 0, memeAge = [], compAge = 0;
+    E.forEach(function (e) {
+      [e.pere, e.mere].forEach(function (pid) {
+        var pa = PAR.get(pid); if (!pa) return;
+        var a = evts(e), b = evts(pa);
+        a.forEach(function (x) { b.forEach(function (y) { if (pid === e.mere && y[1] === "se marie" && PAR.get(e.pere) && evts(PAR.get(e.pere)).some(function (z) { return z[1] === "se marie" && z[0].y === y[0].y && z[0].m === y[0].m && z[0].d === y[0].d; })) return; comp++; if (x[0].m === y[0].m && x[0].d === y[0].d) coin.push(motLien(e) + " " + x[1] + " le " + x[0].d + " " + MOIS[x[0].m - 1] + " " + x[0].y + ' <span class="m-q">— ' + (pa.p.sexe === "F" ? "sa mère" : "son père") + "</span> " + motLien(pa) + " " + y[1] + " le même jour en " + y[0].y); }); });
+        if (pa.p.sexe === e.p.sexe && e.age != null && pa.age != null && e.age >= 15) { compAge++; if (Math.abs(e.age - pa.age) < 1) memeAge.push(motLien(e) + " meurt à " + motAns(e.age) + ' <span class="m-q">— comme ' + (pa.p.sexe === "F" ? "sa mère" : "son père") + "</span> " + motLien(pa)); }
+      });
+    });
+    h += motCarte("dates", "Dates qui coïncident",
+      "<b>" + coin.length + "</b> événement(s) (naissance, mariage, décès) tombent le même jour de l'année qu'un événement du père ou de la mère, sur " + comp + " comparaisons : le hasard seul en donnerait environ <b>" + Math.round(comp / 365) + "</b>. <b>" + memeAge.length + "</b> personne(s) meurent dans la même année d'âge que leur parent du même sexe (sur " + compAge + " comparaisons possibles).",
+      "<h4>Même jour, même mois</h4>" + motListe(coin) + "<h4>Mort au même âge que le parent</h4>" + motListe(memeAge),
+      "C'est le « syndrome d'anniversaire » d'Anne Ancelin Schützenberger (<i>Aïe, mes aïeux !</i>, 1993) : un événement reviendrait à la date ou à l'âge d'un drame passé. Comparer au nombre attendu par hasard est la seule façon honnête de le regarder ; aucune étude n'a montré que ces coïncidences dépassent le hasard.",
+      "Seules les dates complètes (jour, mois, année) sont comparées.");
+
+    // 14. Ce que d'autres appellent « mémoires de famille ».
+    h += motCarte("memoires", "Mémoires de famille : ce qu'en disent certains auteurs", "",
+      '<ul class="m-psy-l">'
+      + "<li><b>Psychogénéalogie</b> (Anne Ancelin Schützenberger, <i>Aïe, mes aïeux !</i>) : syndrome d'anniversaire, répétitions, « génosociogramme » (un arbre annoté des événements marquants).</li>"
+      + "<li><b>Crypte et fantôme</b> (Nicolas Abraham et Maria Torok) : un secret non dit, comme une filiation cachée, pèserait sur les descendants.</li>"
+      + "<li><b>Loyautés invisibles</b> (Ivan Boszormenyi-Nagy) : une « dette » envers sa lignée pousserait à répéter un métier, un âge, un choix de vie.</li>"
+      + "<li><b>Enfant de remplacement</b> (Françoise Dolto) : l'enfant qui reçoit le prénom d'un enfant mort.</li>"
+      + "<li><b>« Mémoires karmiques » et constellations familiales</b> (Bert Hellinger) : des courants plus spirituels, qui parlent de mémoires transmises au-delà des générations. Ils ne s'appuient pas sur des documents ; l'arbre ne peut ni les confirmer ni les démentir.</li>"
+      + "<li><b>Traumatismes collectifs</b> : guerres, épidémies (le choléra de 1832 ou de 1849), exodes. Ce sont des faits d'histoire, visibles dans les dates ; voir la Frise du temps et l'onglet Héros.</li></ul>"
+      + '<p class="m-aide">Aucune de ces théories n\'est démontrée scientifiquement. Elles peuvent donner des questions à poser à la famille (« de quoi ne parlait-on pas ? »), jamais des conclusions. Les motifs ci-dessus ne disent que ce que les actes montrent.</p>', "", "");
+
+    document.getElementById("motifs").innerHTML = h;
+  }
+  document.getElementById("motifs").addEventListener("click", function (e) {
+    var b = e.target.closest(".lien-p[data-id]"); if (b) { allerA(b.getAttribute("data-id"), true); return; }
+    var f = e.target.closest("[data-motifs-fam]");
+    if (f) { MOT.fam = f.getAttribute("data-motifs-fam"); try { localStorage.setItem("motifs-fam", MOT.fam); } catch (er) {} dessinerMotifs(); return; }
+    var a = e.target.closest(".m-sommaire a");
+    if (a) { e.preventDefault(); var c = document.querySelector(a.getAttribute("href")); if (c) c.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  });
+  document.getElementById("motifs").addEventListener("change", function (e) {
+    if (!e.target.matches("[data-motifs-pistes]")) return;
+    MOT.pistes = e.target.checked; try { localStorage.setItem("motifs-pistes", MOT.pistes ? "1" : "0"); } catch (er) {} dessinerMotifs();
   });
 
   // ---------- Recherche ----------
@@ -4896,6 +5302,12 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
   // ---------- Démarrage ----------
   document.getElementById("titre").textContent = D.titre || "Arbre de famille";
   document.title = D.titre || "Arbre de famille";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-legende-familles]"), function (el) {
+    el.innerHTML = FAMS.map(function (f, k) {
+      return '<span><i class="pastille" style="background:var(--f-' + (k + 1) + ')"></i><b style="color:var(--f-' + (k + 1) + '-t)">' + esc(f.nom || "Famille " + (k + 1)) + "</b></span>";
+    }).join("");
+    if (!FAMS.length) el.parentNode.hidden = true;
+  });
   document.body.classList.add("sur-arbre"); majReglages();
   majCompte(); dessinerListe(); dessinerValider(); dessinerQuestions(); choisir(DEPART, true);
   montrer("arbre");

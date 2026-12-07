@@ -8,6 +8,18 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Impression : cahier des ancêtres et choix des fiches** — la fenêtre
+  d'impression ajoute à l'éventail (ou à l'arbre) un cahier en A4 : les héros et
+  les histoires de famille, puis une fiche par ancêtre avec ses preuves (images
+  des actes en option), numérotée comme sa case. On choisit les fiches sur un
+  éventail cliquable (la personne seule, elle et tous ses ancêtres, ou la ligne
+  qui la relie au centre), par génération ou par groupe (même nom, héros,
+  histoires, pistes, prouvés), sans limite de générations : un onglet ▲ au bord
+  fait monter l'éventail, un fil d'Ariane le fait redescendre. Le tout marche au
+  clavier. Un seul bouton « Imprimer ou enregistrer en PDF » ; l'export PDF
+  direct reste en lien de secours. Avec, dans le même fichier : pictogrammes
+  Lucide (licence ISC, `outils/LICENCES-icones.md`) à la place des emojis, et
+  corrections d'accessibilité (RGAA). Fichier : `outils/modele.html`.
 - **[fonction] Couleurs des quatre lignées pour toute personne au centre** — quand
   on met une autre personne que celle de départ au centre de l'arbre (branches ou
   éventail), ses quatre lignées (une par grand-parent) prennent les quatre

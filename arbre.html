@@ -880,7 +880,6 @@ tr:last-child td { border-bottom: 0; }
   body.impr-fiche .fiche .vignettes img { max-width: 100%; max-height: 120mm; width: auto; height: auto; page-break-inside: avoid; }
   body.impr-fiche .fiche .source { page-break-inside: avoid; }
   body.impr-fiche .fiche pre { white-space: pre-wrap; font-size: 9pt; }
-  body.impr-fiche .fiche::after { content: "Arbre de la famille — fiche imprimée depuis la page de l'arbre"; display: block; margin-top: 12mm; font-size: 8pt; color: #555; }
 }
 @media (max-width: 900px) {
   :root { --bw: 214px; --bh: 134px; --gx: 30px; }
@@ -1251,12 +1250,14 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
 .dlg-mentions::backdrop { background: rgb(0 0 0 / 0.35); }
 .dlg-mentions h2 { margin: 0 0 8px; font-family: var(--f-titre); } .dlg-mentions h3 { margin: 16px 0 4px; font-size: 15px; }
 .dlg-mentions p { margin: 0 0 8px; line-height: 1.5; font-size: 14px; } .actions-mentions { text-align: right; margin-top: 14px !important; }
+/* Sur téléphone et tablette, l'arbre garde toute la hauteur : le pied se lit dans les autres onglets. */
+@media (max-width: 1099px) { body.sur-arbre .pied { display: none; } }
 @media (min-width: 1100px) {
   .pied { grid-column: 2; grid-row: 3; padding: 10px 0 14px; }
 }
 @media print {
   .pied, .dlg-mentions { display: none !important; }
-  body.impr-fiche .fiche::after { content: "Template de généalogie conçu par Xavier Sourceau, édité par Design 4 Change (design4change.co)"; display: block; margin-top: 8mm; font-size: 8pt; color: #666; }
+  body.impr-fiche .fiche::after { content: "Arbre de la famille — fiche imprimée depuis la page de l'arbre\A Template de généalogie conçu par Xavier Sourceau, édité par Design 4 Change (design4change.co)"; white-space: pre-line; display: block; margin-top: 10mm; font-size: 8pt; color: #666; }
   body.impr-arbre #impression .colophon { font-size: 7pt; color: #666; margin: 4mm 0 0; }
   body.impr-arbre #impression .feuille .colophon { position: absolute; right: 8mm; bottom: 2.5mm; margin: 0; }
 }
@@ -5818,11 +5819,14 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     }
 
     // Mention de l'auteur et de l'éditeur sur tout ce qui s'imprime.
-    function colophon(box, cah) {
+    // cible : la feuille qui porte la mention (le plan de l'affiche, dont la marge est libre).
+    function colophon(box, cah, cible) {
       var p = document.createElement("p"); p.className = "colophon";
       p.textContent = "Template de généalogie conçu par Xavier Sourceau, édité par Design 4 Change (design4change.co)";
       var der = box.lastElementChild;
-      if (!cah && der && der.classList.contains("feuille")) der.appendChild(p); else box.appendChild(p);
+      if (cible) cible.appendChild(p);
+      else if (!cah && der && der.classList.contains("feuille") && !der.classList.contains("page-affiche")) der.appendChild(p);
+      else box.appendChild(p);
     }
     // Met le dessin en pages : une feuille (agrandie pour la remplir) ou des tuiles qui se recouvrent de 1 cm.
     function imprimer(d, f, cah) {
@@ -5984,8 +5988,9 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
       pagesAffiche(d, pl, titreTxt).forEach(function (s) {
         var div = document.createElement("div"); div.className = "feuille page-affiche"; div.style.width = pl.pw + "mm"; div.style.height = pl.ph + "mm"; div.appendChild(s); box.appendChild(div);
       });
+      var plan = box.firstElementChild;
       if (cah) box.insertAdjacentHTML("beforeend", cah);
-      colophon(box, cah);
+      colophon(box, cah, plan);
       lancer(box, pl.pw, pl.ph, !!cah);
     }
 

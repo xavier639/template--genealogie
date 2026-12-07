@@ -89,7 +89,10 @@ dépannage.
 
 ### Lire la base du site
 
-Depuis `site/`, en lecture seule sauf demande de la personne. Le nom de la base est
+En début de séance : `python3 outils/rapatrier.py` (depuis la racine du dossier)
+copie toute la base, brouillons exceptés, dans `travail/site/docs.json` et affiche ce
+qui est nouveau depuis la dernière fois. Pour une requête précise, depuis `site/`,
+en lecture seule sauf demande de la personne. Le nom de la base est
 dans `site/wrangler.toml` (ci-dessous `<base>`).
 
 ```sh

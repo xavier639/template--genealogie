@@ -660,6 +660,11 @@ tr:last-child td { border-bottom: 0; }
 .recit .etiquettes span { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--fond-2, #efe9dd); margin-right: 6px; }
 .question { background: var(--carte); border: 1px solid var(--filet); border-radius: 8px; padding: 14px 16px; display: grid; gap: 6px; }
 .question.ouverte { border-color: var(--doute); }
+/* Question du jour : une seule question, en tête, pour donner envie de répondre. */
+.q-jour { margin: 6px 0 18px; padding: 16px; border-radius: 16px; background: color-mix(in oklch, var(--tampon) 9%, var(--carte)); border: 1px solid color-mix(in oklch, var(--tampon) 30%, var(--filet)); display: grid; gap: 10px; }
+.q-jour .sur-titre { margin: 0; font-size: 12px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--tampon); }
+.q-jour .question { border-color: transparent; }
+.q-jour .pied-q { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-size: 13px; color: var(--encre-2); }
 .question .q { font-family: var(--f-titre); font-size: 18px; line-height: 1.3; margin: 0; }
 .question p { margin: 0; max-width: 65ch; }
 .question .lbl { color: var(--encre-2); font-size: 13px; }
@@ -1249,6 +1254,9 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
 .dlg-mentions p { margin: 0 0 8px; line-height: 1.5; font-size: 14px; } .actions-mentions { text-align: right; margin-top: 14px !important; }
 /* Sur téléphone et tablette, l'arbre garde toute la hauteur : le pied se lit dans les autres onglets. */
 @media (max-width: 1099px) { body.sur-arbre .pied { display: none; } }
+/* Au-dessus de 900 px, la page a la hauteur de la fenêtre : un onglet long défile dans sa zone,
+   sans passer sous le pied de page (sous 900 px, c'est la page entière qui défile). */
+@media (min-width: 901px) { main { overflow-y: auto; padding-inline: 6px; margin-inline: -6px; } }
 @media (min-width: 1100px) {
   .pied { grid-column: 2; grid-row: 3; padding: 10px 0 14px; }
 }
@@ -2803,12 +2811,14 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
   combo(document.getElementById("trouve-cherche"), document.getElementById("trouve-liste"), trouverLigne, TOUS);
 
   function ouvrirFiche() {
+    noterAdresse(choisi);
     document.getElementById("fiche").classList.add("ouverte");
     vueArbre.classList.add("fiche-ouverte");
     if (etroit.matches) document.getElementById("voile").classList.add("ouvert");
     document.getElementById("fiche").scrollTop = 0;
   }
   function fermerFiche() {
+    if (/^#p=/.test(location.hash)) noterAdresse(null);
     document.getElementById("fiche").classList.remove("ouverte");
     vueArbre.classList.remove("fiche-ouverte");
     document.getElementById("voile").classList.remove("ouvert");
@@ -2844,6 +2854,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     sosa = calculerSosa(racine);
     if (mode === "branches" && id !== racine && sosa.has(id)) ouvrirChemin(id);
     dessinerArbre(); dessinerFiche(id);
+    if (document.getElementById("fiche").classList.contains("ouverte")) noterAdresse(id);
     var b = trouverCase(id);
     if (!b) return;
     if (centrer) { if (id === racine) vueDepart(true); else centrerSur(b, true); }
@@ -3776,7 +3787,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
   });
 
   // ---------- Impression d'une fiche ----------
-  function boutonImprimer() { return '<button class="bouton imprimer" id="imprimer-fiche" title="Imprimer cette fiche avec ses actes">Imprimer</button> <button class="bouton" data-ged-depuis="' + esc(choisi || "") + '" title="Télécharger l\'arbre depuis cette personne, avec ses actes et documents">Télécharger l\'arbre (GED)</button>'; }
+  function boutonImprimer() { return '<button class="bouton imprimer" data-partager-fiche="' + esc(choisi || "") + '" title="Envoyer le lien direct vers cette fiche">Partager</button> <button class="bouton imprimer" id="imprimer-fiche" title="Imprimer cette fiche avec ses actes">Imprimer</button> <button class="bouton" data-ged-depuis="' + esc(choisi || "") + '" title="Télécharger l\'arbre depuis cette personne, avec ses actes et documents">Télécharger l\'arbre (GED)</button>'; }
   document.addEventListener("click", function (e) {
     if (e.target.id !== "imprimer-fiche") return;
     var f = document.getElementById("fiche");
@@ -4107,7 +4118,10 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
       + '<button class="bouton" data-qui="" aria-pressed="' + (!Q_QUI) + '">Toutes <b>' + aPoser.length + "</b></button>"
       + quis.map(function (k) { return '<button class="bouton" data-qui="' + esc(k) + '" aria-pressed="' + (Q_QUI === k) + '">' + esc(k) + " <b>" + compte[k] + "</b></button>"; }).join("")
       + '</div><input type="search" id="q-cherche" placeholder="Retrouver une question ou une réponse" value="' + esc(Q_TEXTE) + '"></div>';
-    var ouv = aPoser.filter(passe).sort(function (a, b) { return rang(a) - rang(b); }), groupe = null;
+    var qj = !Q_QUI && !cherche ? questionDuJour(aPoser) : null;
+    if (qj) h += '<section class="q-jour" id="q-jour" aria-label="Question du jour"><p class="sur-titre">Question du jour</p>' + carteQuestion(qj)
+      + '<div class="pied-q"><span>Une question par jour, il suffit d\'écrire ce que tu sais, même un peu.</span><span><button class="bouton" data-autre-q>Une autre question</button> <button class="bouton" data-partager-q>Partager</button></span></div></section>';
+    var ouv = aPoser.filter(passe).filter(function (q) { return q !== qj; }).sort(function (a, b) { return rang(a) - rang(b); }), groupe = null;
     h += ouv.length ? ouv.map(function (q) {
       var g = quiDe(q) === "Moi, dans les archives" ? "Je cherche moi-même dans les archives" : "À demander à " + quiDe(q);
       var t = g !== groupe ? '<h2 class="groupe-q">' + esc(g) + "</h2>" : ""; groupe = g;
@@ -4124,6 +4138,37 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     if (focus) { var c = document.getElementById("q-cherche"); c.focus(); c.setSelectionRange(c.value.length, c.value.length); }
     var n = base.filter(function (q) { return q.statut === "ouverte" && !q.attente && !reponsesDe(q.id).length; }).length;
     document.getElementById("nb-q").textContent = n ? String(n) : "";
+  }
+  // Question du jour : parmi les questions ouvertes auxquelles je n'ai pas répondu (sauf celles que Claude cherche lui-même),
+  // une par jour, la même pour tous ce jour-là ; « Une autre question » passe à la suivante.
+  var Q_SAUT = 0;
+  function questionDuJour(l) {
+    var c = l.filter(function (q) { return q.statut === "ouverte" && !q.attente && quiDe(q) !== "Moi, dans les archives" && !maReponse(q.id).texte; })
+      .sort(function (a, b) { return String(a.id).localeCompare(String(b.id)); });
+    // D'abord les questions adressées à la personne connectée (son prénom dans « Pour qui »),
+    // puis celles pour la famille ; les questions pour la personne qui tient l'arbre seulement à elle.
+    var moi = sansAccent(String(UID ? nomComplet(UID) : "").split(/[\s@.]/)[0] || "");
+    var pourMoi = moi.length > 2 ? c.filter(function (q) { return sansAccent(quiDe(q)).indexOf(moi) === 0; }) : [];
+    if (pourMoi.length) c = pourMoi;
+    else if (moi !== sansAccent(String(AUTEUR).split(/[\s@.]/)[0])) { var fam = c.filter(function (q) { return quiDe(q) !== AUTEUR; }); if (fam.length) c = fam; }
+    if (!c.length) return null;
+    // D'abord ce dont quelqu'un peut encore se souvenir ; les questions plus anciennes viennent après.
+    var proches = c.filter(dansLaMemoire), loin = c.filter(function (q) { return !dansLaMemoire(q); });
+    var l2 = proches.concat(loin), jour = Math.floor(Date.now() / 864e5);
+    return l2[((proches.length ? jour % proches.length : jour % l2.length) + Q_SAUT) % l2.length];
+  }
+  // Une question est « dans la mémoire » si elle porte sur un vivant, sur quelqu'un né depuis 1860 ou mort
+  // depuis 1940 (un proche a pu le connaître enfant), ou sur un héros : au-delà, on ne sait plus grand-chose
+  // en famille, ce sont les archives et la presse ancienne qui répondent.
+  function dansLaMemoire(q) {
+    var ids = q.personnes || [];
+    if (!ids.length) return true;
+    return ids.some(function (id) {
+      var p = P.get(id) || (PR.get(id) || {}).personne;
+      if (!p) return false;
+      if (p.vivant || herosDe(p).length) return true;
+      return (+annee(p.naissance) || 0) >= 1860 || (+annee(p.deces) || 0) >= 1940;
+    });
   }
   function carteQuestion(q) {
     return [q].map(function (q) {
@@ -4150,7 +4195,9 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
   }
   document.getElementById("liste-q").addEventListener("click", function (e) {
     var b = e.target.closest(".lien-p[data-id]"); if (b) { allerA(b.getAttribute("data-id"), true); return; }
-    var f = e.target.closest("[data-qui]"); if (f) { Q_QUI = f.getAttribute("data-qui"); dessinerQuestions(); }
+    var f = e.target.closest("[data-qui]"); if (f) { Q_QUI = f.getAttribute("data-qui"); dessinerQuestions(); return; }
+    if (e.target.closest("[data-autre-q]")) { Q_SAUT++; dessinerQuestions(); document.getElementById("q-jour").scrollIntoView({ block: "nearest" }); return; }
+    if (e.target.closest("[data-partager-q]")) partager("Une question sur notre famille", "#q=jour", e.target.closest("[data-partager-q]"));
   });
   document.getElementById("liste-q").addEventListener("input", function (e) {
     if (e.target.id === "q-cherche") { Q_TEXTE = e.target.value; dessinerQuestions(); }
@@ -5470,6 +5517,39 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     }
   });
 
+  // ---------- Liens directs ----------
+  // #p=<id> ouvre la fiche, #q=jour la question du jour, #q=<id> une question, #v=<vue> un onglet.
+  // L'adresse suit la fiche ouverte : copier l'adresse du navigateur suffit aussi.
+  function lienDirect(suffixe) { return location.href.split("#")[0] + suffixe; }
+  function partager(titre, suffixe, bouton) {
+    var url = lienDirect(suffixe);
+    var dire = function (t) { if (!bouton) return; var a = bouton.textContent; bouton.textContent = t; setTimeout(function () { bouton.textContent = a; }, 2200); };
+    if (navigator.share && matchMedia("(pointer: coarse)").matches) { navigator.share({ title: titre, url: url }).catch(function () {}); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { dire("Lien copié"); }, function () { prompt("Copie ce lien :", url); });
+    else prompt("Copie ce lien :", url);
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-partager-fiche]"); if (!b) return;
+    var id = b.getAttribute("data-partager-fiche"), x = P.get(id) || (PR.get(id) || {}).personne || {};
+    partager(nomTexte(x) + " · arbre de la famille", "#p=" + encodeURIComponent(id), b);
+  });
+  function noterAdresse(id) {
+    try { history.replaceState(null, "", id ? "#p=" + encodeURIComponent(id) : location.pathname + location.search); } catch (e) {}
+  }
+  function suivreLien() {
+    var h = new URLSearchParams(location.hash.slice(1)), id = h.get("p"), q = h.get("q"), v = h.get("v");
+    if (id && (P.has(id) || PR.has(id))) { montrer("arbre"); choisir(id, true); ouvrirFiche(); return true; }
+    if (q) {
+      montrer("questions");
+      var cible = q === "jour" ? document.getElementById("q-jour") : document.getElementById("rep-" + q);
+      if (cible) { cible.scrollIntoView({ block: "start" }); var t = cible.querySelector ? cible.querySelector("textarea") || cible : cible; if (t.focus) t.focus({ preventScroll: true }); }
+      return true;
+    }
+    if (v && document.getElementById("vue-" + v)) { montrer(v); return true; }
+    return false;
+  }
+  window.addEventListener("hashchange", suivreLien);
+
   // ---------- Démarrage ----------
   document.getElementById("titre").textContent = D.titre || "Arbre de famille";
   document.title = D.titre || "Arbre de famille";
@@ -5486,6 +5566,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     if (b && d) b.addEventListener("click", function () { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); });
   })();
   montrer("arbre");
+  suivreLien();
   var minuteur; window.addEventListener("resize", function () { clearTimeout(minuteur); minuteur = setTimeout(dessinerArbre, 150); });
 
   // Sur le site de la famille : base partagée ; sinon (fichier ouvert sur l'ordinateur) : copie dans ce navigateur.

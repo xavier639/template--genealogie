@@ -348,6 +348,16 @@ sur la date »), avec une source `s-temoignage-<clé>`. Une légende reste
 `tradition`, même jolie. Un témoignage ouvre une piste ou une question, jamais une
 validation.
 
+**Ce dont on se souvient encore.** En famille, on sait des choses sur les vivants et
+sur leurs proches jusqu'aux arrière-arrière-grands-parents de chacun, au plus.
+Au-delà, on ne sait presque plus rien, sauf pour un destin hors du commun. Les
+questions à la famille portent donc d'abord sur les générations récentes : les
+vivants, leurs parents et grands-parents, ce qu'on a vu ou entendu raconter (métier,
+maison, guerre, départ, photos, livret de famille). Plus loin, on demande seulement
+pour un destin particulier (une légende, un héros, une affaire), jamais pour une
+date ou un lieu : ce sont les archives et la presse ancienne qui répondent
+(`sources.md` §9).
+
 ## 10. Réglementation
 
 - **Délais** (Code du patrimoine) : naissances et mariages librement communicables

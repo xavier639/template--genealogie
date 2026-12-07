@@ -2005,10 +2005,35 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     if (prof > 0 && anc) n.pli = true;
     return n;
   }
+  // Rangement serré (08/12/2026) : chaque branche se glisse au plus près de sa voisine,
+  // colonne par colonne, sans la chevaucher. Une lignée courte ne réserve plus de place
+  // jusqu'aux dernières générations : chacun reste près de ses parents.
+  // Les places vides (« Père à trouver ») sont des cases basses : c.ev = leur demi-hauteur
+  // en rangées (0,5 = une case pleine). c.v reçoit la hauteur en rangées, n.y le haut de
+  // la rangée de chaque case (fraction possible).
   function placer(n, c) {
-    if (!n.kids.length) { n.y = c.v++; return; }
-    n.kids.forEach(function (k) { placer(k, c); });
-    n.y = (n.kids[0].y + n.kids[n.kids.length - 1].y) / 2;
+    function poser(m) {
+      if (!m.kids.length) { var e = m.vide && !m.inconnu && c.ev ? c.ev : 0.5; m.dy = 0; return { h: [-e], b: [e] }; }
+      var acc = null, pos = [];
+      m.kids.forEach(function (k) {
+        var ct = poser(k), s = 0;
+        if (acc) {
+          s = -Infinity;
+          for (var d = 0; d < Math.min(acc.b.length, ct.h.length); d++) s = Math.max(s, acc.b[d] - ct.h[d]);
+          for (d = 0; d < ct.h.length; d++) {
+            if (d < acc.h.length) { acc.h[d] = Math.min(acc.h[d], ct.h[d] + s); acc.b[d] = Math.max(acc.b[d], ct.b[d] + s); }
+            else { acc.h.push(ct.h[d] + s); acc.b.push(ct.b[d] + s); }
+          }
+        } else acc = { h: ct.h.slice(), b: ct.b.slice() };
+        pos.push(s);
+      });
+      var mil = (pos[0] + pos[pos.length - 1]) / 2;
+      m.kids.forEach(function (k, i) { k.dy = pos[i] - mil; });
+      return { h: [-0.5].concat(acc.h.map(function (v) { return v - mil; })), b: [0.5].concat(acc.b.map(function (v) { return v - mil; })) };
+    }
+    var ct = poser(n), haut = Math.min.apply(null, ct.h), bas = Math.max.apply(null, ct.b);
+    (function fixer(m, y) { m.y = y - 0.5; m.kids.forEach(function (k) { fixer(k, y + k.dy); }); })(n, -haut);
+    c.v = bas - haut;
   }
   function tous(n, acc) { acc.push(n); n.kids.forEach(function (k) { tous(k, acc); }); return acc; }
 
@@ -2195,7 +2220,8 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     var cs = getComputedStyle(document.documentElement);
     var BW = parseFloat(cs.getPropertyValue("--bw")), BH = parseFloat(cs.getPropertyValue("--bh"));
     var GX = parseFloat(cs.getPropertyValue("--gx")), GY = parseFloat(cs.getPropertyValue("--gy"));
-    var arbre = construire(racine, 0, 1, false), c = { v: 0 };
+    var VH = 44; // hauteur d'une place vide « à trouver »
+    var arbre = construire(racine, 0, 1, false), c = { v: 0, ev: (VH + GY) / 2 / (BH + GY) };
     ajouterFreres(arbre);
     placer(arbre, c);
     var noeuds = tous(arbre, []);
@@ -2265,7 +2291,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
         return;
       }
       if (n.vide) {
-        h += '<button class="boite vide" style="' + st + '" data-id="' + esc(n.de) + '">' + ({ pere: "Père", mere: "Mère", deux: "Parents" })[n.role] + " à trouver</button>";
+        h += '<button class="boite vide" style="left:' + X(n) + "px;top:" + (Y(n) + (BH - VH) / 2) + "px;height:" + VH + 'px" data-id="' + esc(n.de) + '">' + ({ pere: "Père", mere: "Mère", deux: "Parents" })[n.role] + " à trouver</button>";
         return;
       }
       if (n.piste) { h += boitePiste(n, st); return; }

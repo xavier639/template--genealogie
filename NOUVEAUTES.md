@@ -8,6 +8,12 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Branches : lignées rangées au plus près** — dans la vue Branches,
+  une lignée courte ne réserve plus de place jusqu'aux dernières générations :
+  chaque branche se glisse au plus près de sa voisine, sans la chevaucher, et les
+  places vides (« Père à trouver ») sont des cases basses. Sur un arbre de
+  660 personnes, l'arbre complet perd 21 % de hauteur et chacun se rapproche de
+  ses parents. Fichier : `outils/modele.html`.
 - **[fonction] Éventail : zoom jusqu'aux générations lointaines** — le zoom de
   l'éventail n'est plus bloqué à 250 % : il va jusqu'à rendre lisible la plus petite
   part (vers 1 000 % avec 11 générations). Les textes des petites parts restent à

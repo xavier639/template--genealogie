@@ -3,9 +3,10 @@
 
 Usage : python3 outils/croisements.py [--cotes id1,id2,...] [--max 40]
 
-Deux sortes d'indices, tirés de arbre.json (personnes et pistes) :
+Trois sortes d'indices, tirés de arbre.json (personnes et pistes) :
+  0. Un même acte rattaché à des personnes de deux côtés.
   1. Nommé dans un acte de l'autre côté : une personne d'un côté apparaît
-     (prénom + nom) dans la transcription d'un acte qui ne concerne que des
+     (prénom + nom, ou nom + prénom) dans la transcription d'un acte qui ne concerne que des
      personnes d'un autre côté (témoin, parrain, déclarant, voisin...).
   2. Même commune, même époque : des personnes de deux côtés différents
      naissent, se marient, vivent ou meurent dans la même commune à moins de
@@ -13,7 +14,8 @@ Deux sortes d'indices, tirés de arbre.json (personnes et pistes) :
 
 Les côtés : `--cotes`, sinon `familles` de famille.json, sinon les quatre
 grands-parents de la personne de départ (`depart`, sinon `racine`).
-Les croisements déjà écrits dans `croisements` sont écartés.
+Les croisements déjà écrits dans `croisements` sont écartés (leurs personnes,
+leurs actes et leurs communes).
 
 Ce ne sont que des pistes : chacune se vérifie sur les actes avant d'être
 écrite dans `croisements` (statut prouvé, coïncidence ou piste).
@@ -39,6 +41,12 @@ def norm(s):
     return "".join(c for c in s if unicodedata.category(c) != "Mn").lower()
 
 
+def annees(x):
+    """Toutes les années d'un titre : « Table décennale 1923-1932 » → (1923, 1932) ; aucune → None."""
+    a = [int(y) for y in re.findall(r"\b(1[0-9]{3}|20[0-9]{2})\b", x or "")]
+    return (min(a), max(a)) if a else None
+
+
 def annee(x):
     m = re.search(r"\b(1[0-9]{3}|20[0-9]{2})\b", x or "")
     return int(m.group(1)) if m else None
@@ -62,7 +70,7 @@ UNITES = {"un": 1, "une": 1, "deux": 2, "trois": 3, "quatre": 4, "cinq": 5, "six
 
 def age_ecrit(texte):
     """« , âgé de trente-neuf ans » → 39 ; « agee de 64 ans » → 64 ; sinon None. Texte déjà normalisé."""
-    m = re.match(r"\W{0,4}(?:\w+\W+){0,3}?agee? de ([a-z0-9 -]+?) ans", texte)
+    m = re.match(r"\W{0,4}(?:(?!et\b)\w+\W+){0,3}?agee? de ([a-z0-9 -]+?) ans", texte)
     if not m:
         return None
     x = m.group(1).strip()
@@ -90,7 +98,11 @@ def charger():
 def cotes_par_defaut(d, f, choix):
     P = {p["id"]: p for p in d["personnes"]}
     if choix:
-        return [(i, nom_de(P.get(i, {"id": i}))) for i in choix.split(",")]
+        ids = [i.strip() for i in choix.split(",") if i.strip()]
+        inconnus = [i for i in ids if i not in P]
+        if inconnus:
+            raise SystemExit("Identifiant inconnu dans --cotes : " + ", ".join(inconnus))
+        return [(i, nom_de(P[i])) for i in ids]
     fams = [x for x in f.get("familles") or [] if x.get("depart") in P]
     if fams:
         return [(x["depart"], x.get("nom") or nom_de(P[x["depart"]])) for x in fams]
@@ -129,37 +141,12 @@ def main():
 
     # Côté de chaque personne : celui dont elle est l'ancêtre (ou la personne de tête), puis par ses enfants,
     # puis par ses conjoints ; une piste prend le côté de la personne à qui elle se rattache.
-    cote = {}
-    for k, (tete, _) in enumerate(cotes):
-        pile = [tete]
-        while pile:
-            i = pile.pop()
-            if i in cote or i not in gens:
-                continue
-            cote[i] = k
-            pile += [gens[i].get("pere"), gens[i].get("mere")]
     def conj(p):
         return [c.get("id") for grp in (p.get("conjoints") or []) for c in (grp if isinstance(grp, list) else [grp]) if isinstance(c, dict)]
 
-    enfants = defaultdict(list)
-    for p in d["personnes"]:
-        for par in ("pere", "mere"):
-            if p.get(par):
-                enfants[p[par]].append(p["id"])
-    for _ in range(6):
-        for i, p in gens.items():
-            if i in cote:
-                continue
-            for j in [p.get("pere"), p.get("mere"), pour.get(i)] + enfants.get(i, []) + conj(p):
-                if j in cote:
-                    cote[i] = cote[j]
-                    break
-
-    deja = [set(c.get("personnes") or []) for c in d.get("croisements") or []]
-    sources_deja = {x for c in d.get("croisements") or [] for x in c.get("sources") or []}
-
     # La jonction : qui descend de deux côtés (l'enfant du couple qui unit les familles, ses descendants)
-    # et ses conjoints. Leur présence dans un même acte ou un même lieu n'est pas un croisement.
+    # et ses conjoints. Leur présence dans un même acte ou un même lieu n'est pas un croisement,
+    # et ils ne transmettent aucun côté (sinon les parents d'un conjoint en hériteraient au hasard).
     def ascendants(i, vus=None):
         vus = set() if vus is None else vus
         p = gens.get(i)
@@ -172,14 +159,48 @@ def main():
     tetes = {t: k for k, (t, _) in enumerate(cotes)}
     jonction = {i for i in gens if len({tetes[x] for x in ascendants(i) if x in tetes}) >= 2}
     jonction |= {c for i in list(jonction) for c in conj(gens[i])}
-    for i in jonction:
-        cote.pop(i, None)
+
+    cote = {}
+    for k, (tete, _) in enumerate(cotes):
+        pile = [tete]
+        while pile:
+            i = pile.pop()
+            if i in cote or i not in gens or i in jonction:
+                continue
+            cote[i] = k
+            pile += [gens[i].get("pere"), gens[i].get("mere")]
+    enfants = defaultdict(list)
+    for p in d["personnes"]:
+        for par in ("pere", "mere"):
+            if p.get(par):
+                enfants[p[par]].append(p["id"])
+    for _ in range(6):
+        for i, p in gens.items():
+            if i in cote or i in jonction:
+                continue
+            for j in [p.get("pere"), p.get("mere"), pour.get(i)] + enfants.get(i, []) + conj(p):
+                if j in cote and j not in jonction:
+                    cote[i] = cote[j]
+                    break
+
+    deja = [set(c.get("personnes") or []) for c in d.get("croisements") or []]
+    sources_deja = {x for c in d.get("croisements") or [] for x in c.get("sources") or []}
+
+    def parents(i):
+        p = gens.get(i, {})
+        return {p.get("pere"), p.get("mere")} - {None}
 
     def proches(x, y):
+        """Époux, parent et enfant, frères et sœurs, beaux-parents, beaux-frères et belles-sœurs."""
         px, py = gens.get(x, {}), gens.get(y, {})
-        if y in conj(px) or x in conj(py) or y in (px.get("pere"), px.get("mere")) or x in (py.get("pere"), py.get("mere")):
+        cx, cy = set(conj(px)), set(conj(py))
+        if y in cx or x in cy or y in parents(x) or x in parents(y) or parents(x) & parents(y):
             return True
-        return bool({px.get("pere"), px.get("mere")} & {py.get("pere"), py.get("mere")} - {None})
+        def parents_et_alliés(i):   # parents et nouveaux conjoints des parents
+            return parents(i) | {c for q in parents(i) for c in conj(gens.get(q, {}))}
+        if any(y in parents_et_alliés(c) for c in cx) or any(x in parents_et_alliés(c) for c in cy):
+            return True   # beau-parent
+        return any(parents(c) & parents(y) for c in cx) or any(parents(c) & parents(x) for c in cy)
 
     def deja_vu(x, y):
         return proches(x, y) or any(x in s and y in s for s in deja)
@@ -193,11 +214,30 @@ def main():
     for i, p in gens.items():
         for s in p.get("sources") or []:
             proprio[s].add(i)
+    # Noms de famille qui sont aussi des prénoms : deux prénoms qui se suivent ressemblent alors à
+    # « nom puis prénom » ; pour ces noms, seul l'ordre prénom puis nom est cherché.
+    prenoms_connus = {norm(w) for p in gens.values() for w in (p.get("prenoms") or "").replace("-", " ").split()}
     motifs = {}
     for i, p in gens.items():
         prenom, nom = (p.get("prenoms") or "").split(" ")[0], p.get("nom") or ""
         if i in cote and len(prenom) > 1 and len(nom) > 2:
-            motifs[i] = re.compile(r"\b" + re.escape(norm(prenom)) + r"(?:[ -]\w+){0,3} " + re.escape(norm(nom)) + r"s?\b")
+            pr, no = re.escape(norm(prenom)), re.escape(norm(nom))
+            motifs[i] = (re.compile(r"\b" + pr + r"((?:[ -]\w+){0,3}) " + no + r"s?\b"),   # Jean Pierre Martin
+                         None if norm(nom) in prenoms_connus else
+                         re.compile(r"\b" + no + r",? " + pr + r"\b"))                       # Martin Jean Pierre, état civil
+
+    LIENS = {"de", "du", "des", "fils", "fille", "veuve", "veuf", "femme", "epouse", "epoux", "mari", "ne", "nee", "dit", "dite"}
+
+    def trouve(motif, tn, t):
+        """Première mention acceptable : prénom puis nom (les mots du milieu doivent être des prénoms
+        à majuscule dans l'acte, pas « veuve de »), ou nom puis prénom."""
+        av, ap = motif
+        for r in av.finditer(tn):
+            milieu = t[r.start(1):r.end(1)].replace("-", " ").split()
+            if all(w[0].isupper() and norm(w) not in LIENS for w in milieu):
+                if not re.match(r" [A-ZÉÈ][a-zéèêëîïôû]", t[r.end():r.end() + 3]):   # le nom continue : autre personne
+                    return r
+        return ap.search(tn) if ap else None
     actes = []
     for s in d["sources"]:
         t = s.get("transcription")
@@ -206,29 +246,29 @@ def main():
         cs = {cote[i] for i in proprio[s["id"]] if i in cote}
         if not cs:
             continue
-        tn, an = "".join((norm(c) or " ")[0] for c in t), annee(s.get("titre")) or annee(s["id"])
-        if not an or an >= 1945:
+        # tn garde la longueur de t : une position dans l'un vaut dans l'autre.
+        tn, per = "".join((norm(c) or " ")[0] for c in t), annees(s.get("titre")) or annees(s["id"])
+        if not per or per[0] >= 1945:
             continue   # documents récents ou sans date (livrets, listes) : la famille est déjà unie
+        a1, a2 = per   # un registre ou une table décennale couvre plusieurs années
+        an = a1
         for i, m in motifs.items():
             if cote[i] in cs or i in proprio[s["id"]]:
                 continue
-            r = m.search(tn)
+            r = trouve(m, tn, t)
             if not r:
                 continue
-            suite = t[r.end():r.end() + 3]
-            if re.match(r" [A-ZÉÈ][a-zéèêëîïôû]", suite):
-                continue   # le nom continue (« Jean Pierre Martin » pour un Jean Pierre) : autre personne
             n, mo = vie(gens[i])
             if not n:   # naissance inconnue : l'époque se lit sur la naissance des enfants
                 ne = [vie(gens[e])[0] for e in enfants.get(i, []) if e in gens and vie(gens[e])[0]]
-                if ne and an and not min(ne) - 60 <= an <= max(ne) + 60:
+                if ne and not (min(ne) - 60 <= a2 and a1 <= max(ne) + 60):
                     continue
-            if an and ((n and an < n) or (mo and an > mo + 1) or (n and an > n + 105)):
+            if (n and a2 < n) or (mo and a1 > mo + 1) or (n and a1 > n + 105):
                 continue   # homonyme : pas encore né, déjà mort ou trop vieux
             age = age_ecrit(tn[r.end():r.end() + 90])
-            if an and n and age is not None and abs(an - n - age) > 3:
+            if n and age is not None and a1 == a2 and abs(an - n - age) > 3:
                 continue   # l'âge écrit dans l'acte ne colle pas
-            if an and n and age is None and not 12 <= an - n <= 95:
+            if n and age is None and not (a1 - n <= 95 and a2 - n >= 12):
                 continue
             if any(deja_vu(i, j) for j in proprio[s["id"]]):
                 continue
@@ -242,13 +282,13 @@ def main():
         for i in proprio.get(s["id"], ()):
             if i in cote:
                 par[cote[i]].add(i)
-        an0 = annee(s.get("titre")) or annee(s["id"])
-        if len(par) < 2 or s["id"] in sources_deja or not an0 or an0 >= 1945:
+        per0 = annees(s.get("titre")) or annees(s["id"])
+        if len(par) < 2 or s["id"] in sources_deja or not per0 or per0[0] >= 1945:
             continue
         ks = sorted(par)
         paires = [(x, y) for a_ in range(len(ks)) for b_ in range(a_ + 1, len(ks)) for x in par[ks[a_]] for y in par[ks[b_]] if not deja_vu(x, y)]
         if paires:
-            communs.append((annee(s.get("titre")) or annee(s["id"]) or 9999, s, paires[0], len(paires)))
+            communs.append((per0[0], s, paires[0], len(paires)))
 
     # ---------- 2. Même commune, même époque ----------
     evts = defaultdict(list)   # commune → [(année, id, quoi, lieu)]
@@ -262,13 +302,31 @@ def main():
                     evts[commune(x["lieu"])].append((annee(x.get("date")), i, quoi, x["lieu"]))
         for grp in p.get("conjoints") or []:
             for c in (grp if isinstance(grp, list) else [grp]):
-                if isinstance(c, dict) and commune(c.get("lieu")):
-                    evts[commune(c["lieu"])].append((annee(c.get("date")), i, "mariage", c["lieu"]))
-        for r in p.get("residence") or []:
+                if not isinstance(c, dict):
+                    continue
+                m = c.get("mariage") if isinstance(c.get("mariage"), dict) else {}
+                lieu, date = c.get("lieu") or m.get("lieu"), c.get("date") or m.get("date")
+                if commune(lieu):
+                    evts[commune(lieu)].append((annee(date), i, "mariage", lieu))
+        rs = p.get("residence")
+        for r in ([rs] if isinstance(rs, str) else rs or []):
             if isinstance(r, str) and commune(r):
                 evts[commune(r)].append((annee(r), i, "domicile", r))
+    # Communes des croisements déjà écrits : on n'y revient pas.
+    communes_deja = set()
+    for cr in d.get("croisements") or []:
+        for i in cr.get("personnes") or []:
+            for quoi in ("naissance", "bapteme", "deces"):
+                e = (gens.get(i) or {}).get(quoi)
+                for x in (e if isinstance(e, list) else [e]):
+                    if isinstance(x, dict) and commune(x.get("lieu")):
+                        communes_deja.add(commune(x["lieu"]))
+        if commune(cr.get("lieu")):
+            communes_deja.add(commune(cr["lieu"]))
     lieux = []
     for c, l in evts.items():
+        if c in communes_deja:
+            continue
         par_cote = defaultdict(list)
         for e in l:
             par_cote[cote[e[1]]].append(e)

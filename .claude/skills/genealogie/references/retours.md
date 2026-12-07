@@ -92,7 +92,10 @@ quand la personne n'en parle pas :
    `git diff --name-only <commit> HEAD -- outils/ site/ guide/ .claude/ .agents/`,
    où `<commit>` est la ligne « Dernier commit examiné » de `retours-template.md`
    (première fois : le premier commit de la copie). Après l'examen, y écrire le
-   commit du jour, qu'il y ait une proposition ou non ;
+   commit du jour, qu'il y ait une proposition ou non. Une mise à jour venue du
+   template n'est pas une amélioration de la famille : quand elle est appliquée,
+   écrire tout de suite son commit comme « Dernier commit examiné », et ignorer
+   tout fichier dont le contenu est encore celui du template ;
 3. relire ce qui a changé : `lecons.md`, le guide, `outils/`, le code de la page et
    du site, le skill.
 

@@ -8,6 +8,10 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Les onglets longs ne passent plus sous le pied de page** — sur
+  ordinateur et tablette, un onglet long (questions, démarches, histoires…) défile
+  dans sa zone ; avant, sa fin glissait sous le pied de page. L'arbre et la carte ne
+  changent pas. Fichier : `outils/modele.html`.
 - **[fonction] Nouveau logo : le sablier d'orbites** — deux orbites croisées
   dessinent un sablier ; les quatre lignées sont aux extrémités, aux couleurs de
   la page, et la personne de départ est le soleil au centre. Remplace l'ancien logo,

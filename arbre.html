@@ -1250,6 +1250,9 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
 .dlg-mentions p { margin: 0 0 8px; line-height: 1.5; font-size: 14px; } .actions-mentions { text-align: right; margin-top: 14px !important; }
 /* Sur téléphone et tablette, l'arbre garde toute la hauteur : le pied se lit dans les autres onglets. */
 @media (max-width: 1099px) { body.sur-arbre .pied { display: none; } }
+/* Au-dessus de 900 px, la page a la hauteur de la fenêtre : un onglet long défile dans sa zone,
+   sans passer sous le pied de page (sous 900 px, c'est la page entière qui défile). */
+@media (min-width: 901px) { main { overflow-y: auto; padding-inline: 6px; margin-inline: -6px; } }
 @media (min-width: 1100px) {
   .pied { grid-column: 2; grid-row: 3; padding: 10px 0 14px; }
 }

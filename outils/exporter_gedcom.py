@@ -23,6 +23,8 @@ import sys
 from datetime import date
 from pathlib import Path
 
+VERSION_ARBRE = "2026.12-k7q2"  # version du format de l'arbre
+
 DOSSIER = Path(__file__).resolve().parent.parent
 MOIS = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
 
@@ -151,7 +153,7 @@ def main():
 
     num = {i: f"@I{k}@" for k, i in enumerate(fiches, 1)}
     fnum = {key: f"@F{k}@" for k, key in enumerate(familles, 1)}
-    L = ["0 HEAD", "1 SOUR ArbreFamille", f"2 NAME {titre}",
+    L = ["0 HEAD", "1 SOUR ArbreFamille", f"2 VERS {VERSION_ARBRE}", f"2 NAME {titre}",
          "1 GEDC", "2 VERS 5.5.1", "2 FORM LINEAGE-LINKED", "1 CHAR UTF-8",
          f"1 DATE {date.today().day} {MOIS[date.today().month - 1]} {date.today().year}",
          "1 LANG French"]

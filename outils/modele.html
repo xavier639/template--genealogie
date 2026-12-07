@@ -4149,8 +4149,23 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     if (pourMoi.length) c = pourMoi;
     else if (moi !== sansAccent(String(AUTEUR).split(/[\s@.]/)[0])) { var fam = c.filter(function (q) { return quiDe(q) !== AUTEUR; }); if (fam.length) c = fam; }
     if (!c.length) return null;
-    var jour = Math.floor(Date.now() / 864e5);
-    return c[(jour + Q_SAUT) % c.length];
+    // D'abord ce dont quelqu'un peut encore se souvenir ; les questions plus anciennes viennent après.
+    var proches = c.filter(dansLaMemoire), loin = c.filter(function (q) { return !dansLaMemoire(q); });
+    var l2 = proches.concat(loin), jour = Math.floor(Date.now() / 864e5);
+    return l2[((proches.length ? jour % proches.length : jour % l2.length) + Q_SAUT) % l2.length];
+  }
+  // Une question est « dans la mémoire » si elle porte sur un vivant, sur quelqu'un né depuis 1860 ou mort
+  // depuis 1940 (un proche a pu le connaître enfant), ou sur un héros : au-delà, on ne sait plus grand-chose
+  // en famille, ce sont les archives et la presse ancienne qui répondent.
+  function dansLaMemoire(q) {
+    var ids = q.personnes || [];
+    if (!ids.length) return true;
+    return ids.some(function (id) {
+      var p = P.get(id) || (PR.get(id) || {}).personne;
+      if (!p) return false;
+      if (p.vivant || herosDe(p).length) return true;
+      return (+annee(p.naissance) || 0) >= 1860 || (+annee(p.deces) || 0) >= 1940;
+    });
   }
   function carteQuestion(q) {
     return [q].map(function (q) {

@@ -127,7 +127,9 @@ Les connexions se consultent dans les journaux d'Access de Cloudflare.
 
 - **Question du jour** : en tête de l'onglet « Questions à répondre », une seule
   question, la même pour tous ce jour-là. Chacun voit d'abord celles qui lui sont
-  adressées (son prénom dans « Pour qui »). Les questions pour la personne qui tient
+  adressées (son prénom dans « Pour qui »), et d'abord celles dont quelqu'un peut
+  encore se souvenir (un vivant, une personne née depuis 1860 ou morte depuis 1940,
+  un héros). Les questions pour la personne qui tient
   l'arbre ne sont montrées qu'à elle, et celles que Claude cherche lui-même dans les
   archives ne sont jamais proposées. « Une autre question » passe à la suivante.
   Écrire les questions pour qu'on puisse y répondre en une minute, sur téléphone.

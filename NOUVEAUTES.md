@@ -10,7 +10,8 @@ ne pas le changer une fois publié.
 
 - **[fonction] Question du jour, liens directs et message de la semaine** — en tête
   de l'onglet « Questions à répondre », une seule question par jour, d'abord celles
-  adressées à la personne connectée, avec « Une autre question » et « Partager ».
+  adressées à la personne connectée et celles dont un proche peut encore se
+  souvenir, avec « Une autre question » et « Partager ».
   Un lien `#p=<id>` ouvre une fiche, `#q=jour` la question du jour ; la fiche a un
   bouton « Partager ». `outils/resume_semaine.py` prépare le message de la semaine
   pour la famille, avec le lien de la question du jour (adresse du site dans

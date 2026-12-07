@@ -8,6 +8,10 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Les onglets longs ne passent plus sous le pied de page** — sur
+  ordinateur et tablette, un onglet long (questions, démarches, histoires…) défile
+  dans sa zone ; avant, sa fin glissait sous le pied de page. L'arbre et la carte ne
+  changent pas. Fichier : `outils/modele.html`.
 - **[fonction] Question du jour, liens directs et message de la semaine** — en tête
   de l'onglet « Questions à répondre », une seule question par jour, d'abord celles
   adressées à la personne connectée et celles dont un proche peut encore se

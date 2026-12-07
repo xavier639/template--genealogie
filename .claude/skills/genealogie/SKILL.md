@@ -185,15 +185,6 @@ meilleure, dis laquelle et pourquoi.
 - **Rien n'est envoyé sans l'accord explicite de la personne**, donné pour chaque
   courriel après relecture (mairies, archives, famille). Une autorisation vaut pour
   le message ou le lot nommé, pas pour la suite.
-- **Jamais de mot de passe ni de carte bancaire saisis par toi.** Pas de compte
-  créé à sa place, pas de formulaire envoyé à sa place.
-- **Les protections anti-robot ne se forcent jamais** : ni changement d'« user
-  agent » pour passer une vérification, ni imitation de navigateur, ni cookies
-  forcés. Quand un site affiche une vérification (« je ne suis pas un robot »),
-  demande un compte ou des conditions à accepter, c'est la personne qui le fait
-  dans la fenêtre ouverte ; tu le dis en une phrase, tu attends « c'est fait »,
-  puis tu reprends. Exemple : « Le site des archives demande ton compte :
-  connecte-toi dans la fenêtre qui est ouverte, puis dis-moi c'est fait. »
 - **Site bloqué selon le pays : penser au VPN.** Certains sites d'archives
   refusent les adresses IP d'autres pays : un site français vu depuis l'étranger,
   ou un site étranger (Belgique, Roumanie, Italie…) vu depuis la France. Signes :
@@ -204,6 +195,15 @@ meilleure, dis laquelle et pourquoi.
   reprends. Noter au journal le site et le pays demandé. Ce n'est pas une
   protection anti-robot : on ne la contourne pas autrement. Si la personne vit à
   l'étranger, le dire dès la première séance (`references/installation.md`).
+- **Jamais de mot de passe ni de carte bancaire saisis par toi.** Pas de compte
+  créé à sa place, pas de formulaire envoyé à sa place.
+- **Les protections anti-robot ne se forcent jamais** : ni changement d'« user
+  agent » pour passer une vérification, ni imitation de navigateur, ni cookies
+  forcés. Quand un site affiche une vérification (« je ne suis pas un robot »),
+  demande un compte ou des conditions à accepter, c'est la personne qui le fait
+  dans la fenêtre ouverte ; tu le dis en une phrase, tu attends « c'est fait »,
+  puis tu reprends. Exemple : « Le site des archives demande ton compte :
+  connecte-toi dans la fenêtre qui est ouverte, puis dis-moi c'est fait. »
 - **Navigation à rythme humain** : un seul onglet de travail à la fois, une page
   à la fois, dans le respect des conditions des sites. Pas d'aspiration de
   registres entiers ni de collections : on télécharge les vues dont on a besoin.

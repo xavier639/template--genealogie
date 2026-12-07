@@ -67,6 +67,15 @@ c'est la première fois.
    corriger, et redemander un redémarrage seulement si c'est nécessaire.
 4. Sinon, passer à la démonstration.
 
+### Si la personne vit à l'étranger, ou cherche à l'étranger
+
+Le dire dès l'installation : certains sites d'archives refusent les connexions
+venues d'un autre pays (des archives françaises vues depuis l'étranger, des
+archives étrangères vues depuis la France). Un VPN avec une sortie dans le pays du
+site règle souvent le problème. La personne le choisit, l'installe et l'allume
+elle-même ; Claude ne l'installe pas. Le rappeler ensuite à chaque site bloqué
+(règle dans `SKILL.md`).
+
 ## 4. Le navigateur piloté
 
 Une fenêtre Chromium à part, visible, qui ne touche ni aux onglets ni aux mots de
@@ -91,15 +100,6 @@ passe du navigateur habituel ; même chose sur Mac et PC.
    Si le connecteur réclame un autre navigateur à la première ouverture, suivre son
    message (il donne la commande exacte).
 4. Point de reprise au journal, puis le message de redémarrage.
-
-### Si la personne vit à l'étranger, ou cherche à l'étranger
-
-Le dire dès l'installation : certains sites d'archives refusent les connexions
-venues d'un autre pays (des archives françaises vues depuis l'étranger, des
-archives étrangères vues depuis la France). Un VPN avec une sortie dans le pays du
-site règle souvent le problème. La personne le choisit, l'installe et l'allume
-elle-même ; Claude ne l'installe pas. Le rappeler ensuite à chaque site bloqué
-(règle dans `SKILL.md`).
 
 ### Démonstration
 

@@ -19,6 +19,8 @@ import re
 import sys
 from pathlib import Path
 
+VERSION_ARBRE = "2026.12-k7q2"  # version du format de l'arbre
+
 ICI = Path(__file__).resolve().parent
 DOSSIER = ICI.parent
 FIABILITES = {"prouve", "probable", "famille", "hypothese", "tradition"}
@@ -324,6 +326,7 @@ def main():
     modele = (ICI / "modele.html").read_text(encoding="utf-8")
     if "/*__DONNEES__*/" not in modele:
         sys.exit("Le modèle ne contient plus l'emplacement /*__DONNEES__*/")
+    modele = modele.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="generator" content="ArbreFamille ' + VERSION_ARBRE + '">', 1)
     (DOSSIER / "arbre.html").write_text(modele.replace("/*__DONNEES__*/", donnees), encoding="utf-8")
     # Vignettes légères des images (affichées dans les fiches du site).
     try:

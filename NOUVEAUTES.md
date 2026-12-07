@@ -8,6 +8,14 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[méthode] Avant d'ouvrir un registre** — avant de lire un registre page par
+  page, Claude relit la fiche de l'énigme (`recherches/enigmes/`), vérifie que le
+  registre n'a pas déjà été lu (`outils/explorees.py deja`), cherche d'abord dans
+  les relevés des autres (Geneanet, FamilySearch, cercle du département, Bigenet,
+  GeneaBank, tables), puis choisit la commune suivante parmi les voisines pas encore
+  lues (`explorees.py autour`). Chaque registre lu, trouvé ou non, est noté. Les
+  pistes se trient avec `outils/trier_pistes.py` : on commence par celles où un
+  seul point manque. `SKILL.md`, section « Avant d'ouvrir un registre ».
 - **[fonction] Nouveau logo : le sablier d'orbites** — deux orbites croisées
   dessinent un sablier ; les quatre lignées sont aux extrémités, aux couleurs de
   la page, et la personne de départ est le soleil au centre. Remplace l'ancien logo,

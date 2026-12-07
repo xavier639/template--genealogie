@@ -8,6 +8,10 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[méthode] Héros inscrits tout de suite** — un fait de guerre ou de bravoure
+  trouvé en séance va aussitôt dans `heros`, page reconstruite ; contrôle de
+  l'onglet Héros en fin de séance ; fiche matricule et base des morts pour la
+  France cherchées pour les hommes nés entre 1840 et 1930. `SKILL.md`.
 - **[fonction] Couleurs des quatre lignées pour toute personne au centre** — quand
   on met une autre personne que celle de départ au centre de l'arbre (branches ou
   éventail), ses quatre lignées (une par grand-parent) prennent les quatre

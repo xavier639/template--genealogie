@@ -2292,10 +2292,10 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     var R = rOut(maxG), M = 14, cx = R + M, cy = R + M, T = 2 * (R + M);
     // Zoom assez fort pour lire la plus petite part (environ 40 px de large à l'écran).
     MAXS = Math.max(2.5, Math.min(40, 40 / (2 * Math.PI * (rIn(maxG) + rOut(maxG)) / 2 / Math.pow(2, maxG))));
-    // Encoche en haut (entre côté père et côté mère) pour numéroter les générations ; panneau des générations à droite.
-    // Côté père à gauche, de l'encoche vers le bas ; côté mère à droite, du bas vers l'encoche.
+    // Encoche en bas (entre côté père et côté mère) pour numéroter les générations ; panneau des générations à droite.
+    // Côté père à gauche, côté mère à droite.
     var GAP = 0.2, PW = 410, LT = T + PW, U = 2 * Math.PI - GAP;
-    var angle = function (f) { return -GAP / 2 - f * U; };
+    var angle = function (f) { return -Math.PI + GAP / 2 + f * U; };
     var pt = function (r, t) { return (cx + r * Math.sin(t)).toFixed(1) + " " + (cy - r * Math.cos(t)).toFixed(1); };
     var secteur = function (r1, r2, t0, t1) {
       var gd = t1 - t0 > Math.PI + 1e-6 ? 1 : 0;
@@ -2359,7 +2359,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     for (g = 1; g <= maxG; g++) stat[g] = { n: 0, ans: [] };
     segs.forEach(function (s) { if (s.p) { stat[s.g].n++; if (s.an && !s.est) stat[s.g].ans.push(s.an); } });
     segs.forEach(function (s) {
-      var n = Math.pow(2, s.g), t0 = angle((s.k - n + 1) / n), t1 = angle((s.k - n) / n);
+      var n = Math.pow(2, s.g), t0 = angle((s.k - n) / n), t1 = angle((s.k - n + 1) / n);
       var cls, lignes, lab, id, o = "";
       if (s.p) {
         var v = verdictDe(s.p.id);
@@ -2397,10 +2397,10 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
       + '<text text-anchor="middle" font-size="14" transform="translate(' + cx + " " + cy + ')">'
       + '<tspan x="0" y="-12">' + esc(prenom(pr)) + '</tspan><tspan x="0" y="6" class="nf">' + esc((pr.nom || "").toUpperCase()) + "</tspan>"
       + (vie(pr) ? '<tspan x="0" y="23" class="an" font-size="11.5">' + esc(vie(pr)) + "</tspan>" : "") + "</text></g>";
-    // Numéro de chaque génération, dans l'encoche du haut seulement : ailleurs il gênait la lecture.
+    // Numéro de chaque génération, dans l'encoche du bas seulement : ailleurs il gênait la lecture.
     var enc = "";
     for (g = 1; g <= maxG; g++) {
-      var ey = cy - (rIn(g) + rOut(g)) / 2;
+      var ey = cy + (rIn(g) + rOut(g)) / 2;
       enc += '<g class="num-gen"><circle cx="' + cx + '" cy="' + ey.toFixed(1) + '" r="13"/><text x="' + cx + '" y="' + (ey + 4.5).toFixed(1) + '" text-anchor="middle">' + g + "</text></g>";
     }
     // Panneau à droite : une ligne par génération (nom, trouvés, années de naissance, époque).

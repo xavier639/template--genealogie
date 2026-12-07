@@ -16,9 +16,9 @@ ne pas le changer une fois publié.
   Familles / Époque » est retiré : l'éventail garde les couleurs des quatre familles.
   Le panneau « Les générations » garde le nom de l'époque, sans la règle de couleurs.
   Fichier : `outils/modele.html`.
-- **[fonction] Éventail : générations en haut et sur les côtés** — les numéros de
-  génération se répètent en haut (entre le côté père et le côté mère) et sur les
-  deux côtés, à la limite des quatre familles des grands-parents.
+- **[fonction] Éventail : générations en haut et sur les côtés** — l'écart entre le
+  côté père et le côté mère est désormais en haut, et c'est là seulement que sont
+  numérotées les générations (ailleurs, les numéros gênaient la lecture des noms).
   Fichier : `outils/modele.html`.
 - **[fonction] Héros : quelle guerre, quand, avec qui** — sous le nom de chaque
   héros (onglet Héros et encart « Ses faits » de la fiche), un bandeau donne le

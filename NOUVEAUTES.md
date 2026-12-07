@@ -8,6 +8,11 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Nouveau logo : le sablier d'orbites** — deux orbites croisées
+  dessinent un sablier ; les quatre lignées sont aux extrémités, aux couleurs de
+  la page, et la personne de départ est le soleil au centre. Remplace l'ancien logo,
+  aussi dans l'icône de l'onglet. Rien d'autre ne change.
+
 - **[méthode] Question en fin de séance pour proposer ses améliorations** — dès
   qu'une amélioration de méthode ou de l'interface marche, Claude la note et le
   dit ; en fin de séance, il regarde toujours ce qui a changé dans la copie depuis

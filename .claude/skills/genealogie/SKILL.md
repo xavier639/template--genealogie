@@ -185,6 +185,16 @@ meilleure, dis laquelle et pourquoi.
 - **Rien n'est envoyé sans l'accord explicite de la personne**, donné pour chaque
   courriel après relecture (mairies, archives, famille). Une autorisation vaut pour
   le message ou le lot nommé, pas pour la suite.
+- **Site bloqué selon le pays : penser au VPN.** Certains sites d'archives
+  refusent les adresses IP d'autres pays : un site français vu depuis l'étranger,
+  ou un site étranger (Belgique, Roumanie, Italie…) vu depuis la France. Signes :
+  « accès refusé », « not available in your country », erreur 403, page vide
+  alors que le site marche pour d'autres. **À chaque fois que ça arrive**, le dire
+  à la personne et lui rappeler qu'un VPN avec une sortie dans le pays du site
+  règle souvent le problème ; c'est elle qui l'installe et l'allume, puis tu
+  reprends. Noter au journal le site et le pays demandé. Ce n'est pas une
+  protection anti-robot : on ne la contourne pas autrement. Si la personne vit à
+  l'étranger, le dire dès la première séance (`references/installation.md`).
 - **Jamais de mot de passe ni de carte bancaire saisis par toi.** Pas de compte
   créé à sa place, pas de formulaire envoyé à sa place.
 - **Les protections anti-robot ne se forcent jamais** : ni changement d'« user
@@ -194,8 +204,9 @@ meilleure, dis laquelle et pourquoi.
   dans la fenêtre ouverte ; tu le dis en une phrase, tu attends « c'est fait »,
   puis tu reprends. Exemple : « Le site des archives demande ton compte :
   connecte-toi dans la fenêtre qui est ouverte, puis dis-moi c'est fait. »
-- **Navigation à rythme humain** : un seul onglet de travail à la fois, une page
-  à la fois, dans le respect des conditions des sites. Pas d'aspiration de
+- **Navigation à rythme humain** : un seul onglet de travail à la fois par
+  navigateur (Playwright, et Claude dans Chrome s'il est installé : voir
+  `references/installation.md`), une page à la fois, dans le respect des conditions des sites. Pas d'aspiration de
   registres entiers ni de collections : on télécharge les vues dont on a besoin.
 - **Lecture seule sur les sites tiers** (arbres en ligne, comptes de la personne) :
   ne rien modifier, ne contacter personne, ne confirmer ni rejeter aucune
@@ -350,7 +361,7 @@ repart de son rapport et des vues déjà téléchargées.
 | `references/archives-par-departement.md` | avant d'ouvrir le site d'un service d'archives : modes d'emploi et pièges par département |
 | `references/site.md` | page, onglets, site de la famille, souvenirs, démarches, pièces, voix, photos, export, affiche, mise en ligne |
 | `references/courriers.md` | écrire à une mairie ou aux archives, suivre une réponse, brancher la boîte mail |
-| `references/installation.md` | navigateur piloté, GitHub, fichier Insee, redémarrage, pannes |
+| `references/installation.md` | navigateur piloté, Claude dans Chrome, GitHub, fichier Insee, redémarrage, pannes |
 | `references/conversation.md` | choix du modèle, agents, conversation qui s'allonge, redémarrage |
 | `references/mise-a-jour.md` | « mets à jour la méthode », mise à jour tous les 30 jours, retour à l'ancienne version du site |
 | `references/securite.md` | avant tout envoi vers le dépôt du template (issue, demande de fusion) |

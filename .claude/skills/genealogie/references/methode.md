@@ -91,6 +91,25 @@ recherches réelles. Les exemples à noms sont inventés et signalés comme tels
 
 ## 4. Personne introuvable
 
+- **Un nom qui semble changer, c'est presque toujours l'écriture qui change.**
+  Avant le XXᵉ siècle, l'orthographe d'un nom n'était pas fixée : le curé, le
+  greffier ou l'employé écrivait ce qu'il entendait, avec ses habitudes et
+  l'accent de la région. Un même homme peut donc apparaître sous plusieurs
+  formes d'un acte à l'autre, et la forme d'aujourd'hui n'est souvent que la
+  dernière retenue. Pièges fréquents (exemples inventés) : V et B confondus dans
+  le Midi, où ils se prononcent pareil (Vergnes, Bergnes) ; voyelles et finales
+  muettes (Dupuy, Dupuis, Dupuits) ; noms soudés ou coupés (Delarue, De La Rue) ;
+  noms étrangers francisés à l'oreille (Schmidt, Chemite). Quand une branche
+  bloque, lister les formes possibles du nom à voix haute et chercher chacune dans
+  les tables.
+  **Garde-fou** : une ressemblance de nom ne prouve jamais que c'est la même
+  personne. Il faut les mêmes parents, des dates et des lieux qui collent, et si
+  possible le même conjoint ou les mêmes témoins (règle des deux actes). Ne pas
+  écrire qu'une personne « a changé de nom » : dire que son nom est écrit de
+  plusieurs façons, et garder dans la fiche les formes rencontrées, avec l'acte de
+  chacune. Un vrai changement de nom (décret, adoption, légitimation,
+  francisation officielle) est rare et laisse une trace écrite, souvent une
+  mention en marge de l'acte de naissance.
 - **Chercher d'abord dans la commune où la famille vit**, registres paroissiaux
   d'avant 1793 compris, avant de sonder les communes voisines.
 - **Branches voisines** : naissances des frères, sœurs, neveux, nièces.

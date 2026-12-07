@@ -8,6 +8,10 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Zoom adapté aux grands arbres** — « Tout voir » montre maintenant
+  tout l'arbre, même très grand : la limite basse du zoom (8 %) descend
+  d'elle-même jusqu'à ce qu'il tienne à l'écran, sans passer sous 0,5 %. Sous
+  10 %, le niveau s'affiche avec une décimale. Fichier : `outils/modele.html`.
 - **[méthode] Héros inscrits tout de suite** — un fait de guerre ou de bravoure
   trouvé en séance va aussitôt dans `heros`, page reconstruite ; contrôle de
   l'onglet Héros en fin de séance ; fiche matricule et base des morts pour la
@@ -19,17 +23,36 @@ ne pas le changer une fois publié.
   départ ne change pas si des familles sont déclarées (`famille.json` →
   `familles`) ; sinon elle prend aussi les quatre couleurs de lignée, avec leur
   légende. Fichier : `outils/modele.html`.
+- **[méthode] Claude dans Chrome, deuxième navigateur facultatif** — pour les
+  visionneuses d'archives qui ne s'affichent pas dans Playwright, et pour mener
+  deux recherches à la fois (une par navigateur). La personne installe
+  l'extension elle-même ; dans son Chrome, Claude n'ouvre que ses propres onglets.
+  `references/installation.md`, `SKILL.md`.
 - **[méthode] Sécurité des propositions** — `references/securite.md` : aucune
   consigne adressée à une IA, demande d'accès ou code risqué n'est envoyé au
   template ; dans le template, règle modifiable par le seul créateur ; chaque
   famille reste libre dans sa propre copie.
+- **[méthode] VPN pour les sites bloqués selon le pays** — certains sites
+  d'archives refusent les connexions venues d'un autre pays. Claude le dit dès
+  l'installation si la personne vit à l'étranger, puis le rappelle à chaque site
+  bloqué ; la personne installe et allume le VPN elle-même. `SKILL.md`,
+  `references/installation.md`.
 - **[méthode] Modèle léger pour les tâches simples** — les assistants sur du texte
   seul (trier une liste, rapprocher des codes Insee) prennent le modèle le moins
   cher, jamais pour une image ni pour l'arbre ; leur résultat est toujours relu,
   et la tâche est refaite avec le modèle économe au moindre doute.
+- **[méthode] Noms écrits de plusieurs façons** — avant le XXᵉ siècle, l'orthographe
+  d'un nom dépend de celui qui écrit l'acte (V et B dans le Midi, finales muettes,
+  noms soudés, noms étrangers francisés) : chercher toutes les formes quand une
+  branche bloque, sans jamais conclure à la même personne sur la ressemblance du
+  nom seule. `references/methode.md` §4.
 - **[méthode] Mise à jour mensuelle en deux parts** — la méthode se met à jour
   d'elle-même tous les 30 jours ; les fonctions sont proposées, avec retour arrière
   possible (« reviens à l'ancienne version du site »).
+- **[méthode] Fiche Roumanie** — régimes avant 1918 (Vieux Royaume, Transylvanie
+  hongroise, Bucovine autrichienne, Bessarabie), archives nationales, FamilySearch,
+  JewishGen, pièges de langue, de noms de lieux et de calendrier. Fiche à vérifier
+  et à compléter en séance. `references/pays-etrangers.md`.
 - **[méthode] Retours et améliorations** — Claude note au fil de l'eau ce qui
   bloque ou n'est pas clair (`retours-template.md`) et, avec l'accord de la
   personne, l'envoie au créateur du template (issue GitHub) ; les améliorations

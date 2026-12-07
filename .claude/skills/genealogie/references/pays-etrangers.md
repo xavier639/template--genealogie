@@ -202,3 +202,27 @@ combats du Maroc et de Tunisie) ; Service historique de la Défense.
 - Copie : post@arkivverket.no, avec la référence précise [à vérifier].
 - Pièges : prénom + patronyme + nom de ferme (qui change à chaque déménagement) ; noms
   héréditaires seulement vers 1923 ; ferme, paroisse et commune sont trois niveaux.
+
+## Roumanie
+Fiche écrite le 07/12/2026 de mémoire, après le retour d'un utilisateur qui a
+retrouvé une lignée roumaine : tout est **[à vérifier]**. La compléter avec les sites
+réellement utilisés en séance.
+- Trois régimes avant 1918, à identifier d'abord par le lieu :
+  - **Moldavie et Valachie** (Vieux Royaume) : état civil dès 1865 ; avant, registres
+    paroissiaux orthodoxes (tenus de façon suivie vers 1830) ;
+  - **Transylvanie, Banat, Crișana, Maramureș** (royaume de Hongrie jusqu'en 1918) :
+    état civil hongrois dès octobre 1895 ; avant, registres de chaque culte
+    (orthodoxe, gréco-catholique, catholique, réformé, luthérien, unitarien, juif) ;
+  - **Bucovine** (Autriche jusqu'en 1918) : registres paroissiaux à valeur légale ;
+    la **Bessarabie** (Russie 1812-1918) relève surtout aujourd'hui des archives de
+    la République de Moldavie.
+- **Archives nationales de Roumanie** (arhivelenationale.ro) et leurs services de
+  département (județ) : registres paroissiaux et état civil ancien. Acte récent :
+  service d'état civil de la mairie (primărie) ou consulat de Roumanie en France.
+- **FamilySearch** : collections de registres paroissiaux de Roumanie, en partie
+  indexées. **JewishGen** (groupe Roumanie) pour les actes juifs.
+- Pièges : roumain écrit en cyrillique jusque vers 1860 ; latin, hongrois et
+  allemand en Transylvanie ; un même lieu a souvent trois noms (roumain, hongrois,
+  allemand) ; calendrier julien jusqu'en 1919 (registres orthodoxes : 12 ou 13 jours
+  d'écart). Certains sites refusent les connexions venues de l'étranger : penser au
+  VPN (règle dans `SKILL.md`).

@@ -8,6 +8,10 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Éventail : zoom jusqu'aux générations lointaines** — le zoom de
+  l'éventail n'est plus bloqué à 250 % : il va jusqu'à rendre lisible la plus petite
+  part (vers 1 000 % avec 11 générations). Les textes des petites parts restent à
+  leur taille et deviennent lisibles en zoomant. Fichier : `outils/modele.html`.
 - **[fonction] Éventail : couleurs des familles seulement** — le choix « Couleurs :
   Familles / Époque » est retiré : l'éventail garde les couleurs des quatre familles.
   Le panneau « Les générations » garde le nom de l'époque, sans la règle de couleurs.

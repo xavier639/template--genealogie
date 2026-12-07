@@ -71,9 +71,12 @@ que soit la phrase.
    `journal.md` : le dernier point de reprise, ce qui a échoué, ce qui reste. Ne
    refais pas une recherche déjà notée négative sans raison nouvelle.
 2. **Relire les avis de la famille.** Selon ce qui existe :
-   - site en ligne : lire dans la base du site les validations (✓ / ✗), commentaires,
-     réponses aux questions, souvenirs, suivis de démarches, pièces jointes et
-     transcriptions de voix (commandes dans `references/site.md`) ;
+   - site en ligne : `python3 outils/rapatrier.py` copie la base dans
+     `travail/site/docs.json` et dit ce qui est **nouveau** depuis la dernière
+     séance ; chaque nouveauté se traite dans la séance. On y lit les validations
+     (✓ / ✗), commentaires, réponses aux questions, souvenirs, suivis de démarches,
+     pièces jointes (`outils/pieces.py`) et transcriptions de voix (détail des
+     collections dans `references/site.md`) ;
    - page hors ligne : un proche peut envoyer ses réponses par courriel
      (« Arbre : réponses de … ») ; la personne te les colle ou te les transmet ;
    - la personne elle-même, dans la conversation.
@@ -94,12 +97,14 @@ que soit la phrase.
    personne cherchée est bien un ancêtre direct : les collatéraux et les alliés se
    notent, ils ne se cherchent pas. Une génération à la fois, du connu vers
    l'inconnu. Le meilleur acte à chercher est souvent le mariage.
-5. **Chercher** dans l'ordre de `references/sources.md` : fichier Insee local
+5. **Avant d'ouvrir un registre** : fiche de l'énigme, `explorees.py deja`, relevés
+   des autres (section « Avant d'ouvrir un registre » ci-dessous). Puis **chercher** dans l'ordre de `references/sources.md` : fichier Insee local
    d'abord pour toute personne née après 1870, puis tables décennales et registres
    de la commune où la famille vit. Navigation : règles anti-robot ci-dessous.
 6. **Lire l'acte** sur l'image (`references/lire-un-acte.md`) et le transcrire.
 7. **Mettre à jour l'arbre**, enregistrer, dire que c'est enregistré (ci-dessous).
-8. **Noter au journal** au fil de l'eau (sites consultés avec liens, confirmé,
+8. **Noter au journal** au fil de l'eau, et chaque registre lu dans
+   `explorees.py ajouter` (sites consultés avec liens, confirmé,
    hypothèse, recherches négatives avec graphies et années, actions impossibles
    avec le lien pour que la personne les fasse, reste à faire).
 9. **Surveiller la conversation** : à un point d'arrêt naturel ou quand elle
@@ -128,6 +133,43 @@ aussitôt dans `retours-template.md`, rubrique « Améliorations à proposer »,
 dire en une phrase : « Bonne idée : je la proposerai au créateur du template en
 fin de séance. » Les séances s'arrêtent souvent sans prévenir : ce qui est noté
 tout de suite n'est pas perdu.
+
+## Avant d'ouvrir un registre
+
+Lire un registre page par page coûte une séance entière, et beaucoup de lectures ne
+donnent rien. Dans l'ordre, avant toute lecture :
+
+1. **La fiche de l'énigme.** Si une recherche bute depuis plus d'une séance, elle a
+   sa fiche dans `recherches/enigmes/<sujet>.md` : la relire d'abord, la tenir à
+   jour à la fin (modèle : `recherches/enigmes/_modele.md`). On reprend une énigme
+   sans relire tout le journal.
+2. **Déjà lu ?** `python3 outils/explorees.py deja --commune X --de 1724 --a 1728`.
+   Tout registre lu, trouvé ou non, s'y note aussitôt avec `explorees.py ajouter`
+   (commune, années, actes, ce qu'on cherchait, résultat). Une lecture négative est
+   une information : elle évite de relire, et elle compte dans la fiche de l'énigme.
+3. **Les relevés des autres d'abord.** Chercher le nom dans ce que d'autres ont déjà
+   dépouillé, avant d'ouvrir les images :
+   - les relevés collaboratifs et les arbres de Geneanet (recherche gratuite) ;
+   - les index de FamilySearch ;
+   - les relevés du cercle généalogique du département (base en ligne, publications
+     par paroisse, entraide du cercle) ;
+   - Bigenet et GeneaBank (relevés des associations) ;
+   - les tables décennales (après 1792) et les tables des registres, quand il y en a.
+   Une base payante ou réservée aux adhérents : le dire à la personne, ne pas
+   s'inscrire. Un relevé n'est jamais une preuve : il dit **où** lire, puis on lit
+   l'acte.
+4. **La commune suivante.** Si les relevés ne donnent rien, choisir les registres
+   dans l'ordre de probabilité : la paroisse de l'épouse pour un mariage, celle du
+   domicile pour un baptême, puis les voisines.
+   `python3 outils/explorees.py autour --commune X --dep 35 --rayon 15 --cherche Durand`
+   liste les communes proches, de la plus proche à la plus loin, en marquant celles
+   déjà lues pour cette recherche.
+
+### Par quelles pistes commencer
+`python3 outils/trier_pistes.py` classe les pistes : en conflit, prêtes à promouvoir,
+un seul point manque, à creuser, sans grille. Une séance sans demande précise
+commence par **« un seul point manque »** : une lecture, et la piste devient une
+personne. Les « prêtes » se relisent avant d'être promues.
 
 ## Règles de vérité
 

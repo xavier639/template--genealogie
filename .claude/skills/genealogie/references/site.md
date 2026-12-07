@@ -89,7 +89,10 @@ dépannage.
 
 ### Lire la base du site
 
-Depuis `site/`, en lecture seule sauf demande de la personne. Le nom de la base est
+En début de séance : `python3 outils/rapatrier.py` (depuis la racine du dossier)
+copie toute la base, brouillons exceptés, dans `travail/site/docs.json` et affiche ce
+qui est nouveau depuis la dernière fois. Pour une requête précise, depuis `site/`,
+en lecture seule sauf demande de la personne. Le nom de la base est
 dans `site/wrangler.toml` (ci-dessous `<base>`).
 
 ```sh
@@ -122,6 +125,28 @@ Seulement à la demande de la personne, avec l'adresse qu'elle donne :
    e-mail à chaque connexion.
 
 Les connexions se consultent dans les journaux d'Access de Cloudflare.
+
+### Faire participer la famille
+
+- **Question du jour** : en tête de l'onglet « Questions à répondre », une seule
+  question, la même pour tous ce jour-là. Chacun voit d'abord celles qui lui sont
+  adressées (son prénom dans « Pour qui »), et d'abord celles dont quelqu'un peut
+  encore se souvenir (un vivant, une personne née depuis 1860 ou morte depuis 1940,
+  un héros). Les questions pour la personne qui tient
+  l'arbre ne sont montrées qu'à elle, et celles que Claude cherche lui-même dans les
+  archives ne sont jamais proposées. « Une autre question » passe à la suivante.
+  Écrire les questions pour qu'on puisse y répondre en une minute, sur téléphone.
+- **Liens directs** : `<adresse du site>/#p=<id>` ouvre une fiche, `#q=jour` la
+  question du jour, `#q=<id>` une question, `#v=<onglet>` un onglet (`histoires`,
+  `heros`, `carte`…). Le bouton « Partager » d'une fiche copie son lien (sur
+  téléphone : le menu de partage), et l'adresse du navigateur suit la fiche ouverte.
+  Le lien passe toujours par la connexion du site : un proche non autorisé ne voit
+  rien, et la messagerie n'affiche pas d'image d'aperçu.
+- **Le message de la semaine** : `python3 outils/resume_semaine.py` écrit un message
+  court, prêt à coller dans une messagerie : personnes ajoutées, pistes confirmées,
+  actes lus, nouvelles histoires, puis le lien de la question du jour. L'adresse du
+  site se note une fois dans `famille.json` → `adresse_site` (ou `--site`). Le
+  proposer à la personne en fin de semaine : c'est elle qui l'envoie.
 
 ## 4. Souvenirs de la famille (« Partager un souvenir »)
 

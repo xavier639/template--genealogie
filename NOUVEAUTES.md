@@ -12,6 +12,28 @@ ne pas le changer une fois publié.
   ordinateur et tablette, un onglet long (questions, démarches, histoires…) défile
   dans sa zone ; avant, sa fin glissait sous le pied de page. L'arbre et la carte ne
   changent pas. Fichier : `outils/modele.html`.
+- **[fonction] Question du jour, liens directs et message de la semaine** — en tête
+  de l'onglet « Questions à répondre », une seule question par jour, d'abord celles
+  adressées à la personne connectée et celles dont un proche peut encore se
+  souvenir, avec « Une autre question » et « Partager ».
+  Un lien `#p=<id>` ouvre une fiche, `#q=jour` la question du jour ; la fiche a un
+  bouton « Partager ». `outils/resume_semaine.py` prépare le message de la semaine
+  pour la famille, avec le lien de la question du jour (adresse du site dans
+  `famille.json` → `adresse_site`). Fichiers : `outils/modele.html`,
+  `outils/resume_semaine.py`, `famille.json`, `references/site.md`.
+- **[méthode] Ce qui est nouveau sur le site, en début de séance** —
+  `outils/rapatrier.py` copie la base du site dans `travail/site/docs.json` (jamais
+  envoyé sur GitHub) et affiche ce qui a été déposé ou modifié depuis la dernière
+  séance, par collection et par auteur. Plus rien ne passe inaperçu. Les brouillons
+  ne sont jamais lus. `SKILL.md` (déroulé, étape 2), `references/site.md`.
+- **[méthode] Avant d'ouvrir un registre** — avant de lire un registre page par
+  page, Claude relit la fiche de l'énigme (`recherches/enigmes/`), vérifie que le
+  registre n'a pas déjà été lu (`outils/explorees.py deja`), cherche d'abord dans
+  les relevés des autres (Geneanet, FamilySearch, cercle du département, Bigenet,
+  GeneaBank, tables), puis choisit la commune suivante parmi les voisines pas encore
+  lues (`explorees.py autour`). Chaque registre lu, trouvé ou non, est noté. Les
+  pistes se trient avec `outils/trier_pistes.py` : on commence par celles où un
+  seul point manque. `SKILL.md`, section « Avant d'ouvrir un registre ».
 - **[fonction] Nouveau logo : le sablier d'orbites** — deux orbites croisées
   dessinent un sablier ; les quatre lignées sont aux extrémités, aux couleurs de
   la page, et la personne de départ est le soleil au centre. Remplace l'ancien logo,

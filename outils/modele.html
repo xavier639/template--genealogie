@@ -1,4 +1,5 @@
 <meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgNiA2NCA0NCI+PHBhdGggZmlsbD0iIzJiNTRkNiIgZD0iTTUgNDRBMjcgMjcgMCAwIDEgNTkgNDRaIi8+PHBhdGggZD0iTTIxLjUwIDQ0LjAwQTEwLjUgMTAuNSAwIDAgMSA0Mi41MCA0NC4wMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuMyIgb3BhY2l0eT0iMC40Ii8+PHBhdGggZD0iTTEzLjAwIDQ0LjAwQTE5IDE5IDAgMCAxIDUxLjAwIDQ0LjAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS4zIiBvcGFjaXR5PSIwLjQiLz48cGF0aCBkPSJNMzIuMDAgMzMuNTBMMzIuMDAgMTcuMDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjMiIG9wYWNpdHk9IjAuNCIvPjxwYXRoIGQ9Ik00NS40NCAzMC41Nkw1MS4wOSAyNC45MSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuMyIgb3BhY2l0eT0iMC40Ii8+PHBhdGggZD0iTTE4LjU2IDMwLjU2TDEyLjkxIDI0LjkxIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS4zIiBvcGFjaXR5PSIwLjQiLz48cGF0aCBzdHJva2U9IiMxYjIxNDAiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGQ9Ik0xIDQ0SDYzIi8+PHBhdGggZmlsbD0iI2Y2YzQ1MyIgZD0iTTI1LjggNDRBNi4yIDYuMiAwIDAgMSAzOC4yIDQ0WiIvPjxjaXJjbGUgZmlsbD0iIzFmN2FlMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuMSIgY3g9IjEwLjc1IiBjeT0iMzUuMjAiIHI9IjIuOCIvPjxjaXJjbGUgZmlsbD0iIzJmYjg0YSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuMSIgY3g9IjIzLjIwIiBjeT0iMjIuNzUiIHI9IjIuOCIvPjxjaXJjbGUgZmlsbD0iI2YyYzIzMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuMSIgY3g9IjQwLjgwIiBjeT0iMjIuNzUiIHI9IjIuOCIvPjxjaXJjbGUgZmlsbD0iI2UwMjA3YSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuMSIgY3g9IjUzLjI1IiBjeT0iMzUuMjAiIHI9IjIuOCIvPjwvc3ZnPg==">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arbre de famille</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -936,13 +937,17 @@ body {
 a { text-underline-offset: 3px; }
 :focus-visible { outline: 2.5px solid var(--tampon); outline-offset: 3px; border-radius: 6px; }
 
-/* En-tête : la marque (constellation), le titre, la recherche. */
+/* En-tête : la marque (éventail), le titre, la recherche. */
 header.tete { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 320px); align-items: center; gap: 12px 18px; padding-block: 22px 14px; border-bottom: 0; }
-.marque { width: 54px; height: 54px; flex: none; display: block; }
-.marque .fond { fill: var(--tampon); }
-.marque .trait { stroke: var(--sur-plein); stroke-width: 1.6; stroke-linecap: round; opacity: 0.55; fill: none; }
-.marque .astre { fill: var(--sur-plein); }
-.marque .astre.chaud { fill: oklch(86% 0.13 75); }
+.marque { width: 66px; height: 34px; flex: none; display: block; overflow: visible; }
+/* La marque : un dôme de planétarium sur l'horizon, l'étoile de la personne de départ qui se lève,
+   les secteurs de l'éventail (2 parents, 4 grands-parents) et les quatre astres des lignées. */
+.marque .dome { fill: var(--tampon); }
+.marque .orbite { fill: none; stroke: var(--sur-plein); stroke-width: 1.3; opacity: 0.4; }
+.marque .horizon { stroke: var(--encre); stroke-width: 2.4; stroke-linecap: round; }
+.marque .soleil { fill: oklch(86% 0.13 75); }
+.marque .astre { stroke: var(--sur-plein); stroke-width: 1.1; }
+.marque .l1 { fill: var(--f-1); } .marque .l2 { fill: var(--f-2); } .marque .l3 { fill: var(--f-3); } .marque .l4 { fill: var(--f-4); }
 .tete h1 { font-family: var(--f-titre); font-weight: 600; font-size: 30px; line-height: 1.08; letter-spacing: -0.025em; margin: 0; }
 .tete .titres { flex: initial; }
 .compte { font-family: var(--f-cote); font-size: 11.5px; letter-spacing: 0; margin-top: 6px; }
@@ -1124,7 +1129,7 @@ th { font-family: var(--f-cote); font-weight: 500; font-size: 10.5px; }
 }
 @media (max-width: 900px) {
   header.tete { grid-template-columns: auto minmax(0, 1fr); gap: 10px 12px; padding-block: 12px 8px; }
-  .marque { width: 40px; height: 40px; }
+  .marque { width: 50px; height: 26px; align-self: start; margin-top: 4px; }
   .tete h1 { font-size: 20px; }
   .recherche { grid-column: 1 / -1; }
   nav.onglets { width: auto; margin-bottom: 8px; }
@@ -1206,7 +1211,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
 @media (min-width: 1100px) {
   body { display: grid; grid-template-columns: 264px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); column-gap: 28px; }
   header.tete { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; align-items: stretch; gap: 16px; padding-block: 24px 16px; }
-  header.tete .marque { width: 40px; height: 40px; }
+  header.tete .marque { width: 54px; height: 28px; align-self: flex-start; }
   .tete h1 { font-size: 19px; line-height: 1.25; letter-spacing: -0.02em; }
   .recherche > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .recherche .raccourci { bottom: 50%; transform: translateY(50%); }
@@ -1218,6 +1223,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
   .onglets button[aria-selected="true"] { background: color-mix(in oklch, var(--tampon) 11%, var(--carte)); color: var(--tampon); font-weight: 600; }
   .onglets button:hover:not([aria-selected="true"]) { background: color-mix(in oklch, var(--encre) 5%, transparent); }
   .onglets .nb { margin-left: auto; }
+  body { grid-template-rows: auto minmax(0, 1fr) auto; }
   main { grid-column: 2; grid-row: 1 / 3; padding-block: 18px 18px; min-height: 0; }
   .cadre { border-radius: 18px; }
 }
@@ -1231,15 +1237,32 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
 .manque-l.court { margin-top: 8px; }
 .manque-l.court li { font-size: 13px; padding: 6px 10px 6px 26px; }
 .manque-l.court li::before { left: 9px; top: 6px; }
+
+
+/* Pied de page : auteur, éditeur, mentions légales. */
+.pied { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 18px 0 24px; font-size: 12.5px; color: var(--encre-2); }
+.pied p { margin: 0; }
+.pied .d4c img { display: block; height: 36px; width: auto; }
+.pied .lien-pied { font: inherit; border: 0; background: none; padding: 0; color: var(--tampon); text-decoration: underline; cursor: pointer; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pied .d4c img { filter: invert(1); } }
+:root[data-theme="dark"] .pied .d4c img { filter: invert(1); }
+.dlg-mentions { max-width: 620px; border: 1px solid var(--filet); border-radius: 18px; background: var(--carte); color: var(--encre); padding: 22px 26px; }
+.dlg-mentions::backdrop { background: rgb(0 0 0 / 0.35); }
+.dlg-mentions h2 { margin: 0 0 8px; font-family: var(--f-titre); } .dlg-mentions h3 { margin: 16px 0 4px; font-size: 15px; }
+.dlg-mentions p { margin: 0 0 8px; line-height: 1.5; font-size: 14px; } .actions-mentions { text-align: right; margin-top: 14px !important; }
+@media (min-width: 1100px) {
+  .pied { grid-column: 2; grid-row: 3; padding: 10px 0 14px; }
+}
+@media print {
+  .pied, .dlg-mentions { display: none !important; }
+  body.impr-fiche .fiche::after { content: "Template de généalogie conçu par Xavier Sourceau, édité par Design 4 Change (design4change.co)"; display: block; margin-top: 8mm; font-size: 8pt; color: #666; }
+  body.impr-arbre #impression .colophon { font-size: 7pt; color: #666; margin: 4mm 0 0; }
+  body.impr-arbre #impression .feuille .colophon { position: absolute; right: 8mm; bottom: 2.5mm; margin: 0; }
+}
 </style>
 
 <header class="tete">
-  <svg class="marque" viewBox="0 0 64 64" aria-hidden="true">
-    <rect class="fond" width="64" height="64" rx="19"/>
-    <path class="trait" d="M32 48 L20 33 M32 48 L44 33 M20 33 L13 18 M20 33 L27 18 M44 33 L37 18 M44 33 L51 18"/>
-    <circle class="astre chaud" cx="32" cy="48" r="5"/><circle class="astre" cx="20" cy="33" r="3.6"/><circle class="astre" cx="44" cy="33" r="3.6"/>
-    <circle class="astre" cx="13" cy="18" r="2.6"/><circle class="astre" cx="27" cy="18" r="2.6"/><circle class="astre" cx="37" cy="18" r="2.6"/><circle class="astre" cx="51" cy="18" r="2.6"/>
-  </svg>
+  <svg class="marque" viewBox="0 14 64 33" aria-hidden="true"><path class="dome" d="M5 44A27 27 0 0 1 59 44Z"/><path d="M21.50 44.00A10.5 10.5 0 0 1 42.50 44.00" class="orbite"/><path d="M13.00 44.00A19 19 0 0 1 51.00 44.00" class="orbite"/><path d="M32.00 33.50L32.00 17.00" class="orbite"/><path d="M45.44 30.56L51.09 24.91" class="orbite"/><path d="M18.56 30.56L12.91 24.91" class="orbite"/><path class="horizon" d="M1 44H63"/><path class="soleil" d="M25.8 44A6.2 6.2 0 0 1 38.2 44Z"/><circle class="astre l1" cx="10.75" cy="35.20" r="2.8"/><circle class="astre l2" cx="23.20" cy="22.75" r="2.8"/><circle class="astre l3" cx="40.80" cy="22.75" r="2.8"/><circle class="astre l4" cx="53.25" cy="35.20" r="2.8"/></svg>
   <div class="titres">
     <h1 id="titre">Arbre de famille</h1>
     <div class="compte" id="compte"></div>
@@ -1508,6 +1531,24 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     </div>
   </section>
 </main>
+<footer class="pied">
+  <a class="d4c" href="https://design4change.co" target="_blank" rel="noopener"><img src="data:image/png;base64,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" alt="Design 4 Change" width="120" height="59"></a>
+  <p>Template de généalogie conçu par <a href="https://www.linkedin.com/in/xaviersourceau" target="_blank" rel="noopener">Xavier Sourceau</a>, édité par <a href="https://design4change.co" target="_blank" rel="noopener">Design 4 Change</a>.</p>
+  <p><button type="button" class="lien-pied" id="ouvrir-mentions">Mentions légales</button></p>
+</footer>
+<dialog class="dlg-mentions" id="dlg-mentions" aria-labelledby="mentions-titre">
+  <form method="dialog">
+    <h2 id="mentions-titre">Mentions légales</h2>
+    <h3>Le template</h3>
+    <p>Cette page est construite avec un template de généalogie conçu par <strong>Xavier Sourceau</strong> et édité par <strong>Design 4 Change</strong>, SAS au capital de 1 000 €, RCS Pontoise 978 251 510, 30 rue de la Montcient, 95450 Seraincourt, France. Directeur de la publication : Xavier Sourceau, président. Contact : <a href="mailto:contact@design4change.co">contact@design4change.co</a> · <a href="https://design4change.co" target="_blank" rel="noopener">design4change.co</a>.</p>
+    <p>Le template est protégé par le droit d'auteur et diffusé selon sa licence (fichier <code>LICENCE.md</code> du dépôt). Les pictogrammes viennent de Lucide (licence ISC).</p>
+    <h3>Cet arbre et ses données</h3>
+    <p>L'arbre est tenu par la famille qui l'a créé, pour un usage familial. Les personnes, actes, photos et témoignages lui appartiennent : Design 4 Change n'y a pas accès et ne les reçoit pas. Pour faire corriger ou retirer une information qui vous concerne, adressez-vous à la personne qui tient l'arbre.</p>
+    <h3>Hébergement</h3>
+    <p>Quand cette page est publiée sur le site privé de la famille, elle est hébergée par Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis (cloudflare.com). Ouverte depuis un ordinateur, elle reste sur cet ordinateur.</p>
+    <p class="actions-mentions"><button value="fermer" class="bouton">Fermer</button></p>
+  </form>
+</dialog>
 <!-- Visionneuse hors des vues : dans une section masquée, elle ne s'ouvrirait pas. -->
 <dialog class="visu" id="visu" aria-labelledby="visu-titre">
   <div class="vz">
@@ -5441,6 +5482,10 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
   });
   document.body.classList.add("sur-arbre"); majReglages();
   majCompte(); dessinerListe(); dessinerValider(); dessinerQuestions(); choisir(DEPART, true);
+  (function () {
+    var b = document.getElementById("ouvrir-mentions"), d = document.getElementById("dlg-mentions");
+    if (b && d) b.addEventListener("click", function () { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); });
+  })();
   montrer("arbre");
   var minuteur; window.addEventListener("resize", function () { clearTimeout(minuteur); minuteur = setTimeout(dessinerArbre, 150); });
 
@@ -5771,12 +5816,19 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
       apresImages(box, function () { setTimeout(function () { window.print(); }, 60); });
     }
 
+    // Mention de l'auteur et de l'éditeur sur tout ce qui s'imprime.
+    function colophon(box, cah) {
+      var p = document.createElement("p"); p.className = "colophon";
+      p.textContent = "Template de généalogie conçu par Xavier Sourceau, édité par Design 4 Change (design4change.co)";
+      var der = box.lastElementChild;
+      if (!cah && der && der.classList.contains("feuille")) der.appendChild(p); else box.appendChild(p);
+    }
     // Met le dessin en pages : une feuille (agrandie pour la remplir) ou des tuiles qui se recouvrent de 1 cm.
     function imprimer(d, f, cah) {
       var box = document.getElementById("impression");
       if (!box) { box = document.createElement("div"); box.id = "impression"; document.body.appendChild(box); }
       box.innerHTML = "";
-      if (!d) { box.innerHTML = cah; lancer(box, 0, 0, true); return; }
+      if (!d) { box.innerHTML = cah; colophon(box, cah); lancer(box, 0, 0, true); return; }
       var vb = d.svg.getAttribute("viewBox").split(" ").map(Number);
       function feuille() { var div = document.createElement("div"); div.className = "feuille"; div.style.width = f.pw + "mm"; div.style.height = f.ph + "mm"; div.style.padding = MARGE + "mm"; box.appendChild(div); return div; }
       if (f.type === "feuille") {
@@ -5794,6 +5846,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
         }
       }
       if (cah) box.insertAdjacentHTML("beforeend", cah);
+      colophon(box, cah);
       lancer(box, f.pw, f.ph, !!cah);
     }
 
@@ -5931,6 +5984,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
         var div = document.createElement("div"); div.className = "feuille page-affiche"; div.style.width = pl.pw + "mm"; div.style.height = pl.ph + "mm"; div.appendChild(s); box.appendChild(div);
       });
       if (cah) box.insertAdjacentHTML("beforeend", cah);
+      colophon(box, cah);
       lancer(box, pl.pw, pl.ph, !!cah);
     }
 

@@ -8,6 +8,11 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Nouveau logo, auteur et mentions légales** — la page porte un nouveau
+  logo (dôme de planétarium posé sur l'horizon, secteurs de l'éventail, quatre astres
+  aux couleurs des lignées) et la même icône d'onglet ; en bas, le logo de
+  Design 4 Change, l'auteur et un lien « Mentions légales » ; chaque impression
+  porte la mention de l'auteur et de l'éditeur. Fichier : `outils/modele.html`.
 - **[fonction] Zoom adapté aux grands arbres** — « Tout voir » montre maintenant
   tout l'arbre, même très grand : la limite basse du zoom (8 %) descend
   d'elle-même jusqu'à ce qu'il tienne à l'écran, sans passer sous 0,5 %. Sous

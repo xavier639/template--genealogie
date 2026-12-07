@@ -68,14 +68,33 @@ méthode, des outils et du site sans toucher à ton arbre, dis à Claude
 
 - **2 décembre 2026** : première version.
 
-## Auteur
+## Auteur et éditeur
 
 Template conçu par Xavier Sourceau
 ([LinkedIn](https://www.linkedin.com/in/xaviersourceau)), à partir de son propre
-atelier de généalogie. Usage personnel et familial : voir [`LICENCE.md`](LICENCE.md).
+atelier de généalogie, et édité par [Design 4 Change](https://design4change.co). Usage personnel et familial : voir [`LICENCE.md`](LICENCE.md).
 Dépôt d'origine du template (public, modifiable par son seul créateur) :
 https://github.com/xavier639/template--genealogie
 L'aide passe par ce guide et par Claude : il n'y a pas d'assistance individuelle.
 Un blocage, une phrase pas claire, une amélioration à proposer : voir
 [`CONTRIBUTING.md`](CONTRIBUTING.md) (Claude peut le faire pour toi). Les nouveautés
 de chaque mise à jour sont dans [`NOUVEAUTES.md`](NOUVEAUTES.md).
+
+## Mentions légales
+
+- **Éditeur** : Design 4 Change, SAS au capital de 1 000 €, RCS Pontoise
+  978 251 510, 30 rue de la Montcient, 95450 Seraincourt, France.
+- **Directeur de la publication** : Xavier Sourceau, président.
+- **Contact** : contact@design4change.co · https://design4change.co
+- **Auteur** : Xavier Sourceau. Droits et conditions d'usage : [`LICENCE.md`](LICENCE.md).
+  Pictogrammes : Lucide, licence ISC (`outils/LICENCES-icones.md`).
+- **Données des arbres** : chaque arbre est tenu par la famille qui l'a créé, dans ses
+  propres comptes (ordinateur, GitHub, Cloudflare). Design 4 Change n'y a pas accès
+  et ne reçoit aucune donnée.
+- **Hébergement** : ce dépôt est hébergé par GitHub, Inc., 88 Colin P. Kelly Jr.
+  Street, San Francisco, CA 94107, États-Unis. Le site privé de chaque famille est
+  hébergé par Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107,
+  États-Unis.
+
+La page de l'arbre reprend ces mentions (lien « Mentions légales » en bas de page),
+et chaque impression porte la mention de l'auteur et de l'éditeur.

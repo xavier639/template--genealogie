@@ -23,6 +23,11 @@ ne pas le changer une fois publié.
   seul (trier une liste, rapprocher des codes Insee) prennent le modèle le moins
   cher, jamais pour une image ni pour l'arbre ; leur résultat est toujours relu,
   et la tâche est refaite avec le modèle économe au moindre doute.
+- **[méthode] Noms écrits de plusieurs façons** — avant le XXᵉ siècle, l'orthographe
+  d'un nom dépend de celui qui écrit l'acte (V et B dans le Midi, finales muettes,
+  noms soudés, noms étrangers francisés) : chercher toutes les formes quand une
+  branche bloque, sans jamais conclure à la même personne sur la ressemblance du
+  nom seule. `references/methode.md` §4.
 - **[méthode] Mise à jour mensuelle en deux parts** — la méthode se met à jour
   d'elle-même tous les 30 jours ; les fonctions sont proposées, avec retour arrière
   possible (« reviens à l'ancienne version du site »).

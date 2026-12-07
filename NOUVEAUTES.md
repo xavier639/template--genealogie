@@ -8,6 +8,10 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Zoom adapté aux grands arbres** — « Tout voir » montre maintenant
+  tout l'arbre, même très grand : la limite basse du zoom (8 %) descend
+  d'elle-même jusqu'à ce qu'il tienne à l'écran, sans passer sous 0,5 %. Sous
+  10 %, le niveau s'affiche avec une décimale. Fichier : `outils/modele.html`.
 - **[fonction] Couleurs des quatre lignées pour toute personne au centre** — quand
   on met une autre personne que celle de départ au centre de l'arbre (branches ou
   éventail), ses quatre lignées (une par grand-parent) prennent les quatre

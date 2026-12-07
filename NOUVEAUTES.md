@@ -8,6 +8,14 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Question du jour, liens directs et message de la semaine** — en tête
+  de l'onglet « Questions à répondre », une seule question par jour, d'abord celles
+  adressées à la personne connectée, avec « Une autre question » et « Partager ».
+  Un lien `#p=<id>` ouvre une fiche, `#q=jour` la question du jour ; la fiche a un
+  bouton « Partager ». `outils/resume_semaine.py` prépare le message de la semaine
+  pour la famille, avec le lien de la question du jour (adresse du site dans
+  `famille.json` → `adresse_site`). Fichiers : `outils/modele.html`,
+  `outils/resume_semaine.py`, `famille.json`, `references/site.md`.
 - **[fonction] Nouveau logo : le sablier d'orbites** — deux orbites croisées
   dessinent un sablier ; les quatre lignées sont aux extrémités, aux couleurs de
   la page, et la personne de départ est le soleil au centre. Remplace l'ancien logo,

@@ -123,6 +123,26 @@ Seulement à la demande de la personne, avec l'adresse qu'elle donne :
 
 Les connexions se consultent dans les journaux d'Access de Cloudflare.
 
+### Faire participer la famille
+
+- **Question du jour** : en tête de l'onglet « Questions à répondre », une seule
+  question, la même pour tous ce jour-là. Chacun voit d'abord celles qui lui sont
+  adressées (son prénom dans « Pour qui »). Les questions pour la personne qui tient
+  l'arbre ne sont montrées qu'à elle, et celles que Claude cherche lui-même dans les
+  archives ne sont jamais proposées. « Une autre question » passe à la suivante.
+  Écrire les questions pour qu'on puisse y répondre en une minute, sur téléphone.
+- **Liens directs** : `<adresse du site>/#p=<id>` ouvre une fiche, `#q=jour` la
+  question du jour, `#q=<id>` une question, `#v=<onglet>` un onglet (`histoires`,
+  `heros`, `carte`…). Le bouton « Partager » d'une fiche copie son lien (sur
+  téléphone : le menu de partage), et l'adresse du navigateur suit la fiche ouverte.
+  Le lien passe toujours par la connexion du site : un proche non autorisé ne voit
+  rien, et la messagerie n'affiche pas d'image d'aperçu.
+- **Le message de la semaine** : `python3 outils/resume_semaine.py` écrit un message
+  court, prêt à coller dans une messagerie : personnes ajoutées, pistes confirmées,
+  actes lus, nouvelles histoires, puis le lien de la question du jour. L'adresse du
+  site se note une fois dans `famille.json` → `adresse_site` (ou `--site`). Le
+  proposer à la personne en fin de semaine : c'est elle qui l'envoie.
+
 ## 4. Souvenirs de la famille (« Partager un souvenir »)
 
 Un souvenir est un long texte libre où plusieurs personnes et histoires se mêlent.

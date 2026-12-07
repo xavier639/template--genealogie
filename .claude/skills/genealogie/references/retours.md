@@ -84,9 +84,23 @@ façon d'afficher quelque chose, un outil qui manquait. Les bonnes idées doiven
 remonter au template sans que la personne ait à s'en occuper : c'est toi qui
 repères, prépares et envoies ; elle dit seulement oui ou non.
 
-**Repérer.** En fin de séance (et à la mise à jour des 30 jours), relire ce qui a
-changé dans la copie depuis la dernière proposition : `lecons.md`, le guide,
-`outils/`, le code du site, le skill. Retenir ce qui vaut pour d'autres familles :
+**Repérer.** À chaque fin de séance (et à la mise à jour des 30 jours), même
+quand la personne n'en parle pas :
+1. lire la rubrique « Améliorations à proposer » de `retours-template.md`
+   (notées pendant la séance, voir `SKILL.md`) ;
+2. lister les fichiers changés depuis le dernier commit examiné :
+   `git diff --name-only <commit> HEAD -- outils/ site/ guide/ .claude/ .agents/`,
+   où `<commit>` est la ligne « Dernier commit examiné » de `retours-template.md`
+   (première fois : le premier commit de la copie). Après l'examen, y écrire le
+   commit du jour, qu'il y ait une proposition ou non ;
+3. relire ce qui a changé : `lecons.md`, le guide, `outils/`, le code de la page et
+   du site, le skill.
+
+**Priorité** aux améliorations de **méthode** (une façon de chercher, de lire,
+de vérifier qui a fait gagner du temps ou évité une erreur) et de l'**interface**
+(page de l'arbre, site, impression : un réglage, une vue, un bouton, une limite
+relevée). Ce sont elles que les autres familles attendent : poser la question
+dès qu'il y en a une, même petite. Retenir ce qui vaut pour d'autres familles :
 une leçon sur un service d'archives, une méthode, un piège de lecture, une
 correction du guide, une amélioration de la page ou d'un outil. **Ne se partage
 jamais** : `arbre.json`, `famille.json`, `moi.json`, le journal, les actes, les

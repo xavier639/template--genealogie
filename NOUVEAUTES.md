@@ -8,6 +8,11 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[méthode] Ce qui est nouveau sur le site, en début de séance** —
+  `outils/rapatrier.py` copie la base du site dans `travail/site/docs.json` (jamais
+  envoyé sur GitHub) et affiche ce qui a été déposé ou modifié depuis la dernière
+  séance, par collection et par auteur. Plus rien ne passe inaperçu. Les brouillons
+  ne sont jamais lus. `SKILL.md` (déroulé, étape 2), `references/site.md`.
 - **[fonction] Nouveau logo : le sablier d'orbites** — deux orbites croisées
   dessinent un sablier ; les quatre lignées sont aux extrémités, aux couleurs de
   la page, et la personne de départ est le soleil au centre. Remplace l'ancien logo,

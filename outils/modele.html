@@ -374,8 +374,8 @@ svg path.lien-frat { stroke-dasharray: 3 3; }
 .fiche ol.vie { list-style: none; padding: 0; margin: 6px 0; display: grid; gap: 6px; }
 .fiche ol.vie li { display: grid; grid-template-columns: 46px 1fr; gap: 8px; align-items: baseline; }
 .fiche ol.vie .an { font-weight: 700; color: var(--encre-2); font-variant-numeric: tabular-nums; }
-.fiche .acte-l { border: 0; background: none; cursor: pointer; padding: 0 2px; font-size: 14px; }
-.fiche .acte-l.sans { cursor: default; opacity: .45; }
+.fiche .acte-l { border: 0; background: none; cursor: pointer; padding: 0; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 24px; vertical-align: middle; color: var(--tampon); border-radius: 4px; }
+.fiche .acte-l.sans { cursor: default; color: var(--encre-2); }
 .fiche ul.famille li b { display: inline-block; min-width: 64px; font-weight: 600; color: var(--encre-2); }
 .fiche .piste-i { font-size: 12px; color: var(--tampon); white-space: nowrap; }
 .fiche .piste-m { font-size: 12px; color: var(--encre-2); margin-left: 68px; }
@@ -784,7 +784,86 @@ tr:last-child td { border-bottom: 0; }
   body.impr-arbre #impression .feuille svg { display: block; flex: none; }
   body.impr-arbre #impression .feuille.page-affiche { padding: 0 !important; display: block; }
   body.impr-arbre #impression .repere { position: absolute; left: 8mm; bottom: 2.5mm; font-size: 7pt; color: #666; }
+  /* Cahier joint à l'éventail : héros et histoires, puis une fiche par ancêtre. */
+  body.impr-arbre #impression .cahier { break-before: page; page-break-before: always; font-size: 10.5pt; line-height: 1.42; }
+  body.impr-arbre #impression .cahier:first-child { break-before: auto; }
+  body.impr-arbre #impression .cahier > h1 { font-size: 19pt; margin: 0 0 2mm; }
+  body.impr-arbre #impression .cahier > .c-sous { margin: 0 0 6mm; color: #444; font-size: 10pt; }
+  body.impr-arbre #impression .cahier h2 { font-size: 15pt; margin: 2mm 0 1mm; }
+  body.impr-arbre #impression .cahier h3 { font-size: 11.5pt; margin: 4mm 0 1.5mm; border-bottom: 0.5pt solid #999; }
+  body.impr-arbre #impression .cahier h4 { font-size: 10.5pt; margin: 3mm 0 1mm; }
+  body.impr-arbre #impression .fiche-i { break-before: page; page-break-before: always; }
+  body.impr-arbre #impression .cahier > h1 + .c-sous + .fiche-i { break-before: auto; }
+  body.impr-arbre #impression .heros-i { break-inside: avoid; margin-bottom: 7mm; }
+  body.impr-arbre #impression .heros-i > h3 { font-size: 14pt; border: 0; margin: 2mm 0 1mm; }
+  body.impr-arbre #impression .fi-case { display: inline-block; border: 1.2pt solid #000; border-radius: 3mm; padding: 0.8mm 3mm; font-size: 10pt; }
+  body.impr-arbre #impression .fi-case b { font-size: 12pt; }
+  body.impr-arbre #impression .fi-piste { font-style: italic; color: #444; }
+  body.impr-arbre #impression .cahier button { border: 0; background: none; padding: 0; font: inherit; color: inherit; }
+  body.impr-arbre #impression .cahier .acte-l, body.impr-arbre #impression .cahier .renvois, body.impr-arbre #impression .cahier .bio-pied { display: none; }
+  body.impr-arbre #impression .cahier ol.vie, body.impr-arbre #impression .cahier .anecdotes { list-style: none; padding: 0; margin: 1mm 0; }
+  body.impr-arbre #impression .cahier ol.vie li { display: grid; grid-template-columns: 13mm 1fr; gap: 2mm; }
+  body.impr-arbre #impression .cahier ol.vie .an { font-weight: 700; }
+  body.impr-arbre #impression .cahier .date { color: #444; }
+  body.impr-arbre #impression .cahier .anec svg, body.impr-arbre #impression .cahier svg.ico-ins { width: auto; height: 1em; vertical-align: -0.1em; }
+  body.impr-arbre #impression .cahier .anecdotes li { display: grid; grid-template-columns: 5mm 1fr; }
+  body.impr-arbre #impression .cahier .encart, body.impr-arbre #impression .cahier .fiche-heros { border: 0.6pt solid #999; border-left: 2pt solid #9a7a14; border-radius: 2mm; padding: 2mm 3mm; margin: 2mm 0; }
+  body.impr-arbre #impression .cahier .fiche-heros h3 { border: 0; margin-top: 0; }
+  body.impr-arbre #impression .cahier .fiche-heros summary { list-style: none; font-weight: 700; }
+  body.impr-arbre #impression .cahier .fi-src { break-inside: avoid; border-top: 0.5pt solid #bbb; padding-top: 2mm; margin-top: 3mm; }
+  body.impr-arbre #impression .cahier .fi-src .t { font-weight: 700; }
+  body.impr-arbre #impression .cahier .fi-src .d, body.impr-arbre #impression .cahier .fi-src .u { font-size: 9pt; color: #444; word-break: break-all; }
+  body.impr-arbre #impression .cahier .fi-src img { display: block; max-width: 100%; max-height: 160mm; margin: 2mm 0; }
+  body.impr-arbre #impression .cahier pre { white-space: pre-wrap; font: inherit; font-size: 9.5pt; margin: 1mm 0; }
 }
+.dlg-impr .sous-impr { padding-left: 24px; font-size: 13px; }
+.dlg-impr .secours-pdf { margin: 0; text-align: right; font-size: 12px; }
+.dlg-impr .lien-secours { font: inherit; border: 0; background: none; padding: 0; color: var(--tampon); text-decoration: underline; cursor: pointer; }
+.dlg-impr .choix-fiches summary { cursor: pointer; color: var(--encre-2); }
+.dlg-impr .choix-boutons { display: flex; gap: 6px; margin: 6px 0; }
+.dlg-impr .choix-boutons .bouton { font-size: 12px; padding: 2px 10px; }
+.dlg-impr .liste-choix { max-height: 240px; overflow: auto; border: 1px solid var(--filet); border-radius: 6px; padding: 4px 8px; display: grid; gap: 2px; }
+.dlg-impr .liste-choix .gen-t { font-weight: 600; font-size: 12px; color: var(--encre-2); margin-top: 6px; }
+.dlg-impr .liste-choix label { font-size: 13px; }
+.dlg-impr .liste-choix .n { font-family: var(--f-cote); color: var(--encre-2); min-width: 3.2em; }
+.dlg-impr .clic-mode { border: 0; padding: 0; margin: 4px 0; display: grid; gap: 2px; font-size: 13px; }
+.dlg-impr .clic-mode legend { padding: 0; font-size: 13px; color: var(--encre-2); }
+.dlg-impr .sel-ev svg { display: block; width: 100%; max-width: 460px; height: auto; margin: 4px auto; touch-action: manipulation; }
+.dlg-impr .sel-ev [role="checkbox"] { cursor: pointer; outline: none; }
+.dlg-impr .sel-ev [role="checkbox"] path { fill: #fff; stroke: #767676; stroke-width: .6; }
+.dlg-impr .sel-ev [role="checkbox"] text { fill: #333; }
+.dlg-impr .sel-ev [role="checkbox"][aria-checked="true"] path { fill: #1f5a8c; stroke: #fff; }
+.dlg-impr .sel-ev [role="checkbox"][aria-checked="true"] text { fill: #fff; }
+.dlg-impr .sel-ev [role="checkbox"]:hover path { stroke: #000; stroke-width: 1.2; }
+.dlg-impr .sel-ev [role="checkbox"]:focus-visible path { stroke: #c2410c; stroke-width: 2.4; }
+.dlg-impr .sel-ev .vide { fill: #f2f2f2; stroke: #ccc; stroke-width: .4; }
+.dlg-impr .aide-sel { font-size: 12px; color: var(--encre-2); margin: 2px 0 6px; }
+.dlg-impr .bloc-sel { border-top: 1px solid var(--filet); padding: 8px 0 4px; }
+.dlg-impr .t-sel, .dlg-impr .bloc-sel > label { font-size: 13px; font-weight: 600; }
+.dlg-impr .ligne-sel { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.dlg-impr .ligne-sel select { max-width: 100%; font-size: 13px; }
+.dlg-impr .ligne-sel .bouton { font-size: 12px; padding: 2px 10px; }
+.dlg-impr .sep-v { width: 1px; align-self: stretch; background: var(--filet); margin: 0 4px; }
+.dlg-impr .gens-sel { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; align-items: center; }
+.dlg-impr .gen-p { position: relative; overflow: hidden; display: inline-flex; flex-direction: column; align-items: center; min-width: 48px; min-height: 40px; padding: 3px 6px 6px; border: 1px solid #767676; border-radius: 6px; background: #fff; color: var(--encre); font: inherit; font-size: 12px; cursor: pointer; }
+.dlg-impr .gen-p b { font-size: 13px; }
+.dlg-impr .gen-p i { position: absolute; left: 0; bottom: 0; height: 4px; background: #1f5a8c; }
+.dlg-impr .gen-p[aria-pressed="true"] { background: #1f5a8c; color: #fff; border-color: #1f5a8c; }
+.dlg-impr .gen-p[aria-pressed="true"] i { background: #fff; opacity: .7; }
+.dlg-impr .gen-p[aria-pressed="mixed"] { border-color: #1f5a8c; border-width: 2px; }
+.dlg-impr .gen-p.hors { border-style: dashed; }
+.dlg-impr .gen-p[aria-pressed="true"].hors { border-style: solid; }
+.dlg-impr .gen-p:focus-visible { outline: 3px solid #c2410c; outline-offset: 1px; }
+.dlg-impr .sep-gen { font-size: 11px; color: var(--encre-2); padding: 0 4px; border-left: 2px dotted #767676; }
+.dlg-impr .fil-sel ol { list-style: none; display: flex; flex-wrap: wrap; gap: 2px 0; padding: 0; margin: 6px 0 0; font-size: 13px; }
+.dlg-impr .fil-sel li + li::before { content: "›"; padding: 0 6px; color: var(--encre-2); }
+.dlg-impr .fil-sel .n { font-family: var(--f-cote); color: var(--encre-2); font-size: 12px; }
+.dlg-impr .fil-sel button .n { color: inherit; }
+.dlg-impr .sel-ev .monte { cursor: pointer; }
+.dlg-impr .sel-ev .monte path { fill: #fdf3e7; stroke: #c2410c; stroke-width: .5; }
+.dlg-impr .sel-ev .monte text { fill: #8a2c07; font-weight: 700; }
+.dlg-impr .sel-ev .monte:hover path { fill: #f9dcbc; }
+.dlg-impr .voir-liste summary { cursor: pointer; font-size: 13px; color: var(--encre-2); }
 @media print {
   @page { margin: 14mm; }
   body.impr-fiche { height: auto !important; overflow: visible !important; background: #fff; color: #000; }
@@ -1068,6 +1147,9 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
 .intro-h h2, .lignee h2, .croisements > h2, .frise-tete h2, .pile h2, .groupe-q { font-weight: 650; letter-spacing: -0.03em; }
 .chap .an { font-weight: 600; font-variant-numeric: tabular-nums; }
 .bloc-certitude .score { font-family: var(--f-titre); font-weight: 650; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.ico-b { width: 1.15em; height: 1.15em; vertical-align: -0.2em; margin-right: 0.35em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.acte-l .ico-b { margin-right: 0; width: 15px; height: 15px; }
 .ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .onglets button { display: inline-flex; align-items: center; gap: 7px; }
 
@@ -1171,17 +1253,17 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
 </header>
 
 <nav class="onglets" role="tablist" aria-label="Vues">
-  <button role="tab" id="tab-arbre" aria-selected="true" data-vue="arbre"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="18" r="2.2"/><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M12 15.8V12M12 12 7.4 7.6M12 12l4.6-4.4"/></svg>Arbre</button>
-  <button role="tab" id="tab-questions" aria-selected="false" data-vue="questions"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4.5 19.5l1.4-4A7.5 7.5 0 1 1 20 11.5z"/><path d="M10.2 9.6a1.9 1.9 0 1 1 2.6 1.8c-.6.3-.8.7-.8 1.3M12 15h.01"/></svg>Questions à répondre<span class="nb" id="nb-q"></span></button>
-  <button role="tab" id="tab-raconter" aria-selected="false" data-vue="raconter"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>Partager un souvenir<span class="nb" id="nb-r"></span></button>
-  <button role="tab" id="tab-demarches" aria-selected="false" data-vue="demarches"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12.5" rx="2"/><path d="m4 7.5 8 6 8-6"/></svg>Démarches<span class="nb" id="nb-d" hidden></span></button>
-  <button role="tab" id="tab-valider" aria-selected="false" data-vue="valider"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.3 2.6 2.6 5-5.4"/></svg>À valider<span class="nb" id="nb-v"></span></button>
-  <button role="tab" id="tab-histoires" aria-selected="false" data-vue="histoires"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.6 4 5v13c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5zM12 6.5v13"/></svg>Histoires de famille</button>
-  <button role="tab" id="tab-carte" aria-selected="false" data-vue="carte"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Carte</button>
-  <button role="tab" id="tab-heros" aria-selected="false" data-vue="heros"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l-1.5 5h-5zM12 8v2"/><circle cx="12" cy="15" r="5"/><path d="m12 12.4.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg>Héros</button>
-  <button role="tab" id="tab-frise" aria-selected="false" data-vue="frise"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M4 12h14M4 17h7"/><circle cx="15.5" cy="7" r="1.6"/><circle cx="20" cy="12" r="1.6"/><circle cx="13.5" cy="17" r="1.6"/></svg>Frise du temps</button>
-  <button role="tab" id="tab-liste" aria-selected="false" data-vue="liste"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.8a3 3 0 0 1 0 5.4M18 19a5.5 5.5 0 0 0-2.4-4.5"/></svg>Toutes les personnes</button>
-  <button role="tab" id="tab-motifs" aria-selected="false" data-vue="motifs"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2"/><circle cx="12" cy="7" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="6" cy="17" r="2"/><circle cx="12" cy="17" r="2"/><circle cx="18" cy="17" r="2"/><path d="M6 9v6M12 9v6M18 9v6"/></svg>Patterns et statistiques de famille</button>
+  <button role="tab" id="tab-arbre" aria-selected="true" data-vue="arbre"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/> <rect x="2" y="16" width="6" height="6" rx="1"/> <rect x="9" y="2" width="6" height="6" rx="1"/> <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/> <path d="M12 12V8"/></svg>Arbre</button>
+  <button role="tab" id="tab-questions" aria-selected="false" data-vue="questions"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/> <path d="M12 17h.01"/></svg>Questions à répondre<span class="nb" id="nb-q"></span></button>
+  <button role="tab" id="tab-raconter" aria-selected="false" data-vue="raconter"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/> <path d="M7.5 9.5c0 .687.265 1.383.697 1.844l3.009 3.264a1.14 1.14 0 0 0 .407.314 1 1 0 0 0 .783-.004 1.14 1.14 0 0 0 .398-.31l3.008-3.264A2.77 2.77 0 0 0 16.5 9.5 2.5 2.5 0 0 0 12 8a2.5 2.5 0 0 0-4.5 1.5"/></svg>Partager un souvenir<span class="nb" id="nb-r"></span></button>
+  <button role="tab" id="tab-demarches" aria-selected="false" data-vue="demarches"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/> <rect x="2" y="4" width="20" height="16" rx="2"/></svg>Démarches<span class="nb" id="nb-d" hidden></span></button>
+  <button role="tab" id="tab-valider" aria-selected="false" data-vue="valider"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h8"/> <path d="M13 12h8"/> <path d="M13 19h8"/> <path d="m3 17 2 2 4-4"/> <path d="m3 7 2 2 4-4"/></svg>À valider<span class="nb" id="nb-v"></span></button>
+  <button role="tab" id="tab-histoires" aria-selected="false" data-vue="histoires"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16"/> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>Histoires de famille</button>
+  <button role="tab" id="tab-carte" aria-selected="false" data-vue="carte"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/> <path d="M15 5.764v15"/> <path d="M9 3.236v15"/></svg>Carte</button>
+  <button role="tab" id="tab-heros" aria-selected="false" data-vue="heros"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/> <path d="M11 12 5.12 2.2"/> <path d="m13 12 5.88-9.8"/> <path d="M8 7h8"/> <circle cx="12" cy="17" r="5"/> <path d="M12 18v-2h-.5"/></svg>Héros</button>
+  <button role="tab" id="tab-frise" aria-selected="false" data-vue="frise"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/> <path d="M16 2v3"/> <path d="M3 9h18"/> <path d="M8 2v3"/> <path d="M17 13h-6"/> <path d="M13 17H7"/> <path d="M7 13h.01"/> <path d="M17 17h.01"/></svg>Frise du temps</button>
+  <button role="tab" id="tab-liste" aria-selected="false" data-vue="liste"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/> <path d="M16 3.128a4 4 0 0 1 0 7.744"/> <path d="M22 21v-2a4 4 0 0 0-3-3.87"/> <circle cx="9" cy="7" r="4"/></svg>Toutes les personnes</button>
+  <button role="tab" id="tab-motifs" aria-selected="false" data-vue="motifs"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/> <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></svg>Patterns et statistiques de famille</button>
 </nav>
 
 <main>
@@ -1204,7 +1286,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
             <button data-couleurs="epoque" aria-pressed="false" title="Couleur de l'époque de naissance : plus c'est foncé, plus c'est ancien">Époque</button>
           </div>
           <div class="segment" role="group" aria-label="Mettre en avant les héros">
-            <button data-heros="1" aria-pressed="false" title="Mettre en avant les héros de la famille : morts pour la France, combattants, blessés, cités, prisonniers, résistants, destins singuliers">★ Héros</button>
+            <button data-heros="1" aria-pressed="false" title="Mettre en avant les héros de la famille : morts pour la France, combattants, blessés, cités, prisonniers, résistants, destins singuliers"><svg class="ico-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/> <path d="M11 12 5.12 2.2"/> <path d="m13 12 5.88-9.8"/> <path d="M8 7h8"/> <circle cx="12" cy="17" r="5"/> <path d="M12 18v-2h-.5"/></svg>Héros</button>
           </div>
           <div class="segment pour-branches" role="group" aria-label="Frères, sœurs et descendants">
             <button data-fratrie="1" aria-pressed="true" title="Afficher ou cacher les frères, sœurs et descendants, à gauche"><span class="long">Frères, sœurs, descendants</span><span class="court">Fratrie</span></button>
@@ -1243,7 +1325,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
           <span class="pour-branches"><i class="cadre-l hypothese"></i>Hypothèse</span>
           <span class="pour-branches"><i class="cadre-l tradition"></i>Récit familial</span>
           <span class="pour-branches"><i class="cadre-l piste"></i>Piste à valider</span>
-          <span class="pour-branches"><span class="anec"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 2.8h10.8a1.1 1.1 0 0 1 1.1 1.1v6.6a1.1 1.1 0 0 1-1.1 1.1H7.2l-3.1 2.6v-2.6H2.6a1.1 1.1 0 0 1-1.1-1.1V3.9a1.1 1.1 0 0 1 1.1-1.1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M4.6 6.1h6.8M4.6 8.4h4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>une anecdote à lire dans la fiche · <i class="metier-l">Vigneron</i> le métier</span>
+          <span class="pour-branches"><span class="anec"><span data-picto></span></span>une anecdote à lire dans la fiche · <i class="metier-l">Vigneron</i> le métier</span>
           <span><span class="ins"><svg class="ico-ins" viewBox="0 0 16 22" aria-hidden="true"><rect x="3" y="0" width="3.4" height="8" fill="#0055A4"/><rect x="6.3" y="0" width="3.4" height="8" fill="#fff" stroke="#bbb" stroke-width=".4"/><rect x="9.6" y="0" width="3.4" height="8" fill="#EF4135"/><path d="M8 15 5 8.6h6zM8 15l-3 6.4h6zM8 15 1.6 12v6zM8 15l6.4-3v6z" fill="#b5852a" stroke="#6e4f12" stroke-width=".5" stroke-linejoin="round"/></svg></span> mort pour la France ou au combat (✠ sur l'éventail) · <span class="ins"><svg class="ico-ins" viewBox="0 0 12 18" aria-hidden="true"><path d="M5 0h2v18H5zM2.5 3.2h7v1.9h-7zM0 7.6h12v1.9H0z" fill="#1f3a93"/></svg></span> résistant (☨)</span>
           <span class="pour-branches"><span class="pli ferme" style="position:static;transform:none">+12</span> branche repliée : 12 cases cachées, touche pour déplier</span>
           <span class="pour-branches"><span class="fam" data-legende-familles></span></span>
@@ -1273,6 +1355,46 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
           <div class="papier-choix" id="impr-papiers" role="radiogroup" aria-label="Format du papier"></div>
         </fieldset>
         <p class="conseil-impr" id="impr-conseil"></p>
+        <fieldset><legend>Dans le tirage</legend>
+          <label><input type="checkbox" id="impr-ev" checked> L'éventail (ou l'arbre)</label>
+          <label><input type="checkbox" id="impr-heros"> Les héros et les histoires de famille</label>
+          <label><input type="checkbox" id="impr-fiches"> La fiche de chaque ancêtre, avec ses preuves</label>
+          <label class="choix-branche">Quels ancêtres ?
+            <select id="impr-branche">
+              <option value="tous">Tous ses ancêtres</option>
+              <option value="pere">Seulement le côté de son père</option>
+              <option value="mere">Seulement le côté de sa mère</option>
+              <option value="nom">La remontée du nom (de père en père)</option>
+            </select>
+          </label>
+          <label class="sous-impr" id="impr-images-l" hidden><input type="checkbox" id="impr-images" checked> avec les images des actes</label>
+          <details class="sous-impr choix-fiches" id="impr-choix-l"><summary id="impr-choix-t">Choisir les fiches</summary>
+            <p class="aide-sel">Le cahier peut remonter jusqu'à la dernière génération connue, même au-delà de l'éventail imprimé. Au départ, seules les générations du dessin sont cochées.</p>
+            <div class="bloc-sel"><span class="t-sel" id="impr-gens-t">Par génération</span>
+              <div class="gens-sel" id="impr-gens" role="group" aria-labelledby="impr-gens-t"></div>
+            </div>
+            <div class="bloc-sel ligne-sel"><label for="impr-groupe">Par groupe</label> <select id="impr-groupe"></select>
+              <button type="button" class="bouton" data-grp="1">Cocher</button><button type="button" class="bouton" data-grp="0">Décocher</button>
+              <span class="sep-v" aria-hidden="true"></span>
+              <button type="button" class="bouton" data-tout="1">Tout cocher</button><button type="button" class="bouton" data-tout="0">Tout décocher</button>
+            </div>
+            <div class="bloc-sel"><span class="t-sel">Sur l'éventail</span>
+              <fieldset class="clic-mode"><legend>Un clic sur une case coche ou décoche :</legend>
+                <label><input type="radio" name="impr-clic" value="seule" checked> cette personne seule</label>
+                <label><input type="radio" name="impr-clic" value="ancetres"> elle et tous ses ancêtres, jusqu'au bout</label>
+                <label><input type="radio" name="impr-clic" value="ligne"> la ligne qui la relie au centre</label>
+              </fieldset>
+              <nav class="fil-sel" id="impr-fil" aria-label="Redescendre dans l'éventail" hidden></nav>
+              <div class="sel-ev" id="impr-sel-ev"></div>
+              <p class="sr-only" id="impr-sel-statut" role="status"></p>
+              <p class="aide-sel" id="impr-sel-aide">L'éventail montre 5 générations. Pour aller plus haut, clique un onglet ▲ au bord : la personne passe au centre (le chiffre donne le nombre d'ancêtres au-dessus d'elle). Au clavier : flèches pour se déplacer, Espace pour cocher, Entrée pour monter ; Entrée sur la case du centre redescend.</p>
+            </div>
+            <details class="voir-liste"><summary>Voir la liste</summary>
+              <div class="liste-choix" id="impr-choix"></div>
+            </details>
+          </details>
+          <p class="conseil-impr" id="impr-cahier-note" role="status"></p>
+        </fieldset>
         <details class="plus-impr"><summary>Plus de réglages (facultatif)</summary>
           <fieldset><legend>Forme</legend>
             <label><input type="radio" name="impr-forme" value="eventail" checked> Éventail (demi-roue)</label>
@@ -1292,11 +1414,12 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
         </details>
         <div class="apercu-impr" id="impr-apercu" aria-hidden="true"></div>
         <p class="note-impr" id="impr-note" role="status"></p>
+        <p class="conseil-impr aide-pdf">Dans la fenêtre qui s'ouvre, choisis ton imprimante, ou « Enregistrer au format PDF » pour garder le fichier ou l'envoyer à un imprimeur (le PDF garde le format du papier choisi).</p>
         <div class="actions-impr">
           <button value="annuler" class="bouton">Annuler</button>
-          <button type="button" class="bouton" id="impr-pdf" title="Fichier PDF vectoriel au format exact du papier, à envoyer à un imprimeur ou une reprographie">Exporter en PDF</button>
-          <button value="ok" class="bouton principal" id="impr-ok">Imprimer</button>
+          <button value="ok" class="bouton principal" id="impr-ok" title="Ouvre la fenêtre d'impression : choisis ton imprimante, ou « Enregistrer au format PDF » pour garder le fichier ou l'envoyer à un imprimeur">Imprimer ou enregistrer en PDF</button>
         </div>
+        <p class="conseil-impr secours-pdf">La fenêtre d'impression ne s'ouvre pas ? <button type="button" class="lien-secours" id="impr-pdf">Télécharger le dessin seul en PDF</button> (éventail ou arbre, sans le cahier).</p>
       </form>
     </dialog>
     <dialog class="dlg-impr" id="dlg-ged" aria-labelledby="dlg-ged-titre">
@@ -1370,7 +1493,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     <div class="carte-vue">
       <div class="carte-barre" id="carte-barre"></div>
       <div class="carte-temps" id="carte-temps" hidden>
-        <button class="bouton" id="flux-lecture" aria-pressed="false">▶ Lecture</button>
+        <button class="bouton" id="flux-lecture" aria-pressed="false"><svg class="ico-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>Lecture</button>
         <span class="an" id="flux-an" aria-live="polite"></span>
         <input type="range" id="flux-curseur" aria-label="Année affichée" step="1">
         <span class="date" id="flux-legende"></span>
@@ -1591,7 +1714,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     if (!l.length) return "";
     var f = p.sexe === "F" ? "e" : "";
     var cat = { mpf: "Mort" + f + " pour la France ou au combat", cite: "Cité" + f + " ou décoré" + f, blesse: "Blessé" + f + " au combat", prisonnier: "Prisonni" + (f ? "ère" : "er") + " de guerre", combattant: "Combattant" + f, resistant: "Résistant" + f, singulier: "Destin singulier" };
-    var h = '<section class="fiche-heros"><h3>★ Ses faits</h3><ul>' + l.map(function (x) {
+    var h = '<section class="fiche-heros"><h3>' + ico("medal") + 'Ses faits</h3><ul>' + l.map(function (x) {
       return "<li>" + (cat[x.type] ? '<span class="fh-cat">' + esc(cat[x.type]) + "</span>" : "") + esc(x.texte) + "</li>";
     }).join("") + "</ul>";
     if ((p.parcours || []).length) h += '<details class="ch-h" open><summary>' + (p.deces && p.deces.guerre ? "Son parcours, de l'incorporation à sa mort" : "Son parcours pendant la guerre") + "</summary>"
@@ -1819,9 +1942,13 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
   function tous(n, acc) { acc.push(n); n.kids.forEach(function (k) { tous(k, acc); }); return acc; }
 
   // Pictogramme « anecdote » : une bulle de parole. Une personne en a un si elle a des anecdotes ou un récit familial.
-  var PICTO = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 2.8h10.8a1.1 1.1 0 0 1 1.1 1.1v6.6a1.1 1.1 0 0 1-1.1 1.1H7.2l-3.1 2.6v-2.6H2.6a1.1 1.1 0 0 1-1.1-1.1V3.9a1.1 1.1 0 0 1 1.1-1.1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M4.6 6.1h6.8M4.6 8.4h4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+  // Icônes Lucide (licence ISC, lucide.dev ; voir outils/LICENCES-icones.md), à la place des emojis.
+  var LUCIDE = {"file-text": '<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/> <path d="M14 2v5a1 1 0 0 0 1 1h5"/> <path d="M10 9H8"/> <path d="M16 13H8"/> <path d="M16 17H8"/>', "camera": '<path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/> <circle cx="12" cy="13" r="3"/>', "mic": '<path d="M12 19v3"/> <path d="M19 10v2a7 7 0 0 1-14 0v-2"/> <rect x="9" y="2" width="6" height="13" rx="3"/>', "trash-2": '<path d="M10 11v6"/> <path d="M14 11v6"/> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/> <path d="M3 6h18"/> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>', "pause": '<rect x="14" y="3" width="5" height="18" rx="1"/> <rect x="5" y="3" width="5" height="18" rx="1"/>', "play": '<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>', "medal": '<path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/> <path d="M11 12 5.12 2.2"/> <path d="m13 12 5.88-9.8"/> <path d="M8 7h8"/> <circle cx="12" cy="17" r="5"/> <path d="M12 18v-2h-.5"/>'};
+  function ico(n) { return '<svg class="ico-b" viewBox="0 0 24 24" aria-hidden="true">' + (LUCIDE[n] || "") + "</svg>"; }
+  var PICTO = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14a2 2 0 0 0 2-2V8h-2"/> <path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/> <path d="M8 14a2 2 0 0 0 2-2V8H8"/></svg>';
   function aAnecdote(p) { return !!(p && ((p.anecdotes || []).length || (p.tradition && T.has(p.tradition)))); }
-  function picto(p) { return aAnecdote(p) ? '<span class="anec" title="Une anecdote à lire dans la fiche">' + PICTO + "</span>" : ""; }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-picto]"), function (x) { x.outerHTML = PICTO; });
+  function picto(p) { return aAnecdote(p) ? '<span class="anec" title="Une anecdote à lire dans la fiche">' + PICTO + '<span class="sr-only">, avec une anecdote</span></span>' : ""; }
   // Métier sans les années entre parenthèses (elles restent dans la fiche).
   function metierCourt(p) { return p.profession ? p.profession.replace(/\s*\([^)]*\)/g, "").replace(/\s+,/g, ",").trim() : ""; }
   function ligneConjoints(p) {
@@ -2902,7 +3029,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
         else if (pc.description) desc = '<div class="desc-lue">« ' + esc(pc.description) + " »</div>";
       }
       return '<figure class="piece">' + corps + desc + "<figcaption>" + n + " · " + tailleTexte(pc.taille || 0)
-        + (cle && String(pc.id).split("~").pop() === UID ? ' <button type="button" class="bouton suppr" data-piece-retirer="' + i + '">🗑 Supprimer</button>' : "") + "</figcaption></figure>";
+        + (cle && String(pc.id).split("~").pop() === UID ? ' <button type="button" class="bouton suppr" data-piece-retirer="' + i + '">' + ico("trash-2") + 'Supprimer</button>' : "") + "</figcaption></figure>";
     }).join("");
   }
   function htmlZone(cle) {
@@ -2912,8 +3039,8 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     return '<div class="pieces">' + htmlPieces(PIECES[cle] || [], cle) + "</div>"
       + (vx ? '<div class="voix-apercu"><audio controls src="' + vx.url + '"></audio> <button type="button" class="bouton oui" data-voix-garder>✓ Garder cet enregistrement</button> '
         + '<button type="button" class="bouton" data-voix-refaire>↺ Recommencer</button> <button type="button" class="lien-p" data-voix-jeter>Jeter</button></div>' : "")
-      + '<div class="boutons"' + (vx ? " hidden" : "") + '><label class="bouton"><input type="file" multiple hidden accept="image/*,audio/*,video/mp4,video/quicktime,application/pdf">📷 Ajouter une photo ou un document</label> '
-      + (window.MediaRecorder && navigator.mediaDevices ? '<button type="button" class="bouton" data-piece-micro>🎤 Enregistrer ma voix</button> ' : "")
+      + '<div class="boutons"' + (vx ? " hidden" : "") + '><label class="bouton"><input type="file" multiple hidden accept="image/*,audio/*,video/mp4,video/quicktime,application/pdf">' + ico("camera") + 'Ajouter une photo ou un document</label> '
+      + (window.MediaRecorder && navigator.mediaDevices ? '<button type="button" class="bouton" data-piece-micro>' + ico("mic") + 'Enregistrer ma voix</button> ' : "")
       + '<span class="info" data-piece-etat></span></div>'
       + '<p class="info">Rien n\'est transmis avant ton clic sur le bouton vert « Envoyer ».</p>';
   }
@@ -3649,8 +3776,8 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
   }
   function lienActe(sid) {
     var s = sid && S.get(sid); if (!s) return "";
-    if ((s.fichiers || []).length) return ' <button type="button" class="acte-l" data-visu="' + esc(sid) + '" data-k="0" title="' + esc("Voir l'acte : " + s.titre) + '">📄</button>';
-    return ' <span class="acte-l sans" title="' + esc("Source : " + s.titre) + '">📄</span>';
+    if ((s.fichiers || []).length) return ' <button type="button" class="acte-l" data-visu="' + esc(sid) + '" data-k="0" title="' + esc("Voir l'acte : " + s.titre) + '" aria-label="' + esc("Voir l'acte : " + s.titre) + '">' + ico("file-text") + "</button>";
+    return ' <span class="acte-l sans" title="' + esc("Source : " + s.titre) + '" role="img" aria-label="' + esc("Source sans image : " + s.titre) + '">' + ico("file-text") + "</span>";
   }
   function anneeDe(ev) { return ev && ev.date ? ev.date.slice(0, 4) : ""; }
   function nomSimple(q) { return ((q.prenoms || "") + " " + (q.nom || "")).replace(/\s*\[[^\]]*\]/g, "").trim(); }
@@ -4115,7 +4242,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     var recents = vus.filter(function (f) { return CARTE.an - f.an <= 30; });
     document.getElementById("flux-legende").textContent = vus.length + " déplacements jusqu'en " + CARTE.an + " (" + recents.length + " ces 30 dernières années, en couleur). Trait plein : d'une génération à l'autre ; pointillé : au cours d'une vie.";
     var b = document.getElementById("flux-lecture");
-    b.textContent = CARTE.joue ? "⏸ Pause" : "▶ Lecture"; b.setAttribute("aria-pressed", CARTE.joue ? "true" : "false");
+    b.innerHTML = CARTE.joue ? ico("pause") + "Pause" : ico("play") + "Lecture"; b.setAttribute("aria-pressed", CARTE.joue ? "true" : "false");
   }
   function fluxStop() { if (CARTE.joue) { clearInterval(CARTE.joue); CARTE.joue = null; } }
   document.getElementById("flux-curseur").addEventListener("input", function (e) { fluxStop(); CARTE.an = +e.target.value; dessinerCarte(); });
@@ -5375,9 +5502,19 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     }
     function metier(p) { try { return metierCourt(p); } catch (err) { return p.profession || ""; } }
     // Les cinq lignes d'une case : prénoms, NOM, années, métier, lieu de vie.
-    function lignes(e) {
-      var p = e.p;
-      return [(p.prenoms || "").split(" ").slice(0, 2).join(" "), (p.nom || "").toUpperCase() + insignesTexte(p), annees(p), metier(p), lieuVie(p)];
+    // Réglages du dessin : numéros de case (renvoient aux fiches) et branche choisie (le reste est estompé).
+    var OPT = { num: false, br: "tous" };
+    // Branche d'un numéro Sosa : côté du père (2, 4-5, 8-11…), côté de la mère, ou remontée du nom (1, 2, 4, 8…).
+    function dansBranche(n, br) {
+      if (n === 1 || !br || br === "tous") return true;
+      var g = Math.floor(Math.log2(n));
+      if (br === "nom") return Math.pow(2, g) === n;
+      var cote = Math.floor(n / Math.pow(2, g - 1)) % 2;
+      return br === "mere" ? cote === 1 : cote === 0;
+    }
+    function lignes(e, n) {
+      var p = e.p, num = OPT.num && n && dansBranche(n, OPT.br) ? n + " · " : "";
+      return [num + (p.prenoms || "").split(" ").slice(0, 2).join(" "), (p.nom || "").toUpperCase() + insignesTexte(p), annees(p), metier(p), lieuVie(p)];
     }
     // Écrit des lignes centrées sur (0,0) dans un groupe ; la 2e (le nom) en gras et un peu plus grande.
     function bloc(gt, l, larg, fusion) {
@@ -5407,7 +5544,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
       var svg = el("svg", { viewBox: (-Rmax - 1) + " " + (-Rmax - TITRE) + " " + W + " " + H, "font-family": "Georgia, serif" });
       titre(svg, -Rmax, -Rmax - TITRE, entete[0], entete[1]);
       svg.appendChild(el("path", { d: "M" + (-R0) + " 0A" + R0 + " " + R0 + " 0 0 1 " + R0 + " 0Z", fill: "#fff", stroke: "#333", "stroke-width": 0.35 }));
-      var g0 = el("g", { transform: "translate(0 " + (-R0 * 0.45).toFixed(1) + ")" }); bloc(g0, lignes(m.get(1)), 2 * R0 * 0.8); svg.appendChild(g0);
+      var g0 = el("g", { transform: "translate(0 " + (-R0 * 0.45).toFixed(1) + ")" }); bloc(g0, lignes(m.get(1), 1), 2 * R0 * 0.8); svg.appendChild(g0);
       var P0 = function (r, a) { return (r * Math.cos(a)).toFixed(2) + " " + (-r * Math.sin(a)).toFixed(2); };
       for (g = 1; g < G; g++) {
         var nb = Math.pow(2, g), r0 = rin[g], r1 = g + 1 < G ? rin[g + 1] : Rmax, pas = Math.PI / nb;
@@ -5416,15 +5553,17 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
           var d = "M" + P0(r0, a0) + "L" + P0(r1, a0) + "A" + r1 + " " + r1 + " 0 0 1 " + P0(r1, a1) + "L" + P0(r0, a1) + "A" + r0 + " " + r0 + " 0 0 0 " + P0(r0, a0) + "Z";
           svg.appendChild(el("path", { d: d, fill: e ? teinte(n) : "#fff", stroke: e ? "#555" : "#bbb", "stroke-width": e ? 0.25 : 0.18, "stroke-dasharray": e && !e.piste ? "" : "1.2 0.8" }));
           if (!e) continue;
-          var am = (a0 + a1) / 2, deg = am * 180 / Math.PI, grp = el("g", { "font-style": e.piste ? "italic" : "normal", fill: e.piste ? "#555" : "#000" }), gt;
+          var hors = !dansBranche(n, OPT.br);
+          if (hors) svg.lastChild.setAttribute("fill", "#fff");
+          var am = (a0 + a1) / 2, deg = am * 180 / Math.PI, grp = el("g", { "font-style": e.piste ? "italic" : "normal", fill: hors ? "#666" : e.piste ? "#555" : "#000" }), gt;
           if (g <= 2) {
             var rm = (r0 + r1) / 2;
             gt = el("g", { transform: "translate(" + (rm * Math.cos(am)).toFixed(2) + " " + (-rm * Math.sin(am)).toFixed(2) + ") rotate(" + (90 - deg).toFixed(1) + ")" });
-            bloc(gt, lignes(e), Math.min(LT, rm * pas * 0.95));
+            bloc(gt, lignes(e, n), Math.min(LT, rm * pas * 0.95));
           } else {
             var rr = (r0 + r1) / 2, droite = deg < 90;
             gt = el("g", { transform: "translate(" + (rr * Math.cos(am)).toFixed(2) + " " + (-rr * Math.sin(am)).toFixed(2) + ") rotate(" + (droite ? -deg : 180 - deg).toFixed(1) + ")" });
-            bloc(gt, lignes(e), r1 - r0 - 4);
+            bloc(gt, lignes(e, n), r1 - r0 - 4);
           }
           grp.appendChild(gt); svg.appendChild(grp);
         }
@@ -5461,8 +5600,10 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
         if (n > 1) { var f = pos.get(n >> 1); svg.appendChild(el("path", { d: "M" + (f.x + BW) + " " + f.y.toFixed(2) + "H" + (q.x - GAP / 2) + "V" + q.y.toFixed(2) + "H" + q.x, fill: "none", stroke: e ? "#777" : "#ccc", "stroke-width": 0.22 })); }
         svg.appendChild(el("rect", { x: q.x, y: (q.y - bh / 2).toFixed(2), width: e ? BW : BW * 0.6, height: bh, rx: 1.2, fill: e ? teinte(n) : "#fff", stroke: e ? "#555" : "#bbb", "stroke-width": 0.25, "stroke-dasharray": e && !e.piste ? "" : "1.2 0.8" }));
         if (!e) { svg.appendChild(el("text", { x: q.x + 2, y: (q.y + 0.9).toFixed(2), "font-size": FS, fill: "#999" }, (n % 2 ? "mère" : "père") + " inconnu" + (n % 2 ? "e" : ""))); return; }
-        var gt = el("g", { transform: "translate(" + (q.x + BW / 2) + " " + q.y.toFixed(2) + ")", "font-style": e.piste ? "italic" : "normal", fill: e.piste ? "#555" : "#000" });
-        bloc(gt, lignes(e), BW - 3, true); svg.appendChild(gt);
+        var hors = !dansBranche(n, OPT.br);
+        if (hors) svg.lastChild.setAttribute("fill", "#fff");
+        var gt = el("g", { transform: "translate(" + (q.x + BW / 2) + " " + q.y.toFixed(2) + ")", "font-style": e.piste ? "italic" : "normal", fill: hors ? "#666" : e.piste ? "#555" : "#000" });
+        bloc(gt, lignes(e, n), BW - 3, true); svg.appendChild(gt);
       });
       return { svg: svg, w: W, h: H };
     }
@@ -5510,18 +5651,132 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
       var p = P.get(id), connus = 0, total = Math.pow(2, G) - 2;
       m.forEach(function (e, n) { if (n > 1 && !e.piste) connus++; });
       return [(forme === "eventail" ? "Éventail" : "Arbre") + " des ancêtres de " + (p.prenoms || "") + " " + (p.nom || ""),
-        G + " générations · " + connus + " ancêtres connus sur " + total + (pistes ? " (pistes en italique, à valider)" : "") + " · imprimé le " + new Date().toLocaleDateString("fr-FR")];
+        G + " générations · " + connus + " ancêtres connus sur " + total + (pistes ? " (pistes en italique, à valider)" : "") + (OPT.num ? " · les numéros des cases sont repris dans le cahier" : "")
+          + (OPT.br !== "tous" ? " · " + NOM_BR[OPT.br] : "") + " · imprimé le " + new Date().toLocaleDateString("fr-FR")];
     }
+    var NOM_BR = { pere: "côté de son père", mere: "côté de sa mère", nom: "remontée du nom" };
     function dessin(id, forme, G, pistes) {
       var m = ancetres(id, G, pistes), t = entete(id, forme, G, pistes, m);
       return forme === "eventail" ? eventail(m, G, t) : arbre(m, G, t);
     }
 
+    // ===== Cahier joint à l'éventail =====
+    // Pour la personne choisie et la branche choisie : les héros et les histoires de famille, puis une fiche par ancêtre
+    // (sa vie, ses faits, ses histoires, ses parents, ses preuves ; jamais les notes de recherche). Chaque fiche dit
+    // dans quelle case de l'éventail la retrouver : c'est le numéro Sosa, écrit aussi dans la case.
+    function lienCase(n, r) {
+      if (n === 1) return "au centre";
+      var g = Math.floor(Math.log2(n)), mots = n.toString(2).slice(1).split("").map(function (b) { return b === "0" ? "père" : "mère"; }).reverse();
+      var ch = mots.map(function (w, i) { return i ? (w === "père" ? "du père" : "de la mère") : w; }).join(" ") + " de " + prenom(r);
+      return "génération " + (g + 1) + " · " + (g <= 5 ? ch : (mots[mots.length - 1] === "père" ? "côté de son père" : "côté de sa mère"));
+    }
+    // Dans le dessin imprimé (Gd générations), on parle de « case » ; au-delà, du numéro Sosa seul.
+    function dansDessin(n, Gd) { return Gd && Math.floor(Math.log2(n)) + 1 <= Gd; }
+    function refCase(n, Gd) { return n === 1 ? "au centre" : (dansDessin(n, Gd) ? "case n° " : "n° ") + n; }
+    function caseHtml(n, r, forme, Gd) {
+      return '<div class="fi-case"><b>' + (dansDessin(n, Gd) ? "Case n° " + n + "</b> " + (forme === "eventail" ? "de l'éventail" : "de l'arbre") : "N° " + n + "</b>" + (Gd ? " (au-delà du dessin imprimé)" : ""))
+        + " · " + esc(lienCase(n, r)) + "</div>";
+    }
+    function sourcesImpr(liste, images) {
+      return (liste || []).map(function (sid) {
+        var s = S.get(sid); if (!s) return "";
+        return '<div class="fi-src"><div class="t">' + esc(s.titre) + "</div>" + (s.detail ? '<div class="d">' + esc(s.detail) + "</div>" : "")
+          + (s.url ? '<div class="u">' + esc(s.url) + "</div>" : "")
+          + (images ? (s.fichiers || []).map(function (fi) {
+              return /\.(jpe?g|png|gif|webp)$/i.test(fi) ? '<img src="' + esc(fi) + '" alt="' + esc("Image : " + s.titre) + '">'
+                : '<div class="d">Document joint (non imprimé ici) : ' + esc(fi.split("/").pop()) + "</div>";
+            }).join("") : "")
+          + (s.transcription ? "<h4>Transcription</h4><pre>" + esc(s.transcription) + "</pre>" : "") + "</div>";
+      }).join("");
+    }
+    function ficheImpr(m, n, r, G, o) {
+      var e = m.get(n), p = e.p, id = e.id, x = e.piste ? PR.get(id) || {} : null, h = '<article class="fiche-i">' + caseHtml(n, r, o.forme, o.Gd);
+      h += "<h2>" + nomHtml(p, true) + etoileFiche(p) + "</h2>";
+      if (x) h += '<p class="fi-piste">Piste à confirmer' + (x.certitude != null ? " (certitude " + esc(x.certitude) + " %)" : "") + " : pas encore assez de preuves.</p>";
+      h += resumeFiche(p, !!x) + blocHeros(p) + blocVie(id, p, !!x) + blocHistoires(p);
+      // Les liens dans l'éventail : ses parents et l'enfant par lequel on descend jusqu'à la personne au centre.
+      var fam = [[2 * n, "Père", "pere"], [2 * n + 1, "Mère", "mere"]].map(function (k) {
+        var q = m.get(k[0]), hors = !q && p[k[2]] && P.get(p[k[2]]);
+        return "<li><b>" + k[1] + "</b> " + (q ? esc(nomTexte(q.p)) + (q.piste ? " (piste)" : "") + " — " + refCase(k[0], o.Gd) : hors ? esc(nomTexte(hors)) + " — au-delà des générations imprimées" : "inconnu" + (k[2] === "mere" ? "e" : "")) + "</li>";
+      });
+      if (n > 1) { var nE = Math.floor(n / 2), en = m.get(nE), fille = nE > 1 ? nE % 2 === 1 : en.p.sexe === "F"; fam.push("<li><b>" + (fille ? "Sa fille" : "Son fils") + " sur cette lignée</b> " + esc(nomTexte(en.p)) + " — " + refCase(Math.floor(n / 2), o.Gd) + "</li>"); }
+      if (!x) conjointsDe(p).forEach(function (c) { var q = P.get(c.id); if (q) fam.push("<li><b>" + (q.sexe === "F" ? "Épouse" : "Époux") + "</b> " + esc(nomTexte(q)) + (c.date ? ", mariés le " + esc(dateLongue({ date: c.date })) : "") + "</li>"); });
+      h += '<h3>Sa place dans la lignée</h3><ul>' + fam.join("") + "</ul>";
+      var src = x ? x.sources : sourcesFiche(p), cert = x ? x.certitude : p.certitude, pq = x ? x.pourquoi : p.pourquoi;
+      h += "<h3>Preuves" + (cert != null ? " · certitude " + esc(cert) + " %" : "") + "</h3>" + (pq ? "<p>" + esc(pq) + "</p>" : "")
+        + (sourcesImpr(src, o.images) || "<p>Aucun acte pour l'instant.</p>");
+      return h + "</article>";
+    }
+    function aHistoire(p) { return (p.anecdotes || []).length || (p.tradition && T.has(p.tradition)); }
+    function sectionHeros(m, nums, r, o) {
+      var dejaT = new Set(), heros = [], hist = [];
+      nums.forEach(function (n) {
+        var p = m.get(n).p;
+        if (p.tradition && dejaT.has(p.tradition)) p = Object.assign({}, p, { tradition: null });
+        if (p.tradition) dejaT.add(p.tradition);
+        if (herosDe(p).length) heros.push([n, p]); else if (aHistoire(p)) hist.push([n, p]);
+      });
+      var ids = new Set(nums.map(function (n) { return m.get(n).id; }));
+      var cr = (D.croisements || []).filter(function (c) { return (c.personnes || []).some(function (pid) { return ids.has(pid); }); });
+      var art = function (t) { return '<article class="heros-i">' + caseHtml(t[0], r, o.forme, o.Gd) + "<h3>" + nomHtml(t[1], true) + etoileFiche(t[1]) + "</h3>" + resumeFiche(t[1], m.get(t[0]).piste) + blocHeros(t[1]) + blocHistoires(t[1]) + "</article>"; };
+      var h = '<section class="cahier"><h1>Héros et histoires de la famille de ' + esc(nomTexte(r)) + '</h1><p class="c-sous">' + esc(o.sous) + "</p>";
+      if (!heros.length && !hist.length && !cr.length) return h + "<p>Aucun héros ni aucune histoire de famille n'est encore noté pour ces ancêtres.</p></section>";
+      if (heros.length) h += "<h2>Les héros</h2>" + heros.map(art).join("");
+      if (hist.length || cr.length) h += "<h2>Les histoires de famille</h2>" + hist.map(art).join("");
+      cr.forEach(function (c) {
+        h += '<article class="heros-i"><h3>' + esc(c.titre) + "</h3>" + (c.en_bref ? "<p><b>En bref : </b>" + esc(c.en_bref) + "</p>" : "")
+          + String(c.texte || "").split("\n").filter(Boolean).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("")
+          + "<p><i>Ancêtres concernés : " + nums.filter(function (n) { return (c.personnes || []).indexOf(m.get(n).id) >= 0; }).map(function (n) { return esc(nomTexte(m.get(n).p)) + " (" + refCase(n, o.Gd) + ")"; }).join(", ") + "</i></p></article>";
+      });
+      return h + "</section>";
+    }
+    // Le cahier entier, en HTML ; o = { id, G, pistes, forme, br, heros, fiches, images }.
+    function numsCahier(o) {
+      var m = ancetres(o.id, o.G, o.pistes), nums = [];
+      m.forEach(function (e, n) { if (dansBranche(n, o.br)) nums.push(n); });
+      return { m: m, nums: nums.sort(function (a, b) { return a - b; }) };
+    }
+    function cahier(o) {
+      var c = numsCahier(o), r = P.get(o.id), h = "";
+      o.sous = (o.br !== "tous" ? NOM_BR[o.br] + " · " : "") + "numéros Sosa : le père du n° n porte le n° 2n, sa mère le 2n + 1"
+        + (o.Gd ? " ; jusqu'à la génération " + o.Gd + ", le numéro est écrit dans la case " + (o.forme === "eventail" ? "de l'éventail" : "de l'arbre") : "") + " · imprimé le " + new Date().toLocaleDateString("fr-FR");
+      if (o.heros) h += sectionHeros(c.m, c.nums, r, o);
+      if (o.fiches) h += '<section class="cahier"><h1>Les fiches des ancêtres de ' + esc(nomTexte(r)) + '</h1><p class="c-sous">' + esc(o.sous) + "</p>"
+        + (function () { var t = numsTout(o), vus = new Set(); selO = t; return t.nums.filter(function (n) { var id = t.m.get(n).id; if (!inclus.has(id) || vus.has(id)) return false; vus.add(id); return true; }).map(function (n) { return ficheImpr(t.m, n, r, o.G, o); }).join(""); })() + "</section>";
+      return h;
+    }
+    // Attend les images (actes) avant d'ouvrir la fenêtre d'impression, 20 s au plus.
+    // La fenêtre de réglages est déjà fermée : un bandeau (annoncé aux lecteurs d'écran) dit que l'impression se prépare.
+    var enCours = false;
+    function apresImages(box, suite) {
+      var imgs = Array.prototype.slice.call(box.querySelectorAll("img")).filter(function (im) { return !im.complete; });
+      if (!imgs.length) { suite(); return; }
+      enCours = true;
+      var band = document.createElement("div");
+      band.setAttribute("role", "status");
+      band.style.cssText = "position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:9999;background:var(--carte);color:var(--encre);border:1px solid var(--tampon);border-radius:999px;padding:8px 18px;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.2)";
+      band.textContent = "Préparation de l'impression : chargement de " + imgs.length + " image" + (imgs.length > 1 ? "s" : "") + " d'actes…";
+      document.body.appendChild(band);
+      var att = imgs.map(function (im) { return new Promise(function (ok) { im.onload = im.onerror = ok; }); });
+      Promise.race([Promise.all(att), new Promise(function (ok) { setTimeout(ok, 20000); })]).then(function () { band.remove(); enCours = false; suite(); });
+    }
+    // Lance l'impression : feuilles de l'éventail au format choisi (page nommée), cahier en A4.
+    function lancer(box, pw, ph, avecCahier) {
+      var st = document.getElementById("impr-page"); if (!st) { st = document.createElement("style"); st.id = "impr-page"; document.head.appendChild(st); }
+      st.textContent = !avecCahier ? "@media print { @page { size: " + pw + "mm " + ph + "mm; margin: 0; } }"
+        : "@media print { @page { size: A4 portrait; margin: 14mm; } " + (pw ? "@page feuille-ev { size: " + pw + "mm " + ph + "mm; margin: 0; } body.impr-arbre #impression .feuille { page: feuille-ev; }" : "") + " }";
+      document.body.classList.add("impr-arbre");
+      var fin = function () { document.body.classList.remove("impr-arbre"); window.removeEventListener("afterprint", fin); };
+      window.addEventListener("afterprint", fin);
+      apresImages(box, function () { setTimeout(function () { window.print(); }, 60); });
+    }
+
     // Met le dessin en pages : une feuille (agrandie pour la remplir) ou des tuiles qui se recouvrent de 1 cm.
-    function imprimer(d, f) {
+    function imprimer(d, f, cah) {
       var box = document.getElementById("impression");
       if (!box) { box = document.createElement("div"); box.id = "impression"; document.body.appendChild(box); }
       box.innerHTML = "";
+      if (!d) { box.innerHTML = cah; lancer(box, 0, 0, true); return; }
       var vb = d.svg.getAttribute("viewBox").split(" ").map(Number);
       function feuille() { var div = document.createElement("div"); div.className = "feuille"; div.style.width = f.pw + "mm"; div.style.height = f.ph + "mm"; div.style.padding = MARGE + "mm"; box.appendChild(div); return div; }
       if (f.type === "feuille") {
@@ -5538,12 +5793,8 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
           fe.appendChild(rep);
         }
       }
-      var st = document.getElementById("impr-page"); if (!st) { st = document.createElement("style"); st.id = "impr-page"; document.head.appendChild(st); }
-      st.textContent = "@media print { @page { size: " + f.pw + "mm " + f.ph + "mm; margin: 0; } }";
-      document.body.classList.add("impr-arbre");
-      var fin = function () { document.body.classList.remove("impr-arbre"); window.removeEventListener("afterprint", fin); };
-      window.addEventListener("afterprint", fin);
-      setTimeout(function () { window.print(); }, 60);
+      if (cah) box.insertAdjacentHTML("beforeend", cah);
+      lancer(box, f.pw, f.ph, !!cah);
     }
 
 
@@ -5672,19 +5923,15 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
       pleines.forEach(function (u, i) { l.push(pageTuile(d, pl, u, i + 1, pleines.length, titreTxt)); });
       return l;
     }
-    function imprimerAffiche(d, pl, titreTxt) {
+    function imprimerAffiche(d, pl, titreTxt, cah) {
       var box = document.getElementById("impression");
       if (!box) { box = document.createElement("div"); box.id = "impression"; document.body.appendChild(box); }
       box.innerHTML = "";
       pagesAffiche(d, pl, titreTxt).forEach(function (s) {
         var div = document.createElement("div"); div.className = "feuille page-affiche"; div.style.width = pl.pw + "mm"; div.style.height = pl.ph + "mm"; div.appendChild(s); box.appendChild(div);
       });
-      var st = document.getElementById("impr-page"); if (!st) { st = document.createElement("style"); st.id = "impr-page"; document.head.appendChild(st); }
-      st.textContent = "@media print { @page { size: " + pl.pw + "mm " + pl.ph + "mm; margin: 0; } }";
-      document.body.classList.add("impr-arbre");
-      var fin = function () { document.body.classList.remove("impr-arbre"); window.removeEventListener("afterprint", fin); };
-      window.addEventListener("afterprint", fin);
-      setTimeout(function () { window.print(); }, 60);
+      if (cah) box.insertAdjacentHTML("beforeend", cah);
+      lancer(box, pl.pw, pl.ph, !!cah);
     }
 
     // Le dialogue : la personne au centre (liste des personnes
@@ -5714,12 +5961,209 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     function choix() {
       return { id: selQui.value, forme: (document.querySelector('input[name="impr-forme"]:checked') || {}).value || "eventail",
         G: +selGen.value || 0, pistes: document.getElementById("impr-pistes").checked,
-        affiche: ((document.querySelector('input[name="impr-mode"]:checked') || {}).value === "affiche"), taille: +document.getElementById("impr-taille").value || 1.25 };
+        affiche: ((document.querySelector('input[name="impr-mode"]:checked') || {}).value === "affiche"), taille: +document.getElementById("impr-taille").value || 1.25,
+        ev: document.getElementById("impr-ev").checked, heros: document.getElementById("impr-heros").checked, fiches: document.getElementById("impr-fiches").checked,
+        images: document.getElementById("impr-images").checked, br: document.getElementById("impr-branche").value };
+    }
+    // Les numéros de case s'écrivent dès qu'un cahier accompagne le dessin ; la branche estompe le reste.
+    function reglerOpt(c) { OPT.num = c.heros || c.fiches; OPT.br = c.br; }
+    // ===== Choix des fiches =====
+    // Le cahier n'est plus borné par l'éventail : il peut aller jusqu'à la dernière génération connue. Les numéros sont
+    // les numéros Sosa (père de n = 2n, mère = 2n + 1) : ceux des générations dessinées sont écrits dans les cases.
+    // Le choix se fait de trois façons qui se complètent :
+    //  - un éventail qui montre toujours 5 générations autour d'un « foyer » qu'on déplace vers le haut (▲), pour monter
+    //    sans limite avec des cases qui restent grandes ; un fil d'Ariane permet de redescendre ;
+    //  - une frise des générations (G1, G2… avec « 12/64 ») pour cocher ou décocher une génération entière ;
+    //  - des groupes (tous ceux d'un même nom, les héros, les pistes, les ancêtres prouvés).
+    // inclus = identifiants des fiches à imprimer. Par défaut : les générations du dessin, tant qu'on n'a rien touché.
+    var inclus = new Set(), touche = false, cleSel = "", cleGd = 0, selO = null, pileF = [1];
+    var genDe = function (n) { return Math.floor(Math.log2(n)) + 1; };
+    // Tous les ancêtres connus, sans borne de génération (parcours des seules cases remplies).
+    function ancetresTout(r, pistes) {
+      var m = new Map(), file = [1]; m.set(1, { id: r, p: P.get(r), piste: false });
+      while (file.length) {
+        var n = file.shift(), e = m.get(n); if (n >= Math.pow(2, 50)) continue;
+        [["pere", 2 * n], ["mere", 2 * n + 1]].forEach(function (x) {
+          var id = e.p && e.p[x[0]];
+          if (id && P.get(id)) { m.set(x[1], { id: id, p: P.get(id), piste: false }); file.push(x[1]); return; }
+          if (!pistes) return;
+          var pr = pistesParents(e.id).filter(function (y) { return y.role === x[0]; })[0];
+          if (pr) { m.set(x[1], { id: pr.id, p: Object.assign({ id: pr.id }, pr.personne || {}), piste: true }); file.push(x[1]); }
+        });
+      }
+      return m;
+    }
+    function numsTout(c) {
+      var m = ancetresTout(c.id, c.pistes), nums = [];
+      m.forEach(function (e, n) { if (dansBranche(n, c.br)) nums.push(n); });
+      return { m: m, nums: nums.sort(function (a, b) { return a - b; }) };
+    }
+    function estInclus(n) { return inclus.has(selO.m.get(n).id); }
+    function listeFiches(c, o, Gd) {
+      var cle = [c.id, c.br, c.pistes].join("|");
+      if (cle !== cleSel || (!touche && Gd !== cleGd)) {
+        var neuf = cle !== cleSel;
+        cleSel = cle; cleGd = Gd; selO = o; touche = false; inclus = new Set();
+        o.nums.forEach(function (n) { if (genDe(n) <= Gd) inclus.add(o.m.get(n).id); });
+        if (neuf) {
+          pileF = [1];
+          var h = "", gPrec = -1;
+          o.nums.forEach(function (n) {
+            var e = o.m.get(n), g = genDe(n), an = annees(e.p);
+            if (g !== gPrec) { h += '<div class="gen-t">' + nomGen(g) + "</div>"; gPrec = g; }
+            h += '<label><input type="checkbox" data-fiche="' + n + '"><span class="n">n° ' + n + "</span> " + esc(nomTexte(e.p)) + (an ? ' <span class="date">' + esc(an) + "</span>" : "") + (e.piste ? " <i>(piste)</i>" : "") + "</label>";
+          });
+          document.getElementById("impr-choix").innerHTML = h;
+          groupesSel(o);
+        }
+      }
+      selO = o; rendreSel();
+      return nbInclus();
+    }
+    function nbInclus() { var vus = new Set(); selO.nums.forEach(function (n) { if (estInclus(n)) vus.add(selO.m.get(n).id); }); return vus.size; }
+    function nomGen(g) { return g === 1 ? "Au centre" : g === 2 ? "Parents" : g === 3 ? "Grands-parents" : g === 4 ? "Arrière-grands-parents" : "Génération " + g; }
+    // Groupes proposés : les noms de famille (du plus fréquent au moins fréquent), les héros, les histoires, les pistes, les prouvés.
+    function groupesSel(o) {
+      var noms = {}, nb = { heros: 0, hist: 0, pistes: 0, prouve: 0 };
+      o.nums.forEach(function (n) {
+        var e = o.m.get(n), p = e.p, k = (p.nom || "").toUpperCase();
+        if (k) noms[k] = (noms[k] || 0) + 1;
+        if (herosDe(p).length) nb.heros++; if (aHistoire(p)) nb.hist++; if (e.piste) nb.pistes++; else if (p.fiabilite === "prouve") nb.prouve++;
+      });
+      var opt = [["heros", "les héros (" + nb.heros + ")"], ["hist", "les ancêtres qui ont une histoire (" + nb.hist + ")"], ["prouve", "les ancêtres prouvés par des actes (" + nb.prouve + ")"], ["pistes", "les pistes à confirmer (" + nb.pistes + ")"]]
+        .filter(function (x) { return nb[x[0]]; });
+      var h = opt.map(function (x) { return '<option value="' + x[0] + '">' + esc(x[1]) + "</option>"; }).join("");
+      var ln = Object.keys(noms).sort(function (a, b) { return noms[b] - noms[a] || a.localeCompare(b, "fr"); });
+      if (ln.length) h += '<optgroup label="Par nom de famille">' + ln.map(function (k) { return '<option value="nom:' + esc(k) + '">tous les ' + esc(k) + " (" + noms[k] + ")</option>"; }).join("") + "</optgroup>";
+      document.getElementById("impr-groupe").innerHTML = h;
+    }
+    function membresGroupe(v) {
+      return selO.nums.filter(function (n) {
+        var e = selO.m.get(n), p = e.p;
+        if (v.indexOf("nom:") === 0) return (p.nom || "").toUpperCase() === v.slice(4);
+        return v === "heros" ? herosDe(p).length > 0 : v === "hist" ? !!aHistoire(p) : v === "pistes" ? e.piste : v === "prouve" ? !e.piste && p.fiabilite === "prouve" : false;
+      });
+    }
+    function regler(nums, oui) {
+      touche = true;
+      nums.forEach(function (k) { var id = selO.m.get(k).id; if (oui) inclus.add(id); else inclus.delete(id); });
+      noteCahier(choix(), courant ? courant.G : 0);
+    }
+    // Les cases touchées par un clic sur la case n, selon le mode choisi.
+    function groupeSel(n) {
+      var mode = (document.querySelector('input[name="impr-clic"]:checked') || {}).value || "seule";
+      if (mode === "ligne") return selO.nums.filter(function (k) { for (var j = n; j >= 1; j >>= 1) if (j === k) return true; return false; });
+      if (mode === "ancetres") { var gn = genDe(n); return selO.nums.filter(function (k) { var gk = genDe(k); return gk >= gn && Math.floor(k / Math.pow(2, gk - gn)) === n; }); }
+      return [n];
+    }
+    // Un groupe pas entièrement coché se coche en entier ; un groupe tout coché se décoche.
+    function basculeSel(n) { var l = groupeSel(n); regler(l, !l.every(estInclus)); }
+    function rendreSel() { rendreEv(); rendreGens(); rendreFil(); Array.prototype.forEach.call(document.querySelectorAll("#impr-choix [data-fiche]"), function (x) { x.checked = estInclus(+x.getAttribute("data-fiche")); }); }
+
+    // L'éventail de sélection : 5 générations à partir du foyer (le haut de la pile).
+    function rendreEv() {
+      var o = selO, f = pileF[pileF.length - 1], F = 5, R = 90, R0 = 15, ep = (R - R0) / (F - 1), h = "", dans = new Set(o.nums);
+      var z = document.getElementById("impr-sel-ev"), act = document.activeElement, focusN = z.contains(act) && act.getAttribute("data-sel");
+      // Ancêtres cachés au-delà de chaque case (total et cochés), pour les onglets ▲.
+      var cache = new Map();
+      o.nums.forEach(function (k) { var s = estInclus(k) ? 1 : 0; for (var j = Math.floor(k / 2); j >= 1; j = Math.floor(j / 2)) { var c = cache.get(j) || [0, 0]; c[0]++; c[1] += s; cache.set(j, c); } });
+      var P0 = function (r, a) { return (r * Math.cos(a)).toFixed(2) + " " + (-r * Math.sin(a)).toFixed(2); };
+      var secteur = function (r0, r1, a0, a1) { return r0 ? "M" + P0(r0, a0) + "L" + P0(r1, a0) + "A" + r1 + " " + r1 + " 0 0 1 " + P0(r1, a1) + "L" + P0(r0, a1) + "A" + r0 + " " + r0 + " 0 0 0 " + P0(r0, a0) + "Z" : "M" + (-r1) + " 0A" + r1 + " " + r1 + " 0 0 1 " + r1 + " 0Z"; };
+      function cas(n, d, tx, ty, fs, avecPrenom) {
+        var e = o.m.get(n); tx = +tx; ty = +ty; fs = +fs;
+        if (!e || !dans.has(n)) return '<path class="vide" d="' + d + '"/>';
+        var nom = nomTexte(e.p), an = annees(e.p), cc = cache.get(n), lab = "n° " + n + ", " + nom + (an ? ", " + an : "") + (e.piste ? ", piste" : "") + (cc ? ", " + cc[0] + " ancêtres au-dessus" : "");
+        var pr = avecPrenom ? coupe(String(e.p.prenoms || "").split(" ")[0], 24, fs * 0.9) : "";
+        return '<g role="checkbox" tabindex="-1" data-sel="' + n + '" aria-checked="' + estInclus(n) + '" aria-label="' + esc(lab) + '"><title>' + esc(lab) + '</title><path d="' + d + '"/>'
+          + (fs ? '<text x="' + tx + '" y="' + (pr ? ty - fs * 0.55 : ty).toFixed(2) + '" font-size="' + fs.toFixed(1) + '" text-anchor="middle" dominant-baseline="central" aria-hidden="true">' + n + "</text>" : "")
+          + (pr ? '<text x="' + tx + '" y="' + (ty + fs * 0.65).toFixed(2) + '" font-size="' + (fs * 0.9).toFixed(1) + '" text-anchor="middle" dominant-baseline="central" aria-hidden="true">' + esc(pr) + "</text>" : "") + "</g>";
+      }
+      h += cas(f, secteur(0, R0, 0, 0), 0, -R0 * 0.42, 4.2, true);
+      for (var k = 1; k < F; k++) {
+        var nb = Math.pow(2, k), r0 = R0 + (k - 1) * ep, r1 = r0 + ep, pas = Math.PI / nb, rm = (r0 + r1) / 2;
+        var fs = Math.min(ep * 0.3, rm * pas * 0.32, 4.2);
+        for (var i = 0; i < nb; i++) {
+          var n = f * nb + i, a0 = Math.PI - i * pas, a1 = a0 - pas, am = (a0 + a1) / 2;
+          h += cas(n, secteur(r0, r1, a0, a1), (rm * Math.cos(am)).toFixed(2), (-rm * Math.sin(am)).toFixed(2), fs.toFixed(1), k <= 2);
+          // Onglet ▲ au bord : il reste des ancêtres plus haut ; un clic recentre l'éventail sur cette personne.
+          var c = cache.get(n);
+          if (k === F - 1 && c && dans.has(n)) {
+            var ra = R + 6.6;
+            h += '<g class="monte" role="button" tabindex="-1" data-monte="' + n + '" aria-label="' + esc("Monter vers les " + c[0] + " ancêtres de " + nomTexte(o.m.get(n).p) + ", dont " + c[1] + " cochés") + '"><title>' + esc("Monter : " + c[0] + " ancêtres au-dessus, " + c[1] + " cochés") + "</title>"
+              + '<path d="' + secteur(R + 1.2, R + 12.5, a0 - pas * 0.04, a1 + pas * 0.04) + '"/>'
+              + '<text x="' + (ra * Math.cos(am)).toFixed(2) + '" y="' + (-ra * Math.sin(am)).toFixed(2) + '" font-size="4.6" text-anchor="middle" dominant-baseline="central" transform="rotate(' + (90 - am * 180 / Math.PI).toFixed(1) + " " + (ra * Math.cos(am)).toFixed(2) + " " + (-ra * Math.sin(am)).toFixed(2) + ')" aria-hidden="true">▲' + c[0] + "</text></g>";
+          }
+        }
+      }
+      z.innerHTML = '<svg viewBox="-105 -105 210 113" role="group" aria-label="Éventail de sélection : ' + esc(nomTexte(o.m.get(f).p)) + ' au centre, 5 générations" aria-describedby="impr-sel-aide">' + h
+        + '<text x="-102" y="6" font-size="4.6" fill="#335" aria-hidden="true">◀ côté père</text><text x="102" y="6" font-size="4.6" fill="#635" text-anchor="end" aria-hidden="true">côté mère ▶</text></svg>';
+      var cible = (focusN && z.querySelector('[data-sel="' + focusN + '"]')) || z.querySelector("[data-sel]");
+      if (cible) { cible.setAttribute("tabindex", "0"); if (focusN) cible.focus(); }
+    }
+    // Fil d'Ariane : où l'on est monté ; chaque étape permet de redescendre.
+    function rendreFil() {
+      var fil = document.getElementById("impr-fil");
+      fil.hidden = pileF.length < 2;
+      fil.innerHTML = pileF.length < 2 ? "" : '<ol>' + pileF.map(function (n, i) {
+        var nom = esc(nomTexte(selO.m.get(n).p)) + (n > 1 ? " <span class=\"n\">n° " + n + "</span>" : "");
+        return "<li>" + (i < pileF.length - 1 ? '<button type="button" class="lien-secours" data-fil="' + i + '">' + nom + "</button>" : '<span aria-current="location">' + nom + " (au centre)</span>") + "</li>";
+      }).join("") + "</ol>";
+    }
+    function monter(n) { if (n !== pileF[pileF.length - 1]) pileF.push(n); rendreSel(); annoncer(); }
+    function descendre(i) { pileF.length = i + 1; rendreSel(); annoncer(); }
+    function annoncer() {
+      var f = pileF[pileF.length - 1];
+      document.getElementById("impr-sel-statut").textContent = "Au centre de l'éventail : " + nomTexte(selO.m.get(f).p) + (f > 1 ? ", n° " + f + ", génération " + genDe(f) : "") + ".";
+    }
+    // Frise des générations : une pastille par génération, avec cochées / connues et une barre ; au-delà du dessin, séparées.
+    function rendreGens() {
+      var tot = {}, sel = {}, gmax = 0, Gd = cleGd;
+      selO.nums.forEach(function (n) { var g = genDe(n); tot[g] = (tot[g] || 0) + 1; if (estInclus(n)) sel[g] = (sel[g] || 0) + 1; gmax = Math.max(gmax, g); });
+      var h = "";
+      for (var g = 1; g <= gmax; g++) {
+        if (!tot[g]) continue;
+        var s = sel[g] || 0, t = tot[g], etat = s === t ? "true" : s ? "mixed" : "false";
+        if (g === Gd + 1 && Gd) h += '<span class="sep-gen" aria-hidden="true">au-delà du dessin</span>';
+        h += '<button type="button" class="gen-p' + (g > Gd ? " hors" : "") + '" data-gen="' + g + '" aria-pressed="' + etat + '" aria-label="' + esc(nomGen(g) + " : " + s + " fiche" + (s > 1 ? "s" : "") + " cochée" + (s > 1 ? "s" : "") + " sur " + t + (g > Gd ? ", au-delà de l'éventail imprimé" : "")) + '">'
+          + "<b>G" + g + "</b><span>" + s + "/" + t + '</span><i style="width:' + Math.round(100 * s / t) + '%"></i></button>';
+      }
+      document.getElementById("impr-gens").innerHTML = h;
+    }
+    function voisinSel(n, cle) {
+      var z = document.getElementById("impr-sel-ev"), ok = function (k) { return z.querySelector('[data-sel="' + k + '"]'); }, g = genDe(n) - 1, base = Math.pow(2, g), k;
+      if (cle === "ArrowLeft" || cle === "ArrowRight") { var sens = cle === "ArrowLeft" ? -1 : 1; for (k = n + sens; k >= base && k < 2 * base; k += sens) if (ok(k)) return ok(k); }
+      else if (cle === "ArrowUp") return ok(2 * n) || ok(2 * n + 1);
+      else if (cle === "ArrowDown") { for (k = Math.floor(n / 2); k >= 1; k = Math.floor(k / 2)) if (ok(k)) return ok(k); }
+      return null;
+    }
+    // Ce que contiendra le cahier, sous les cases à cocher.
+    function noteCahier(c, G) {
+      document.getElementById("impr-images-l").hidden = document.getElementById("impr-choix-l").hidden = !c.fiches;
+      var t = document.getElementById("impr-cahier-note"), bouts = [];
+      if (!c.heros && !c.fiches) { t.textContent = c.ev ? "" : "Coche au moins une chose à imprimer."; return; }
+      var o = numsCahier({ id: c.id, G: G, pistes: c.pistes, br: c.br }), nH = 0, nHi = 0, vusT = new Set();
+      o.nums.forEach(function (n) {
+        var p = o.m.get(n).p, t = p.tradition && !vusT.has(p.tradition) && T.has(p.tradition);
+        if (p.tradition) vusT.add(p.tradition);
+        if (herosDe(p).length) nH++; else if ((p.anecdotes || []).length || t) nHi++;
+      });
+      if (c.heros) bouts.push(nH + " héros et " + nHi + " ancêtre" + (nHi > 1 ? "s" : "") + " avec des histoires");
+      if (c.fiches) {
+        var oT = numsTout(c), nf = listeFiches(c, oT, G), gHaut = 0, nT = new Set(oT.nums.map(function (n) { return oT.m.get(n).id; })).size;
+        oT.nums.forEach(function (n) { if (estInclus(n)) gHaut = Math.max(gHaut, genDe(n)); });
+        document.getElementById("impr-choix-t").textContent = "Choisir les fiches (" + nf + " sur " + nT + ", jusqu'à " + oT.nums.reduce(function (a, n) { return Math.max(a, genDe(n)); }, 0) + " générations)";
+        bouts.push(nf + " fiche" + (nf > 1 ? "s" : "") + " sur " + nT + " ancêtres connus" + (gHaut ? ", jusqu'à la génération " + gHaut : "") + " (une par page, au format A4)");
+      }
+      var grand = c.ev && (c.affiche ? false : papier !== "A4");
+      t.textContent = "Le cahier : " + bouts.join(" ; ") + "." + (c.heros ? " Héros et histoires sur les " + G + " générations du dessin." : "")
+        + (c.ev ? " Chaque case " + (c.forme === "eventail" ? "de l'éventail" : "de l'arbre") + " porte son numéro, repris dans le cahier." : "")
+        + (grand ? " Le dessin (" + papier + ") et le cahier (A4) n'ont pas le même format : Chrome et Edge les impriment ensemble ; avec Safari, imprime le dessin seul, puis le cahier seul." : "");
     }
     function pt(f) { return (6.8 * f.s).toFixed(1).replace(".", ","); }
     function recalcule() {
       var c = choix(), cons = document.getElementById("impr-conseil");
       if (!c.id) return;
+      reglerOpt(c);
       var gm = maxGen(c.id), gv = selGen.value;
       document.getElementById("impr-taille-l").hidden = !c.affiche;
       if (c.affiche) { if (!modeAffiche) papier = "A4"; modeAffiche = true; return recalculeAffiche(c, gm, gv); }   // A4 par défaut : tout le monde en a
@@ -5738,7 +6182,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
       var p = P.get(c.id), lisible = r.f.s >= LISIBLE, tout = r.G >= gm;
       cons.textContent = (lisible ? "Sur " + papier + " " + r.f.ori + " : " + r.G + " générations " + (tout ? "(tout l'arbre connu)" : "sur " + gm + " connues") + ", texte ≈ " + pt(r.f) + " pt."
           : "Sur " + papier + ", le texte serait trop petit (≈ " + pt(r.f) + " pt) : choisis moins de générations ou un plus grand papier.")
-        + (papier === "A4" || papier === "A3" ? " Imprimable chez toi." : " À faire tirer chez un imprimeur ou en reprographie : utilise « Exporter en PDF ».")
+        + (papier === "A4" || papier === "A3" ? " Imprimable chez toi." : " À faire tirer chez un imprimeur ou en reprographie : enregistre-le en PDF et envoie-leur le fichier.")
         + (!tout && !c.G ? " Pour plus de générations, prends un papier plus grand." : "");
       // Aperçu à l'échelle de la feuille.
       var ap = document.getElementById("impr-apercu"), L = 240, k = L / Math.max(r.f.pw, r.f.ph);
@@ -5746,6 +6190,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
       var sv = r.d.svg.cloneNode(true); sv.setAttribute("width", (r.d.w * r.f.s * k).toFixed(1)); sv.setAttribute("height", (r.d.h * r.f.s * k).toFixed(1));
       ap.firstChild.appendChild(sv);
       document.getElementById("impr-note").textContent = "";
+      noteCahier(c, r.G);
     }
     function recalculeAffiche(c, gm, gv) {
       var cons = document.getElementById("impr-conseil");
@@ -5773,8 +6218,44 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
       ap.innerHTML = '<div class="page" style="width:' + (pl.pw * k).toFixed(0) + "px;height:" + (pl.ph * k).toFixed(0) + 'px"></div>';
       ap.firstChild.appendChild(sv);
       document.getElementById("impr-note").textContent = "";
+      noteCahier(c, G);
     }
-    dlg.addEventListener("change", function (e) { if (e.target.id !== "impr-qui-txt") recalcule(); });
+    dlg.addEventListener("change", function (e) {
+      var f = e.target.getAttribute && e.target.getAttribute("data-fiche");
+      if (f) { regler([+f], e.target.checked); return; }
+      if (e.target.id === "impr-groupe") return;
+      if (e.target.name === "impr-clic") return;
+      if (e.target.id !== "impr-qui-txt") recalcule();
+    });
+    var zoneSel = document.getElementById("impr-sel-ev");
+    zoneSel.addEventListener("click", function (e) {
+      var m = e.target.closest("[data-monte]"); if (m) { monter(+m.getAttribute("data-monte")); return; }
+      var g = e.target.closest("[data-sel]"); if (!g) return;
+      Array.prototype.forEach.call(zoneSel.querySelectorAll('[tabindex="0"]'), function (x) { x.setAttribute("tabindex", "-1"); });
+      g.setAttribute("tabindex", "0"); g.focus();
+      basculeSel(+g.getAttribute("data-sel"));
+    });
+    // Clavier : Espace coche, Entrée monte (le foyer devient cette personne) ou, sur la case du centre, redescend d'un cran.
+    zoneSel.addEventListener("keydown", function (e) {
+      var g = e.target.closest("[data-sel]"); if (!g) return;
+      var n = +g.getAttribute("data-sel"), f = pileF[pileF.length - 1];
+      if (e.key === " ") { e.preventDefault(); basculeSel(n); return; }
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (n === f) { if (pileF.length > 1) { descendre(pileF.length - 2); zoneSel.querySelector('[data-sel="' + n + '"]') && zoneSel.querySelector('[data-sel="' + n + '"]').focus(); } }
+        else if (selO.nums.some(function (k) { return k > n && Math.floor(k / Math.pow(2, genDe(k) - genDe(n))) === n; })) { monter(n); var c0 = zoneSel.querySelector('[data-sel="' + n + '"]'); if (c0) { c0.setAttribute("tabindex", "0"); c0.focus(); } }
+        return;
+      }
+      var v = voisinSel(n, e.key); if (!v) return;
+      e.preventDefault(); g.setAttribute("tabindex", "-1"); v.setAttribute("tabindex", "0"); v.focus();
+    });
+    dlg.addEventListener("click", function (e) {
+      var b;
+      if ((b = e.target.closest("[data-tout]"))) return regler(selO.nums, b.getAttribute("data-tout") === "1");
+      if ((b = e.target.closest("[data-gen]"))) { var g = +b.getAttribute("data-gen"), l = selO.nums.filter(function (n) { return genDe(n) === g; }); return regler(l, b.getAttribute("aria-pressed") !== "true"); }
+      if ((b = e.target.closest("[data-grp]"))) return regler(membresGroupe(document.getElementById("impr-groupe").value), b.getAttribute("data-grp") === "1");
+      if ((b = e.target.closest("[data-fil]"))) { descendre(+b.getAttribute("data-fil")); var c0 = zoneSel.querySelector('[data-sel="' + pileF[pileF.length - 1] + '"]'); if (c0) c0.focus(); }
+    });
     combo(document.getElementById("impr-qui-txt"), document.getElementById("impr-qui-liste"), function (id) { selQui.value = id; recalcule(); });
     document.getElementById("impr-papiers").addEventListener("click", function (e) {
       var b = e.target.closest("[data-papier]"); if (!b) return;
@@ -5784,6 +6265,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     document.getElementById("ouvrir-impr").addEventListener("click", function () {
       // L'impression reprend ce qu'on regarde : la personne au centre et la vue (Éventail ou Branches).
       selQui.value = P.has(racine) ? racine : D.racine;
+      cleSel = "";
       document.getElementById("impr-qui-txt").value = nomTexte(P.get(selQui.value) || {});
       var forme = mode === "eventail" ? "eventail" : "arbre";
       Array.prototype.forEach.call(document.querySelectorAll('input[name="impr-forme"]'), function (r) { r.checked = r.value === forme; });
@@ -5795,8 +6277,11 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
       var bouton = ev.submitter ? ev.submitter.value : "ok";
       if (bouton !== "ok") return;
       if (!courant) recalcule();
+      var c = choix();
+      if (enCours || (!c.ev && !c.heros && !c.fiches)) { ev.preventDefault(); return; }
       var d = courant.d, f = courant.f, aff = courant.affiche, tt = courant.titre;
-      setTimeout(function () { if (aff) imprimerAffiche(d, aff, tt); else imprimer(d, f); }, 30);
+      var cah = c.heros || c.fiches ? cahier({ id: c.id, G: courant.G, Gd: c.ev ? courant.G : 0, pistes: c.pistes, forme: c.forme, br: c.br, heros: c.heros, fiches: c.fiches, images: c.images }) : "";
+      setTimeout(function () { if (!c.ev) imprimer(null, null, cah); else if (aff) imprimerAffiche(d, aff, tt, cah); else imprimer(d, f, cah); }, 30);
     });
 
     // Export PDF vectoriel au format exact du papier (pour un imprimeur) : jsPDF + svg2pdf, chargés à la demande.
@@ -5820,7 +6305,9 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     document.getElementById("impr-pdf").addEventListener("click", function () {
       var note = document.getElementById("impr-note");
       if (!courant) recalcule();
-      var d = courant.d, f = courant.f, c = choix(), p = P.get(c.id) || {};
+      var c = choix(), p = P.get(c.id) || {}, f = courant.f, d = courant.d;
+      // Pas de cahier dans ce PDF : le dessin est refait sans les numéros de case.
+      if (OPT.num) { var avant = OPT.num; OPT.num = false; d = dessin(c.id, c.forme, courant.G, c.pistes); OPT.num = avant; }
       note.textContent = "Préparation du PDF…";
       // Téléchargement ordinaire du navigateur.
       var dl = Promise.resolve(null);
@@ -5832,7 +6319,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
           return Promise.resolve();
         } };
         if (courant.affiche) {
-          var pl = courant.affiche, pages = pagesAffiche(d, pl, courant.titre), ori = pl.pw > pl.ph ? "landscape" : "portrait";
+          var pl = courant.affiche, pages = pagesAffiche(d, pl, courant.titre.replace(" · les numéros des cases sont repris dans le cahier", "")), ori = pl.pw > pl.ph ? "landscape" : "portrait";
           var docA = new window.jspdf.jsPDF({ unit: "mm", format: [pl.pw, pl.ph], orientation: ori });
           var hoteA = document.createElement("div"); hoteA.style.cssText = "position:fixed;left:-99999px;top:0"; document.body.appendChild(hoteA);
           var chaine = Promise.resolve();

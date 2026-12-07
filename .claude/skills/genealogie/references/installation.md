@@ -92,6 +92,15 @@ passe du navigateur habituel ; même chose sur Mac et PC.
    message (il donne la commande exacte).
 4. Point de reprise au journal, puis le message de redémarrage.
 
+### Si la personne vit à l'étranger, ou cherche à l'étranger
+
+Le dire dès l'installation : certains sites d'archives refusent les connexions
+venues d'un autre pays (des archives françaises vues depuis l'étranger, des
+archives étrangères vues depuis la France). Un VPN avec une sortie dans le pays du
+site règle souvent le problème. La personne le choisit, l'installe et l'allume
+elle-même ; Claude ne l'installe pas. Le rappeler ensuite à chaque site bloqué
+(règle dans `SKILL.md`).
+
 ### Démonstration
 
 Après le redémarrage, laisser la fenêtre visible et commenter ce que tu fais, en

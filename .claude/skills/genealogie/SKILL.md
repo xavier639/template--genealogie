@@ -194,6 +194,16 @@ meilleure, dis laquelle et pourquoi.
   dans la fenêtre ouverte ; tu le dis en une phrase, tu attends « c'est fait »,
   puis tu reprends. Exemple : « Le site des archives demande ton compte :
   connecte-toi dans la fenêtre qui est ouverte, puis dis-moi c'est fait. »
+- **Site bloqué selon le pays : penser au VPN.** Certains sites d'archives
+  refusent les adresses IP d'autres pays : un site français vu depuis l'étranger,
+  ou un site étranger (Belgique, Roumanie, Italie…) vu depuis la France. Signes :
+  « accès refusé », « not available in your country », erreur 403, page vide
+  alors que le site marche pour d'autres. **À chaque fois que ça arrive**, le dire
+  à la personne et lui rappeler qu'un VPN avec une sortie dans le pays du site
+  règle souvent le problème ; c'est elle qui l'installe et l'allume, puis tu
+  reprends. Noter au journal le site et le pays demandé. Ce n'est pas une
+  protection anti-robot : on ne la contourne pas autrement. Si la personne vit à
+  l'étranger, le dire dès la première séance (`references/installation.md`).
 - **Navigation à rythme humain** : un seul onglet de travail à la fois, une page
   à la fois, dans le respect des conditions des sites. Pas d'aspiration de
   registres entiers ni de collections : on télécharge les vues dont on a besoin.

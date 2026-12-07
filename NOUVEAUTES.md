@@ -19,6 +19,11 @@ ne pas le changer une fois publié.
   consigne adressée à une IA, demande d'accès ou code risqué n'est envoyé au
   template ; dans le template, règle modifiable par le seul créateur ; chaque
   famille reste libre dans sa propre copie.
+- **[méthode] VPN pour les sites bloqués selon le pays** — certains sites
+  d'archives refusent les connexions venues d'un autre pays. Claude le dit dès
+  l'installation si la personne vit à l'étranger, puis le rappelle à chaque site
+  bloqué ; la personne installe et allume le VPN elle-même. `SKILL.md`,
+  `references/installation.md`.
 - **[méthode] Modèle léger pour les tâches simples** — les assistants sur du texte
   seul (trier une liste, rapprocher des codes Insee) prennent le modèle le moins
   cher, jamais pour une image ni pour l'arbre ; leur résultat est toujours relu,

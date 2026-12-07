@@ -2397,7 +2397,9 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
 
   // ---------- Se déplacer et zoomer ----------
   var cam = { s: etroit.matches ? 0.8 : 1, x: 16, y: HREG + 8 }, vise = null, animId = 0;
-  var MINS = 0.08, MAXS = 2.5;
+  // MINS : borne basse habituelle ; MIND : borne réelle, abaissée pour les grands arbres
+  // afin que « Tout voir » montre tout l'arbre (jamais sous 0,5 %).
+  var MINS = 0.08, MAXS = 2.5, MIND = MINS;
   var niveauZoom = document.getElementById("zoom-niveau");
   function dessinerReglette() {
     reglette.hidden = !REG;
@@ -2408,7 +2410,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     var t = 18 * cam.s; while (t < 9) t *= 2;
     cadre.style.backgroundSize = t.toFixed(2) + "px " + t.toFixed(2) + "px";
     cadre.style.backgroundPosition = cam.x.toFixed(1) + "px " + cam.y.toFixed(1) + "px";
-    niveauZoom.textContent = Math.round(cam.s * 100) + " %";
+    niveauZoom.textContent = (cam.s < 0.1 ? (cam.s * 100).toFixed(1).replace(".", ",") : Math.round(cam.s * 100)) + " %";
     if (!REG) return;
     var w = REG.bw * cam.s, el = reglette.children;
     REG.cols.forEach(function (c, i) {
@@ -2430,7 +2432,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     })(t0);
   }
   function arreterAnim() { cancelAnimationFrame(animId); vise = null; }
-  function borne(s) { return Math.min(MAXS, Math.max(MINS, s)); }
+  function borne(s) { return Math.min(MAXS, Math.max(MIND, s)); }
   function zoomA(f, px, py, anim) {
     var b = vise || cam, s2 = borne(b.s * f), q = s2 / b.s;
     allerCam({ s: s2, x: px - (px - b.x) * q, y: py - (py - b.y) * q }, anim);
@@ -2449,7 +2451,9 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
   }
   function echelleTout(z) {
     z = z || zone();
-    return borne(Math.min(1.2, (cadre.clientWidth - 24) / z.w, (cadre.clientHeight - hautLibre() - 52) / z.h));
+    var f = Math.min((cadre.clientWidth - 24) / z.w, (cadre.clientHeight - hautLibre() - 52) / z.h);
+    if (f > 0 && isFinite(f)) MIND = Math.max(0.005, Math.min(MINS, f * 0.8));
+    return borne(Math.min(1.2, f));
   }
   function toutVoir(anim) {
     var z = zone(), cw = cadre.clientWidth, ch = cadre.clientHeight;

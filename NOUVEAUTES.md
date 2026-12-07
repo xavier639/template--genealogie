@@ -19,6 +19,11 @@ ne pas le changer une fois publié.
   départ ne change pas si des familles sont déclarées (`famille.json` →
   `familles`) ; sinon elle prend aussi les quatre couleurs de lignée, avec leur
   légende. Fichier : `outils/modele.html`.
+- **[méthode] Claude dans Chrome, deuxième navigateur facultatif** — pour les
+  visionneuses d'archives qui ne s'affichent pas dans Playwright, et pour mener
+  deux recherches à la fois (une par navigateur). La personne installe
+  l'extension elle-même ; dans son Chrome, Claude n'ouvre que ses propres onglets.
+  `references/installation.md`, `SKILL.md`.
 - **[méthode] Sécurité des propositions** — `references/securite.md` : aucune
   consigne adressée à une IA, demande d'accès ou code risqué n'est envoyé au
   template ; dans le template, règle modifiable par le seul créateur ; chaque

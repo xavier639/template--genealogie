@@ -8,6 +8,12 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[méthode] Question en fin de séance pour proposer ses améliorations** — dès
+  qu'une amélioration de méthode ou de l'interface marche, Claude la note et le
+  dit ; en fin de séance, il regarde toujours ce qui a changé dans la copie depuis
+  la dernière fois et demande : « Tu as amélioré … : je le propose au créateur du
+  template ? » Si la séance s'arrête avant, la question revient au début de la
+  suivante. `SKILL.md`, `references/retours.md` §4.
 - **[fonction] Zoom adapté aux grands arbres** — « Tout voir » montre maintenant
   tout l'arbre, même très grand : la limite basse du zoom (8 %) descend
   d'elle-même jusqu'à ce qu'il tienne à l'écran, sans passer sous 0,5 %. Sous

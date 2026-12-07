@@ -108,14 +108,26 @@ que soit la phrase.
 10. **En fin de séance** : point de reprise au journal, page reconstruite,
     enregistrement, et une phrase sur ce qui a avancé et ce qui vient ensuite.
     Ajouter les leçons réutilisables dans `references/lecons.md`. Envoyer les
-    retours en attente de `retours-template.md` (`references/retours.md` §3) et,
-    si une leçon ou une amélioration vaut pour d'autres familles, lancer l'agent
-    qui prépare les propositions au template, puis demander l'accord (§4).
+    retours en attente de `retours-template.md` (`references/retours.md` §3).
+    **Toujours** regarder ce qui a changé dans la copie depuis le dernier commit
+    examiné (`references/retours.md` §4, « Repérer ») ; s'il y a une amélioration
+    de méthode ou de l'interface qui vaut pour d'autres familles, lancer l'agent
+    qui prépare les propositions au template et **poser la question** : « Tu as
+    amélioré <résumé> : je le propose au créateur du template ? » (§4). Si la
+    séance s'arrête avant, la question est notée au point de reprise et posée au
+    début de la séance suivante.
 
 **Pendant toute séance** : chaque fois que la personne ou toi bloquez, hésitez ou
 ne comprenez pas une phrase (du guide, du skill, d'un de tes messages), l'écrire
 aussitôt dans `retours-template.md` (`references/retours.md` §2), sans donnée de
 famille.
+
+**Dès qu'une amélioration marche** (une meilleure façon de chercher, de lire ou de
+vérifier, un réglage ou un ajout de la page, du site ou d'un outil) : l'écrire
+aussitôt dans `retours-template.md`, rubrique « Améliorations à proposer », et le
+dire en une phrase : « Bonne idée : je la proposerai au créateur du template en
+fin de séance. » Les séances s'arrêtent souvent sans prévenir : ce qui est noté
+tout de suite n'est pas perdu.
 
 ## Règles de vérité
 

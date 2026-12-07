@@ -12,6 +12,16 @@ ne pas le changer une fois publié.
   tout l'arbre, même très grand : la limite basse du zoom (8 %) descend
   d'elle-même jusqu'à ce qu'il tienne à l'écran, sans passer sous 0,5 %. Sous
   10 %, le niveau s'affiche avec une décimale. Fichier : `outils/modele.html`.
+- **[méthode] Héros inscrits tout de suite** — un fait de guerre ou de bravoure
+  trouvé en séance va aussitôt dans `heros`, page reconstruite ; contrôle de
+  l'onglet Héros en fin de séance ; fiche matricule et base des morts pour la
+  France cherchées pour les hommes nés entre 1840 et 1930. `SKILL.md`.
+- **[méthode] Quand nos familles se croisent** — nouvel outil
+  `outils/croisements.py` : il cherche un même acte rattaché à deux côtés, une
+  personne nommée dans un acte de l'autre côté (témoin, parrain, déclarant) et
+  des communes partagées à la même époque. Claude vérifie chaque indice sur
+  l'acte avant de l'écrire dans `croisements`, déjà affiché dans Histoires.
+  `SKILL.md`.
 - **[fonction] Impression : cahier des ancêtres et choix des fiches** — la fenêtre
   d'impression ajoute à l'éventail (ou à l'arbre) un cahier en A4 : les héros et
   les histoires de famille, puis une fiche par ancêtre avec ses preuves (images

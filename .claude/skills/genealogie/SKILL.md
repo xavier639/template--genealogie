@@ -299,11 +299,39 @@ Après chaque modification (une fiche ajoutée, un acte saisi, des avis intégr�
   l'incorporation à la démobilisation ou à la mort, un fait sourcé par étape.
   `resistance` seulement sur un dossier ou une base qui correspond (nom, date et
   lieu de naissance).
+- **Un fait de héros trouvé est inscrit tout de suite** : dès qu'un fait de guerre
+  ou de bravoure apparaît (fiche matricule, fiche « Mort pour la France », journal
+  de marche, citation, témoignage), l'ajouter à `heros` dans la même séance, avec
+  sa source, puis reconstruire la page. Ne pas se contenter de le dire dans la
+  conversation. En fin de séance, vérifier que l'onglet Héros montre chaque
+  personne citée. Pour les hommes nés entre 1840 et 1930 environ, chercher la
+  fiche matricule et la base des morts pour la France (Mémoire des hommes) avant
+  de conclure qu'il n'y a pas de héros.
 - **Personne de départ** : `depart` dans `arbre.json` ; `racine` reste la base des
   numéros Sosa et des liens de parenté.
 - **Images d'homonymes ou de familles sans lien** : retirer l'image (`fichiers`
   vide et `image_retiree`), garder la source et son lien. Garder toutes les tables
   et les index.
+
+## Quand nos familles se croisent
+
+- `python3 outils/croisements.py` cherche où deux côtés de la famille ont pu se
+  croiser, bien avant le mariage qui les a unis : (0) un même acte d'avant 1945
+  rattaché à deux côtés ; (1) une personne d'un côté nommée (prénom + nom, âge
+  cohérent) dans un acte de l'autre côté : témoin, parrain, déclarant, voisin ;
+  (2) une même commune à moins de 30 ans d'écart. Les côtés viennent de
+  `familles` (famille.json), sinon des quatre grands-parents de la personne de
+  départ. La famille de jonction (qui descend de deux côtés), les proches (époux,
+  parents, fratrie) et les croisements déjà écrits sont écartés.
+- Le lancer en fin de séance quand des actes ont été transcrits, et quand la
+  personne le demande. Ce ne sont que des indices : vérifier chacun sur l'image
+  de l'acte (même personne : âge, métier, domicile, signature) avant de l'écrire.
+- Un croisement vérifié va dans `croisements` (page : onglet Histoires, « Quand
+  nos familles se croisent ») : `id`, `titre`, `statut` (« prouvé » si un acte le
+  dit, sinon « coïncidence » ou « piste »), `texte`, `en_bref`, `personnes`,
+  `sources`, `cotes` (liste de `famille`, `personne`, `lien` avec la personne de
+  départ). Une coïncidence de lieu se raconte avec son contexte (taille du
+  village, métiers qui se côtoient), jamais comme une rencontre prouvée.
 
 ## Biographie d'un ancêtre
 

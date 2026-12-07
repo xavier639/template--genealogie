@@ -26,6 +26,10 @@ ne pas le changer une fois publié.
 - **[méthode] Mise à jour mensuelle en deux parts** — la méthode se met à jour
   d'elle-même tous les 30 jours ; les fonctions sont proposées, avec retour arrière
   possible (« reviens à l'ancienne version du site »).
+- **[méthode] Fiche Roumanie** — régimes avant 1918 (Vieux Royaume, Transylvanie
+  hongroise, Bucovine autrichienne, Bessarabie), archives nationales, FamilySearch,
+  JewishGen, pièges de langue, de noms de lieux et de calendrier. Fiche à vérifier
+  et à compléter en séance. `references/pays-etrangers.md`.
 - **[méthode] Retours et améliorations** — Claude note au fil de l'eau ce qui
   bloque ou n'est pas clair (`retours-template.md`) et, avec l'accord de la
   personne, l'envoie au créateur du template (issue GitHub) ; les améliorations

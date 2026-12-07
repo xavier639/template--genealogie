@@ -8,6 +8,12 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[méthode] Quand nos familles se croisent** — nouvel outil
+  `outils/croisements.py` : il cherche un même acte rattaché à deux côtés, une
+  personne nommée dans un acte de l'autre côté (témoin, parrain, déclarant) et
+  des communes partagées à la même époque. Claude vérifie chaque indice sur
+  l'acte avant de l'écrire dans `croisements`, déjà affiché dans Histoires.
+  `SKILL.md`.
 - **[fonction] Couleurs des quatre lignées pour toute personne au centre** — quand
   on met une autre personne que celle de départ au centre de l'arbre (branches ou
   éventail), ses quatre lignées (une par grand-parent) prennent les quatre

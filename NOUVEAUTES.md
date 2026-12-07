@@ -16,6 +16,12 @@ ne pas le changer une fois publié.
   trouvé en séance va aussitôt dans `heros`, page reconstruite ; contrôle de
   l'onglet Héros en fin de séance ; fiche matricule et base des morts pour la
   France cherchées pour les hommes nés entre 1840 et 1930. `SKILL.md`.
+- **[méthode] Quand nos familles se croisent** — nouvel outil
+  `outils/croisements.py` : il cherche un même acte rattaché à deux côtés, une
+  personne nommée dans un acte de l'autre côté (témoin, parrain, déclarant) et
+  des communes partagées à la même époque. Claude vérifie chaque indice sur
+  l'acte avant de l'écrire dans `croisements`, déjà affiché dans Histoires.
+  `SKILL.md`.
 - **[fonction] Couleurs des quatre lignées pour toute personne au centre** — quand
   on met une autre personne que celle de départ au centre de l'arbre (branches ou
   éventail), ses quatre lignées (une par grand-parent) prennent les quatre

@@ -313,6 +313,26 @@ Après chaque modification (une fiche ajoutée, un acte saisi, des avis intégr�
   vide et `image_retiree`), garder la source et son lien. Garder toutes les tables
   et les index.
 
+## Quand nos familles se croisent
+
+- `python3 outils/croisements.py` cherche où deux côtés de la famille ont pu se
+  croiser, bien avant le mariage qui les a unis : (0) un même acte d'avant 1945
+  rattaché à deux côtés ; (1) une personne d'un côté nommée (prénom + nom, âge
+  cohérent) dans un acte de l'autre côté : témoin, parrain, déclarant, voisin ;
+  (2) une même commune à moins de 30 ans d'écart. Les côtés viennent de
+  `familles` (famille.json), sinon des quatre grands-parents de la personne de
+  départ. La famille de jonction (qui descend de deux côtés), les proches (époux,
+  parents, fratrie) et les croisements déjà écrits sont écartés.
+- Le lancer en fin de séance quand des actes ont été transcrits, et quand la
+  personne le demande. Ce ne sont que des indices : vérifier chacun sur l'image
+  de l'acte (même personne : âge, métier, domicile, signature) avant de l'écrire.
+- Un croisement vérifié va dans `croisements` (page : onglet Histoires, « Quand
+  nos familles se croisent ») : `id`, `titre`, `statut` (« prouvé » si un acte le
+  dit, sinon « coïncidence » ou « piste »), `texte`, `en_bref`, `personnes`,
+  `sources`, `cotes` (liste de `famille`, `personne`, `lien` avec la personne de
+  départ). Une coïncidence de lieu se raconte avec son contexte (taille du
+  village, métiers qui se côtoient), jamais comme une rencontre prouvée.
+
 ## Biographie d'un ancêtre
 
 Quand un ancêtre a assez d'actes pour raconter sa vie, proposer de l'écrire.

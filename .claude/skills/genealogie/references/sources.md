@@ -15,6 +15,8 @@ Les modes d'emploi propres à chaque service d'archives sont dans
    enregistrement et notaires.
 5. **Courrier à la mairie ou aux archives** quand l'acte n'est pas en ligne
    (`courriers.md`).
+6. **Presse ancienne** pour un destin qui sort de l'ordinaire, ou une légende de
+   famille : §9.
 
 ## 2. Fichier Insee des décès (depuis 1970)
 
@@ -160,3 +162,33 @@ né hors de France.
 Ce tableau se complète quand une nouvelle lignée passe une frontière (et la leçon
 va dans `lecons.md`). Les modes d'emploi d'AGATHA sont dans
 `archives-par-departement.md`.
+
+## 9. Presse ancienne
+
+Les journaux racontent ce que les registres taisent : procès, crimes, faits divers,
+accidents, naufrages, incendies, faillites, décorations, élections, nécrologies.
+C'est la meilleure source pour les générations dont personne ne se souvient. Dès
+qu'un ancêtre a un destin qui sort de l'ordinaire, ou qu'une légende de famille
+circule, chercher son nom :
+
+- **Gallica** (BnF) : presse nationale et régionale, revues, *Gazette des tribunaux*
+  (procès), *Journal officiel* (décorations, naturalisations) ; recherche plein
+  texte, gratuit ;
+- la presse locale numérisée par les archives départementales et les bibliothèques
+  municipales, souvent plus détaillée pour un fait local ;
+- à l'étranger : Europeana Newspapers, BelgicaPress (Belgique), Delpher (Pays-Bas),
+  e-newspaperarchives.ch (Suisse), Chronicling America (États-Unis) ;
+- RetroNews (BnF) est payant au-delà de la consultation simple : le dire à la
+  personne, ne pas s'abonner.
+
+Comment :
+- la recherche porte sur un texte lu par une machine : essayer plusieurs graphies,
+  le nom avec la commune, le nom avec le métier ;
+- un homonyme est vite pris pour l'ancêtre : vérifier lieu, date, âge, métier et
+  conjoint avant de rattacher l'article ;
+- un article dit ce qui a été écrit, pas ce qui est prouvé (rumeurs, erreurs,
+  sensationnel). Le citer comme source (journal, date, page, lien), puis chercher
+  l'acte, et pour un procès le dossier aux archives départementales (cour d'assises,
+  tribunal correctionnel, série U) ;
+- une découverte dure (crime, condamnation, internement, abandon) : la dire d'abord
+  à la personne, qui décide si et comment elle va sur le site que la famille lit.

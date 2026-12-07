@@ -8,6 +8,13 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[méthode] Presse ancienne, et questions à la portée des souvenirs** — pour un
+  destin qui sort de l'ordinaire ou une légende de famille, Claude cherche dans la
+  presse ancienne (Gallica, presse locale numérisée, presse étrangère), vérifie les
+  homonymes, cite l'article puis cherche l'acte ; une découverte dure est dite
+  d'abord à la personne. Les questions à la famille portent d'abord sur ce dont on
+  peut encore se souvenir (jusqu'aux arrière-arrière-grands-parents de chacun).
+  `references/sources.md` §9, `references/methode.md` §9.
 - **[fonction] Les onglets longs ne passent plus sous le pied de page** — sur
   ordinateur et tablette, un onglet long (questions, démarches, histoires…) défile
   dans sa zone ; avant, sa fin glissait sous le pied de page. L'arbre et la carte ne

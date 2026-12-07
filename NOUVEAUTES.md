@@ -8,6 +8,10 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Éventail : générations en haut et sur les côtés** — les numéros de
+  génération se répètent en haut (entre le côté père et le côté mère) et sur les
+  deux côtés, dans des couloirs qui séparent les quatre familles des grands-parents.
+  Fichier : `outils/modele.html`.
 - **[méthode] Presse ancienne, et questions à la portée des souvenirs** — pour un
   destin qui sort de l'ordinaire ou une légende de famille, Claude cherche dans la
   presse ancienne (Gallica, presse locale numérisée, presse étrangère), vérifie les

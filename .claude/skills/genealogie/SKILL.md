@@ -299,6 +299,14 @@ Après chaque modification (une fiche ajoutée, un acte saisi, des avis intégr�
   l'incorporation à la démobilisation ou à la mort, un fait sourcé par étape.
   `resistance` seulement sur un dossier ou une base qui correspond (nom, date et
   lieu de naissance).
+- **Un fait de héros trouvé est inscrit tout de suite** : dès qu'un fait de guerre
+  ou de bravoure apparaît (fiche matricule, fiche « Mort pour la France », journal
+  de marche, citation, témoignage), l'ajouter à `heros` dans la même séance, avec
+  sa source, puis reconstruire la page. Ne pas se contenter de le dire dans la
+  conversation. En fin de séance, vérifier que l'onglet Héros montre chaque
+  personne citée. Pour les hommes nés entre 1840 et 1930 environ, chercher la
+  fiche matricule et la base des morts pour la France (Mémoire des hommes) avant
+  de conclure qu'il n'y a pas de héros.
 - **Personne de départ** : `depart` dans `arbre.json` ; `racine` reste la base des
   numéros Sosa et des liens de parenté.
 - **Images d'homonymes ou de familles sans lien** : retirer l'image (`fichiers`

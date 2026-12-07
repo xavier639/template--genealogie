@@ -92,6 +92,29 @@ passe du navigateur habituel ; même chose sur Mac et PC.
    message (il donne la commande exacte).
 4. Point de reprise au journal, puis le message de redémarrage.
 
+### Deuxième navigateur, facultatif : Claude dans Chrome
+
+À proposer quand une visionneuse d'archives ne s'affiche pas dans la fenêtre
+Playwright (images blanches, lecteur qui ne charge pas, site qui refuse ce
+navigateur), ou quand la personne veut avancer sur deux recherches à la fois.
+
+1. **C'est la personne qui installe** l'extension officielle « Claude » de
+   Chrome (Chrome Web Store) et s'y connecte avec son compte Claude.
+2. Dans Claude Code, la relier : commande `/chrome` (ou lancer `claude --chrome`).
+   Si la commande a changé, lire l'aide du jour (`claude --help`, `/help`).
+3. Vérifier en ouvrant une page d'archives dans un nouvel onglet du groupe de
+   Claude, puis en faisant une capture.
+
+Ce Chrome est **le navigateur habituel de la personne**, avec ses comptes et ses
+mots de passe : tu n'y ouvres que tes propres onglets, tu ne lis ni ne touches
+aux autres, tu ne remplis aucun formulaire. Captcha, connexion, licence payante :
+c'est elle, comme dans Playwright. Bon à savoir : la capture d'écran ne marche
+que sur l'onglet actif de la fenêtre ; si elle échoue, rester dans l'onglet
+sélectionné plutôt que de réessayer.
+
+Deux recherches à la fois : une dans Playwright, une dans Chrome, jamais deux
+assistants sur le même navigateur.
+
 ### Démonstration
 
 Après le redémarrage, laisser la fenêtre visible et commenter ce que tu fais, en

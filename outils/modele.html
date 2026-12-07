@@ -1058,7 +1058,7 @@ nav.onglets {
 .eventail .nf { font-weight: 700; letter-spacing: 0; }
 .eventail .seg.centre circle { fill: var(--carte); stroke: var(--tampon); stroke-width: 2.5; }
 
-/* Éventail : générations bien lisibles (bandes, encoche numérotée, panneau) et couleurs d'époque. */
+/* Éventail : générations bien lisibles (bandes, numéros, panneau) ; couleurs des quatre familles seulement. */
 .eventail .anneau { stroke: var(--encre-2); stroke-opacity: 0.35; stroke-dasharray: none; stroke-width: 1.2; }
 .eventail .bande { fill: var(--filet); fill-opacity: 0.45; pointer-events: none; }
 .eventail .num-gen circle { fill: var(--carte); stroke: var(--encre-2); stroke-width: 1.2; }
@@ -1068,15 +1068,6 @@ nav.onglets {
 .eventail .pg-nom { font-size: 13.5px; font-weight: 600; }
 .eventail .pg-n { font-size: 12px; fill: var(--encre-2) !important; font-family: var(--f-cote); }
 .eventail .pg-ans { font-size: 12px; fill: var(--encre-2) !important; }
-.eventail .pg-regle text { font-size: 10.5px; font-family: var(--f-cote); fill: var(--encre-2) !important; }
-.eventail .pg-regle rect, .eventail .pg-ep { fill: var(--epc); }
-.eventail.mode-epoque .seg:not(.piste):not(.trou):not(.centre) path { fill: var(--epc, var(--filet)) !important; fill-opacity: 1; }
-.eventail.mode-epoque .seg.estime path { fill-opacity: 0.55; }
-.eventail.mode-epoque .seg:not(.piste):not(.trou):not(.centre):hover path { fill-opacity: 0.8; }
-.eventail .pg-regle, .eventail .pg-ep { opacity: 0.35; }
-.eventail.mode-epoque .pg-regle, .eventail.mode-epoque .pg-ep { opacity: 1; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .eventail.mode-epoque .seg:not(.piste):not(.trou):not(.centre) path, :root:not([data-theme="light"]) .eventail .pg-regle rect, :root:not([data-theme="light"]) .eventail .pg-ep { fill: var(--epcd, var(--filet)) !important; } }
-:root[data-theme="dark"] .eventail.mode-epoque .seg:not(.piste):not(.trou):not(.centre) path, :root[data-theme="dark"] .eventail .pg-regle rect, :root[data-theme="dark"] .eventail .pg-ep { fill: var(--epcd, var(--filet)) !important; }
 
 /* Fiche : grand nom, sections étiquetées en petites capitales mono. */
 .fiche { border-radius: 22px; padding: 20px 22px; box-shadow: 0 24px 50px -32px var(--ombre); }
@@ -1317,11 +1308,6 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
           <div class="segment" role="group" aria-label="Affichage de l'arbre">
             <button data-mode="branches" aria-pressed="true">Branches</button>
             <button data-mode="eventail" aria-pressed="false">Éventail</button>
-          </div>
-          <div class="segment pour-eventail" role="group" aria-label="Couleurs de l'éventail">
-            <span class="lbl">Couleurs</span>
-            <button data-couleurs="familles" aria-pressed="true" title="Couleur de chaque famille ; plus elle est franche, plus je suis sûr">Familles</button>
-            <button data-couleurs="epoque" aria-pressed="false" title="Couleur de l'époque de naissance : plus c'est foncé, plus c'est ancien">Époque</button>
           </div>
           <div class="segment" role="group" aria-label="Mettre en avant les héros">
             <button data-heros="1" aria-pressed="false" title="Mettre en avant les héros de la famille : morts pour la France, combattants, blessés, cités, prisonniers, résistants, destins singuliers"><svg class="ico-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/> <path d="M11 12 5.12 2.2"/> <path d="m13 12 5.88-9.8"/> <path d="M8 7h8"/> <circle cx="12" cy="17" r="5"/> <path d="M12 18v-2h-.5"/></svg>Héros</button>
@@ -1913,16 +1899,15 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
   // Réglages d'affichage (Branches ou Éventail, nombre de générations), gardés dans ce navigateur seulement.
   // « Famille » : les descendants des parents (frères, sœurs, neveux),
   // des grands-parents (oncles, cousins) ou des arrière-grands-parents de la personne choisie.
-  var mode = "branches", limite = 0, fratrieOn = true, couleursEp = false;
+  var mode = "branches", limite = 0, fratrieOn = true;
   try {
     var regl = JSON.parse(localStorage.getItem("arbre-affichage-2") || "{}");
     if (regl.mode === "eventail") mode = "eventail";
     // Le nombre de générations n'est pas gardé : on rouvre toujours sur toutes les générations ; on réduit
     // à 4 ou 6 si on le souhaite.
     if (regl.fratrie === false) fratrieOn = false;
-    if (regl.epoque) couleursEp = true;
   } catch (e) {}
-  function garderReglages() { try { localStorage.setItem("arbre-affichage-2", JSON.stringify({ mode: mode, gen: limite, fratrie: fratrieOn, epoque: couleursEp })); } catch (e) {} }
+  function garderReglages() { try { localStorage.setItem("arbre-affichage-2", JSON.stringify({ mode: mode, gen: limite, fratrie: fratrieOn })); } catch (e) {} }
   // Branches repliées ou dépliées à la main ; « forces » ouvre le chemin jusqu'à une personne cherchée.
   var fermes = new Set(), ouverts = new Set(), forces = new Set(), fratOuv = new Set();
   // Autres unions d'un ancêtre (conjoint sans enfant commun dans l'arbre) et la descendance de ce conjoint,
@@ -2321,7 +2306,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     var segs = [];
     (function poser(id, k, g, anEnf) {
       var p = P.get(id);
-      // Année de naissance (ou de baptême) ; sinon estimée à 30 ans avant l'enfant, pour la couleur d'époque.
+      // Année de naissance (ou de baptême) ; sinon estimée à 30 ans avant l'enfant (libellé de la part).
       var an = anNum(p.naissance) || anNum(p.bapteme), est = false;
       if (!an && anEnf) { an = anEnf - 30; est = true; }
       if (g > 0) segs.push({ k: k, g: g, p: p, an: an, est: est });
@@ -2374,18 +2359,13 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     var stat = [];
     for (g = 1; g <= maxG; g++) stat[g] = { n: 0, ans: [] };
     segs.forEach(function (s) { if (s.p) { stat[s.g].n++; if (s.an && !s.est) stat[s.g].ans.push(s.an); } });
-    var tousAns = segs.filter(function (s) { return s.p && s.an; }).map(function (s) { return s.an; });
-    var anR = anNum(P.get(racine).naissance) || new Date().getFullYear();
-    EP_A1 = Math.max(anR, Math.max.apply(null, tousAns.concat([anR])));
-    EP_A0 = Math.min(EP_A1 - 120, Math.floor(Math.min.apply(null, tousAns.concat([EP_A1])) / 10) * 10);
     segs.forEach(function (s) {
       var n = Math.pow(2, s.g), t0 = angle((s.k - n) / n, false), t1 = angle((s.k - n + 1) / n, true);
-      var cls, lignes, lab, id, o = "", ep = "";
+      var cls, lignes, lab, id, o = "";
       if (s.p) {
         var v = verdictDe(s.p.id);
         cls = "seg " + s.p.branche + " " + familleArbre(s.p.id) + " " + s.p.fiabilite + (v === "valide" ? " validee" : v === "invalide" ? " contestee" : "") + (s.p.id === choisi ? " sel" : "") + (s.est ? " estime" : "");
         o = (0.08 + 0.34 * s.p.certitude / 100).toFixed(2);
-        if (s.an) ep = ";--epc:" + couleurEpoque(s.an, false) + ";--epcd:" + couleurEpoque(s.an, true);
         lignes = [{ t: prenom(s.p) }, { t: (s.p.nom || "").toUpperCase() + insignesTexte(s.p), c: "nf" }, { t: vie(s.p), c: "an" }];
         lab = nomTexte(s.p) + insignesLabel(s.p) + ", " + (vie(s.p) || "dates à trouver") + (s.p.profession ? ", " + metierCourt(s.p) : "") + ", certitude " + s.p.certitude + " %" + (aAnecdote(s.p) ? ", avec une anecdote" : "") + (v === "valide" ? ", validé" : v === "invalide" ? ", contesté" : "")
           + (s.an ? ", " + (s.est ? "né(e) vers " : "né(e) en ") + s.an + ", " + epoqueDe(s.an) : "");
@@ -2405,7 +2385,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
         lab = (s.role === "pere" ? "Père" : "Mère") + " de " + nomTexte(P.get(s.de)) + " à trouver";
         id = s.de;
       }
-      var el = '<g class="' + esc(cls) + '" data-seg="1" data-id="' + esc(id) + '" data-k="' + s.k + '" tabindex="0" role="button" aria-label="' + esc(lab) + '"' + (o ? ' style="--o:' + o + ep + '"' : "") + ">"
+      var el = '<g class="' + esc(cls) + '" data-seg="1" data-id="' + esc(id) + '" data-k="' + s.k + '" tabindex="0" role="button" aria-label="' + esc(lab) + '"' + (o ? ' style="--o:' + o + '"' : "") + ">"
         + "<title>" + esc(lab) + "</title>"
         + '<path d="' + secteur(rIn(s.g), rOut(s.g), t0, t1) + '"/>' + texte(lignes, s.g, t0, t1)
         + (s.p && aAnecdote(s.p) ? '<circle class="marque-anec" r="3.5" cx="' + (cx + (rOut(s.g) - 7) * Math.sin((t0 + t1) / 2)).toFixed(1) + '" cy="' + (cy - (rOut(s.g) - 7) * Math.cos((t0 + t1) / 2)).toFixed(1) + '"/>' : "") + "</g>";
@@ -2432,20 +2412,13 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     var KP = Math.max(1, R / 360), px = 6, py = 24, pan = "";
     pan += '<text class="pg-titre" x="' + px + '" y="' + py + '">Les générations</text>';
     py += 14;
-    // Règle des époques (sert de légende en mode « Époque »).
-    var A0 = EP_A0, A1 = EP_A1, RW = PW - 30, rx = function (a) { return px + (a - A0) / (A1 - A0) * RW; };
-    pan += '<g class="pg-regle">';
-    for (var a = A0; a < A1; a += 5) pan += '<rect x="' + rx(a).toFixed(1) + '" y="' + py + '" width="' + (RW * 5 / (A1 - A0) + 0.6).toFixed(1) + '" height="10" style="--epc:' + couleurEpoque(a + 5, false) + ";--epcd:" + couleurEpoque(a + 5, true) + '"/>';
-    [1600, 1700, 1789, 1900, 2000].filter(function (a) { return a >= A0 + 30 && a <= A1 - 30; }).concat([A0, A1]).forEach(function (a) { pan += '<text x="' + rx(a).toFixed(1) + '" y="' + (py + 22) + '" text-anchor="middle">' + a + "</text>"; });
-    pan += "</g>";
-    py += 44;
+    py += 30;
     for (g = 1; g <= maxG; g++) {
       var st = stat[g], tot = Math.pow(2, g), l = st.ans.slice().sort(function (x, y) { return x - y; });
       var plage = l.length ? (l[0] === l[l.length - 1] ? "nés en " + l[0] : "nés de " + l[0] + " à " + l[l.length - 1]) : "dates à trouver";
       var med = l.length ? l[Math.floor(l.length / 2)] : null;
       pan += '<g class="pg-ligne" transform="translate(' + px + " " + py + ')">'
         + '<g class="num-gen"><circle cx="10" cy="0" r="10"/><text x="10" y="4" text-anchor="middle">' + g + "</text></g>"
-        + (med ? '<rect class="pg-ep" x="26" y="-8" width="6" height="30" rx="2" style="--epc:' + couleurEpoque(med, false) + ";--epcd:" + couleurEpoque(med, true) + '"/>' : "")
         + '<text x="40" y="0"><tspan class="pg-nom">' + esc(nomGeneration(g)) + '</tspan><tspan class="pg-n" dx="8">' + st.n + " / " + tot + "</tspan></text>"
         + '<text class="pg-ans" x="40" y="16">' + esc(plage) + (med ? " · " + esc(epoqueDe(med)) : "") + "</text></g>";
       py += 44;
@@ -2455,7 +2428,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     LT = T + PW * KP;
     var HH = Math.max(T, PY0 + PH);
     toile.style.width = LT + "px"; toile.style.height = HH + "px";
-    toile.innerHTML = '<svg class="eventail' + (couleursEp ? " mode-epoque" : "") + '" width="' + LT + '" height="' + HH + '" viewBox="0 0 ' + LT + " " + HH + '" style="pointer-events:auto">' + h + dernier + centre + enc + pan + "</svg>";
+    toile.innerHTML = '<svg class="eventail" width="' + LT + '" height="' + HH + '" viewBox="0 0 ' + LT + " " + HH + '" style="pointer-events:auto">' + h + dernier + centre + enc + pan + "</svg>";
   }
   // Nom d'une génération vue depuis la personne au centre.
   function nomGeneration(g) {
@@ -2470,13 +2443,6 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     var t = "avant 1547";
     EPOQUES_EV.forEach(function (e) { if (a >= e[0]) t = e[1]; });
     return t;
-  }
-  // Couleur d'une année : une seule teinte (sépia), du clair (récent) au foncé (ancien) ; en sombre, l'inverse.
-  var EP_A0 = 1600, EP_A1 = 2020;
-  function couleurEpoque(a, sombre) {
-    var t = Math.max(0, Math.min(1, (EP_A1 - a) / Math.max(1, EP_A1 - EP_A0)));
-    return sombre ? "oklch(" + (25 + 25 * t).toFixed(1) + "% " + (0.02 + 0.08 * t).toFixed(3) + " 62)"
-      : "oklch(" + (96 - 34 * t).toFixed(1) + "% " + (0.02 + 0.11 * t).toFixed(3) + " 62)";
   }
 
   function dessinerArbre() {
@@ -2698,17 +2664,10 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     Array.prototype.forEach.call(document.querySelectorAll("#reglages button[data-mode]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-mode") === mode)); });
     Array.prototype.forEach.call(document.querySelectorAll("#reglages button[data-gen]"), function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-gen") === limite)); });
     Array.prototype.forEach.call(document.querySelectorAll("#reglages button[data-fratrie]"), function (b) { b.setAttribute("aria-pressed", String(fratrieOn)); });
-    Array.prototype.forEach.call(document.querySelectorAll("#reglages button[data-couleurs]"), function (b) { b.setAttribute("aria-pressed", String((b.getAttribute("data-couleurs") === "epoque") === couleursEp)); });
     cadre.setAttribute("aria-label", mode === "eventail" ? "Éventail des ancêtres" : "Arbre des ancêtres, frères, sœurs et descendants");
   }
   document.getElementById("reglages").addEventListener("click", function (e) {
-    var b = e.target.closest("button[data-couleurs]");
-    if (b) {
-      couleursEp = b.getAttribute("data-couleurs") === "epoque"; garderReglages(); majReglages();
-      var sv = toile.querySelector("svg.eventail"); if (sv) sv.classList.toggle("mode-epoque", couleursEp);
-      return;
-    }
-    b = e.target.closest("button[data-fratrie]");
+    var b = e.target.closest("button[data-fratrie]");
     if (b) { fratrieOn = !fratrieOn; garderReglages(); majReglages(); dessinerArbre(); vueDepart(true); return; }
     b = e.target.closest("button[data-mode]");
     if (b) {

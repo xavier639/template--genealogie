@@ -71,9 +71,12 @@ que soit la phrase.
    `journal.md` : le dernier point de reprise, ce qui a échoué, ce qui reste. Ne
    refais pas une recherche déjà notée négative sans raison nouvelle.
 2. **Relire les avis de la famille.** Selon ce qui existe :
-   - site en ligne : lire dans la base du site les validations (✓ / ✗), commentaires,
-     réponses aux questions, souvenirs, suivis de démarches, pièces jointes et
-     transcriptions de voix (commandes dans `references/site.md`) ;
+   - site en ligne : `python3 outils/rapatrier.py` copie la base dans
+     `travail/site/docs.json` et dit ce qui est **nouveau** depuis la dernière
+     séance ; chaque nouveauté se traite dans la séance. On y lit les validations
+     (✓ / ✗), commentaires, réponses aux questions, souvenirs, suivis de démarches,
+     pièces jointes (`outils/pieces.py`) et transcriptions de voix (détail des
+     collections dans `references/site.md`) ;
    - page hors ligne : un proche peut envoyer ses réponses par courriel
      (« Arbre : réponses de … ») ; la personne te les colle ou te les transmet ;
    - la personne elle-même, dans la conversation.

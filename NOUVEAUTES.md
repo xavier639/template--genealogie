@@ -8,6 +8,11 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[méthode] Ce qui est nouveau sur le site, en début de séance** —
+  `outils/rapatrier.py` copie la base du site dans `travail/site/docs.json` (jamais
+  envoyé sur GitHub) et affiche ce qui a été déposé ou modifié depuis la dernière
+  séance, par collection et par auteur. Plus rien ne passe inaperçu. Les brouillons
+  ne sont jamais lus. `SKILL.md` (déroulé, étape 2), `references/site.md`.
 - **[méthode] Avant d'ouvrir un registre** — avant de lire un registre page par
   page, Claude relit la fiche de l'énigme (`recherches/enigmes/`), vérifie que le
   registre n'a pas déjà été lu (`outils/explorees.py deja`), cherche d'abord dans

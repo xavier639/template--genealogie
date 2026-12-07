@@ -8,6 +8,10 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Éventail : couleurs des familles seulement** — le choix « Couleurs :
+  Familles / Époque » est retiré : l'éventail garde les couleurs des quatre familles.
+  Le panneau « Les générations » garde le nom de l'époque, sans la règle de couleurs.
+  Fichier : `outils/modele.html`.
 - **[fonction] Éventail : générations en haut et sur les côtés** — les numéros de
   génération se répètent en haut (entre le côté père et le côté mère) et sur les
   deux côtés, à la limite des quatre familles des grands-parents.

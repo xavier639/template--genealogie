@@ -9,8 +9,8 @@ ne pas le changer une fois publié.
 ## 2026-12
 
 - **[fonction] Éventail : générations en haut et sur les côtés** — les numéros de
-  génération se répètent en haut (entre le côté père et le côté mère) et sur les
-  deux côtés, dans des couloirs qui séparent les quatre familles des grands-parents.
+  génération se répètent en haut, entre le côté père et le côté mère ; sur les
+  deux côtés, des couloirs séparent les quatre familles des grands-parents.
   Fichier : `outils/modele.html`.
 - **[fonction] Héros : quelle guerre, quand, avec qui** — sous le nom de chaque
   héros (onglet Héros et encart « Ses faits » de la fiche), un bandeau donne le

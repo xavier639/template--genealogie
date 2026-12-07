@@ -2306,8 +2306,8 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     var R = rOut(maxG), M = 14, cx = R + M, cy = R + M, T = 2 * (R + M);
     // Encoche en bas (entre côté père et côté mère) pour numéroter les générations ; panneau des générations à droite.
     var GAP = 0.2, PW = 410, LT = T + PW;
-    // Couloirs en haut (côté père | côté mère) et sur les côtés (les quatre familles des grands-parents),
-    // où se répètent les numéros de génération.
+    // Couloirs en haut (côté père | côté mère, avec les numéros de génération) et sur les côtés
+    // (les quatre familles des grands-parents).
     var GT = 0.13, GH = 0.13, U = 2 * Math.PI - GAP - GT - 2 * GH;
     var angle = function (f, fin) {
       var q = Math.min(3, Math.max(0, Math.floor(f * 4 - (fin ? 1e-9 : 0))));
@@ -2418,12 +2418,11 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
       + '<text text-anchor="middle" font-size="14" transform="translate(' + cx + " " + cy + ')">'
       + '<tspan x="0" y="-12">' + esc(prenom(pr)) + '</tspan><tspan x="0" y="6" class="nf">' + esc((pr.nom || "").toUpperCase()) + "</tspan>"
       + (vie(pr) ? '<tspan x="0" y="23" class="an" font-size="11.5">' + esc(vie(pr)) + "</tspan>" : "") + "</text></g>";
-    // Numéro de chaque génération en bas, en haut et sur les deux côtés (les côtés à partir des grands-parents).
-    var enc = "", axes = [Math.PI, 0, angle(0.25, true) + GH / 2, angle(0.75, true) + GH / 2];
+    // Numéro de chaque génération en bas et en haut.
+    var enc = "", axes = [Math.PI, 0];
     for (g = 1; g <= maxG; g++) {
       var rm = (rIn(g) + rOut(g)) / 2;
-      axes.forEach(function (t, i) {
-        if (i >= 2 && g < 2) return;
+      axes.forEach(function (t) {
         var ex = cx + rm * Math.sin(t), ey = cy - rm * Math.cos(t);
         enc += '<g class="num-gen"><circle cx="' + ex.toFixed(1) + '" cy="' + ey.toFixed(1) + '" r="13"/><text x="' + ex.toFixed(1) + '" y="' + (ey + 4.5).toFixed(1) + '" text-anchor="middle">' + g + "</text></g>";
       });

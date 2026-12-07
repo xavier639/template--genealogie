@@ -8,6 +8,11 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Héros : quelle guerre, quand, avec qui** — sous le nom de chaque
+  héros (onglet Héros et encart « Ses faits » de la fiche), un bandeau donne le
+  conflit, les dates, l'unité, le lieu et, quand c'est vrai, sous les ordres de qui.
+  Il vient du champ `contexte` de chaque fait ; à défaut, le conflit est déduit de
+  l'année citée. Fichiers : `outils/modele.html`, `SKILL.md`.
 - **[méthode] Presse ancienne, et questions à la portée des souvenirs** — pour un
   destin qui sort de l'ordinaire ou une légende de famille, Claude cherche dans la
   presse ancienne (Gallica, presse locale numérisée, presse étrangère), vérifie les

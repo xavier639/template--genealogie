@@ -353,6 +353,10 @@ Après chaque modification (une fiche ajoutée, un acte saisi, des avis intégr�
   l'incorporation à la démobilisation ou à la mort, un fait sourcé par étape.
   `resistance` seulement sur un dossier ou une base qui correspond (nom, date et
   lieu de naissance).
+- **Contexte de chaque fait** : remplir `contexte` {conflit, dates, unite, lieu,
+  chef} pour qu'on voie d'un coup d'œil quelle guerre, quand et avec qui. `chef`
+  seulement si c'est vrai et utile (l'Empereur pour la Grande Armée, par exemple) ;
+  jamais un général deviné. Sans `contexte`, la page déduit le conflit de l'année.
 - **Un fait de héros trouvé est inscrit tout de suite** : dès qu'un fait de guerre
   ou de bravoure apparaît (fiche matricule, fiche « Mort pour la France », journal
   de marche, citation, témoignage), l'ajouter à `heros` dans la même séance, avec

@@ -269,6 +269,14 @@ svg path.lien-frat { stroke-dasharray: 3 3; }
 .fiche-heros .ch-h summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--tampon); }
 @media (prefers-color-scheme: dark) { .fiche-heros h3 { color: #e0c25a; } }
 [data-theme="dark"] .fiche-heros h3 { color: #e0c25a; }
+.ctx { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 14px; line-height: 1.4; }
+.fiche-heros .ctx { margin: 0 0 8px; }
+.ctx-g { font-weight: 700; font-size: 15px; color: #8a6d12; }
+.ctx-d { font-weight: 600; font-variant-numeric: tabular-nums; background: color-mix(in oklab, #c9a227 20%, transparent); border-radius: 999px; padding: 1px 9px; }
+.ctx-i { color: var(--encre-2); }
+.ctx-i b { font-weight: 600; color: var(--encre); }
+@media (prefers-color-scheme: dark) { .ctx-g { color: #e0c25a; } }
+[data-theme="dark"] .ctx-g { color: #e0c25a; }
 .carte-heros .ch-h p { margin: 6px 0 0; font-size: 14px; line-height: 1.5; }
 .carte-heros .ch-f { font-size: 13px; color: var(--encre-2); font-style: italic; margin-top: 2px; }
 .carte-heros ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; }
@@ -1744,6 +1752,35 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     (p.heros || []).forEach(function (h) { l.push(h); });
     return l;
   }
+  // Bandeau « quelle guerre, quand, avec qui » : le champ contexte
+  // de chaque fait d'abord ; à défaut, le conflit se déduit de la première année citée.
+  var CONFLITS = [[1792, 1802, "Guerres de la Révolution"], [1803, 1815, "Guerres napoléoniennes", "Napoléon Ier"],
+    [1830, 1847, "Conquête de l'Algérie"], [1854, 1856, "Guerre de Crimée", "Napoléon III"], [1859, 1859, "Campagne d'Italie", "Napoléon III"],
+    [1870, 1871, "Guerre franco-allemande"], [1914, 1919, "Première Guerre mondiale"], [1939, 1945, "Seconde Guerre mondiale"],
+    [1946, 1954, "Guerre d'Indochine"], [1955, 1962, "Guerre d'Algérie"]];
+  function contexteHeros(p) {
+    var l = herosDe(p), c = {};
+    l.forEach(function (x) { var k = x.contexte || {}; Object.keys(k).forEach(function (n) { if (!c[n] && k[n]) c[n] = k[n]; }); });
+    if (c.conflit) return c;
+    var t = l.map(function (x) { return x.texte || ""; }).join(" ");
+    if (/Grande Guerre/i.test(t)) { c.conflit = "Première Guerre mondiale"; return c; }
+    var m = t.match(/\b(1[789]\d\d)\b/), a = m ? +m[1] : 0;
+    CONFLITS.some(function (k) {
+      if (a < k[0] || a > k[1]) return false;
+      c.conflit = k[2]; if (!c.dates) c.dates = m[1]; if (!c.chef && k[3]) c.chef = k[3];
+      return true;
+    });
+    return c;
+  }
+  function contexteHtml(p) {
+    var c = contexteHeros(p), lib = { unite: "Unité", lieu: "Où", chef: "Sous les ordres de" };
+    if (!c.conflit && !c.dates) return "";
+    return '<div class="ctx">' + (c.conflit ? '<span class="ctx-g">' + esc(c.conflit) + "</span>" : "")
+      + (c.dates ? '<span class="ctx-d">' + esc(c.dates) + "</span>" : "")
+      + ["unite", "lieu", "chef"].filter(function (k) { return c[k]; }).map(function (k) {
+        return '<span class="ctx-i"><b>' + lib[k] + "</b> " + esc(c[k]) + "</span>";
+      }).join("") + "</div>";
+  }
   var herosOn = false;
   function marquerHeros() {
     toile.classList.toggle("mode-heros", herosOn);
@@ -1762,7 +1799,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     if (!l.length) return "";
     var f = p.sexe === "F" ? "e" : "";
     var cat = { mpf: "Mort" + f + " pour la France ou au combat", cite: "Cité" + f + " ou décoré" + f, blesse: "Blessé" + f + " au combat", prisonnier: "Prisonni" + (f ? "ère" : "er") + " de guerre", combattant: "Combattant" + f, resistant: "Résistant" + f, singulier: "Destin singulier" };
-    var h = '<section class="fiche-heros"><h3>' + ico("medal") + 'Ses faits</h3><ul>' + l.map(function (x) {
+    var h = '<section class="fiche-heros"><h3>' + ico("medal") + 'Ses faits</h3>' + contexteHtml(p) + '<ul>' + l.map(function (x) {
       return "<li>" + (cat[x.type] ? '<span class="fh-cat">' + esc(cat[x.type]) + "</span>" : "") + esc(x.texte) + "</li>";
     }).join("") + "</ul>";
     if ((p.parcours || []).length) h += '<details class="ch-h" open><summary>' + (p.deces && p.deces.guerre ? "Son parcours, de l'incorporation à sa mort" : "Son parcours pendant la guerre") + "</summary>"
@@ -5292,6 +5329,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
       h += '<section class="cat-heros"><h3>' + esc(c[1]) + ' <span class="nb-h">' + l.length + "</span></h3>" + l.map(function (e) {
         return '<article class="carte-heros ' + esc(e.p.branche || "") + '"><div class="ch-t"><button class="lien-p" data-id="' + esc(e.id) + '">' + esc(nomTexte(e.p)) + "</button>" + insignesHtml(e.p)
           + '<span class="ch-v">' + esc(vie(e.p) || "") + (e.piste ? " · piste" : "") + "</span></div>"
+          + contexteHtml(e.p)
           + '<div class="ch-f">' + esc(familleTexte(e.id, e.p)) + "</div>"
           + "<ul>" + herosDe(e.p).map(function (x) { return "<li>" + esc(x.texte) + "</li>"; }).join("") + "</ul>"
           + ((e.p.parcours || []).length ? '<details class="ch-h"><summary>' + (e.p.deces && e.p.deces.guerre ? "Son parcours, de l'incorporation à sa mort" : "Son parcours pendant la guerre") + "</summary>"

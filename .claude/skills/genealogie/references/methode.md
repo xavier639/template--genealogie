@@ -98,7 +98,7 @@ recherches réelles. Les exemples à noms sont inventés et signalés comme tels
   formes d'un acte à l'autre, et la forme d'aujourd'hui n'est souvent que la
   dernière retenue. Pièges fréquents (exemples inventés) : V et B confondus dans
   le Midi, où ils se prononcent pareil (Vergnes, Bergnes) ; voyelles et finales
-  muettes (Dupuy, Dupuis, Dupuits) ; noms soudés ou coupés (Delarue, De La Rue) ;
+  muettes (Dupuy, Dupuis, Dupuits) ; noms soudés ou coupés (Delaporte, De La Porte) ;
   noms étrangers francisés à l'oreille (Schmidt, Chemite). Quand une branche
   bloque, lister les formes possibles du nom à voix haute et chercher chacune dans
   les tables.

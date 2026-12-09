@@ -6,6 +6,15 @@ ancêtres directs (onglet « Patterns et statistiques de famille », carte « Pa
 d'origine »). Cette fiche dit quoi faire quand la personne demande : « Regarde si
 je pourrais demander la nationalité de ce pays ».
 
+## Prévenir de soi-même
+
+Dès qu'un ancêtre direct né hors de France entre dans l'arbre, prévenir une fois
+par pays, sans attendre la question (étape 7 de `SKILL.md`). Exemple :
+« Ton arrière-grand-mère est née en Roumanie. Certains pays accordent leur
+nationalité, et donc un passeport, aux descendants d'anciens citoyens. Veux-tu que
+je regarde les règles actuelles de la Roumanie ? » Une seule fois par pays, notée
+au journal ; si la personne dit non, ne plus en parler.
+
 ## Ce qu'on fait
 
 1. **Partir de l'arbre** : pour le pays demandé, relever les ancêtres directs nés

@@ -12,12 +12,12 @@ ne pas le changer une fois publié.
   de famille gagne une carte « Pays d'origine » : les ancêtres directs nés hors de
   France, par pays, du plus proche au plus lointain. Elle rappelle que certains
   pays accordent leur nationalité aux descendants. Fichier : `outils/modele.html`.
-- **[méthode] Nationalité par un ancêtre** — sur demande (« regarde si je pourrais
-  demander la nationalité de… »), Claude lit les règles officielles à jour du pays,
-  les compare à l'arbre et dit ce qui reste à prouver, sans trancher le droit (le
-  consulat ou un avocat confirme). Fichier :
+- **[méthode] Nationalité par un ancêtre** — Claude prévient de lui-même, une fois
+  par pays, quand un ancêtre direct né hors de France entre dans l'arbre. Sur
+  demande (« regarde si je pourrais demander la nationalité de… »), Claude lit
+  les règles officielles à jour du pays, les compare à l'arbre et dit ce qui reste
+  à prouver, sans trancher le droit (le consulat ou un avocat confirme). Fichier :
   `.claude/skills/genealogie/references/nationalite.md`.
-
 - **[fonction] Branches : lignées rangées au plus près** — dans la vue Branches,
   une lignée courte ne réserve plus de place jusqu'aux dernières générations :
   chaque branche se glisse au plus près de sa voisine, sans la chevaucher, et les

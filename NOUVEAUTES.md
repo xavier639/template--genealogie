@@ -206,3 +206,5 @@ ne pas le changer une fois publié.
   navigateur.
 
 - **09/12/2026** : Archives de la Haute-Saône et des Yvelines, deux astuces de lecture (attendre ~3 s avant de lire une image IIIF ; ouvrir un registre des Yvelines directement par sa cote).
+
+- **09/12/2026** : trois leçons de méthode, une marge peut nommer le couple de l'acte voisin (relire acte par acte à la date donnée par une source) ; modifier une fiche par son identifiant exact ; dans un tri, ne comparer que les dates de la personne elle-même.

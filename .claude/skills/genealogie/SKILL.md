@@ -461,3 +461,4 @@ Après chaque séance, ajouter dans `references/lecons.md` ce qui servira ailleu
 Le détail des cotes va dans `journal.md`. Les leçons de la famille vont
 seulement dans `lecons.md` : c'est le seul fichier de la méthode que « mets à
 jour la méthode » ne remplace jamais (les autres viennent du template).
+- **Leçons du 09/12/2026 (marges et sélection)** : (1) Une mention en marge peut porter les noms du couple de l'acte voisin : un mariage introuvable « par les marges » doit être relu acte par acte, surtout quand une source (arbre, index) donne une date précise ; on lit alors l'acte à cette date. (2) Pour modifier une fiche par script, la choisir par son identifiant exact, jamais par un morceau de nom ; relire le résultat avant de publier. (3) Dans un tri de correspondances, une date qui « colle » peut venir d'un proche (sœur née la même année, frère mort la même année) : ne regarder que les dates de la personne elle-même.

@@ -226,3 +226,31 @@ réellement utilisés en séance.
   allemand) ; calendrier julien jusqu'en 1919 (registres orthodoxes : 12 ou 13 jours
   d'écart). Certains sites refusent les connexions venues de l'étranger : penser au
   VPN (règle dans `SKILL.md`).
+
+**Dobrogea** (départements de Constanța et Tulcea) : ajouté le 09/12/2026 d'après
+les sites qui ont servi à une utilisatrice pour retrouver des ancêtres dans la
+région.
+- Province **ottomane jusqu'en 1878**, roumaine ensuite : pas d'état civil roumain
+  avant cette date ; avant, chercher les registres de chaque culte (orthodoxe,
+  musulman, catholique, lipovène…) [à vérifier].
+- Population très mêlée (Roumains, Turcs, Tatars, Bulgares, Grecs, Lipovènes,
+  Allemands…) : un même village a souvent un **nom turc ou tatar** avant le nom
+  roumain. Beaucoup de noms ont changé, en particulier par le **décret 799 du
+  17/12/1964** [à vérifier]. Retrouver d'abord tous les noms du lieu, sinon on
+  cherche dans le mauvais registre.
+- Où chercher, du plus officiel au plus local :
+  - **Archives nationales de Roumanie** (arhivelenationale.ro), service du
+    département (Constanța ou Tulcea) : registres et état civil ancien ;
+  - **paroisses** : l'archevêché de Tomis (arhiepiscopiatomisului.ro) a une page par
+    paroisse, avec souvent l'historique de l'église et du village ;
+  - **mairie de la commune** (primărie) : son site raconte souvent l'histoire du
+    village et ses anciens noms ;
+  - **dictionnaires de localités** : bibliothèque départementale de Tulcea
+    (tulcealibrary.ro), avec les noms successifs de chaque lieu ;
+  - **revues anciennes et études** : biblioteca-digitala.ro (revues numérisées, dont
+    la Revue des archives), bcucluj.ro (bibliothèque universitaire de Cluj),
+    diacronia.ro (articles de toponymie : listes d'anciens noms de lieux) ;
+  - **presse locale** : sentinela.ro et ziuaconstanta.ro ont publié les noms des
+    localités de Constanța à l'époque ottomane (vers 1880) et les changements de
+    1964.
+- Ces sites sont en roumain : traduire la page dans le navigateur.

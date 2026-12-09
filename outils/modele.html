@@ -4608,7 +4608,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     var h = '<div class="motifs-tete"><h2>Patterns et statistiques de famille</h2><p>Ce qui se répète d\'une génération à l\'autre, calculé à partir des actes de l\'arbre. Chaque motif donne le nombre de cas et les personnes concernées ; touche un nom pour ouvrir sa fiche. Sous chaque motif, une « lecture psychogénéalogique » repliée rapporte ce que certains auteurs y voient : ce sont des hypothèses, pas des faits, et avec des centaines d\'ancêtres des coïncidences arrivent forcément par hasard.</p>'
       + '<div class="segment filtre-famille" role="group" aria-label="Famille"><span class="lbl">Famille</span>' + G.map(function (g) { return '<button data-motifs-fam="' + g[0] + '" aria-pressed="' + (MOT.fam === g[0]) + '">' + esc(g[1]) + "</button>"; }).join("") + "</div>"
       + '<label class="m-opt"><input type="checkbox" data-motifs-pistes' + (MOT.pistes ? " checked" : "") + "> Compter aussi les pistes (frères, sœurs et ancêtres trouvés dans les registres, pas encore validés)</label>"
-      + '<nav class="m-sommaire" aria-label="Motifs">' + [["vie", "Durée de vie"], ["prenom", "Prénom redonné"], ["transmis", "Prénoms transmis"], ["avant", "Naissance avant 9 mois"], ["naturel", "Enfants naturels"], ["remariage", "Veuvages et remariages"], ["couches", "Mère et enfant"], ["enfants", "Enfants morts jeunes"], ["metier", "Métiers"], ["lieux", "Rester ou partir"], ["mariage", "Âge au mariage"], ["alliances", "Alliances répétées"], ["dates", "Dates qui coïncident"], ["memoires", "Mémoires de famille"]].map(function (s) { return '<a href="#motif-' + s[0] + '">' + esc(s[1]) + "</a>"; }).join("") + "</nav></div>";
+      + '<nav class="m-sommaire" aria-label="Motifs">' + [["vie", "Durée de vie"], ["prenom", "Prénom redonné"], ["transmis", "Prénoms transmis"], ["avant", "Naissance avant 9 mois"], ["naturel", "Enfants naturels"], ["remariage", "Veuvages et remariages"], ["couches", "Mère et enfant"], ["enfants", "Enfants morts jeunes"], ["metier", "Métiers"], ["lieux", "Rester ou partir"], ["pays", "Pays d'origine"], ["mariage", "Âge au mariage"], ["alliances", "Alliances répétées"], ["dates", "Dates qui coïncident"], ["memoires", "Mémoires de famille"]].map(function (s) { return '<a href="#motif-' + s[0] + '">' + esc(s[1]) + "</a>"; }).join("") + "</nav></div>";
 
     // 1. Durée de vie : par famille, hommes / femmes / ensemble ; toutes les vies et vies d'adultes (après 15 ans).
     var cellule = function (l) { var m = motMoy(l); return '<td><b>' + motAns(m) + '</b><span class="m-n">' + l.length + "</span>" + (m != null ? '<i class="m-barre" style="width:' + Math.round(m) + '%"></i>' : "") + "</td>"; };
@@ -4734,6 +4734,30 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     h += motCarte("lieux", "Rester au village ou partir", "<b>" + motPct(s1, b1) + "</b> meurent dans leur commune de naissance (sur " + b1 + ") ; <b>" + motPct(s2, b2) + "</b> naissent dans la même commune que leur parent (sur " + b2 + ").",
       "<h4>Naissances ailleurs que celle du parent</h4>" + motListe(partis, 10),
       "Les départs (exode rural, guerres, mariages) se lisent sur l'onglet Carte. La psychogénéalogie parle parfois de « répétition de l'exil » quand plusieurs générations quittent leur lieu au même âge.");
+
+    // 10 bis. Pays d'origine : ancêtres directs (numéro Sosa) nés hors de France, par pays.
+    // Le pays vient du lieu géocodé (comme l'onglet Carte). Aucune règle de nationalité ici : elles changent, Claude les vérifie à la demande.
+    var parPays = new Map(), DEPS_NOMS = {};
+    if (FOND) FOND.deps.forEach(function (d) { DEPS_NOMS[sansAccent(String(d[1]))] = 1; });
+    E.forEach(function (e) {
+      var so = SOSA_RACINE.get(e.id), lieu = e.p.naissance && e.p.naissance.lieu, g = lieu && GEO[lieu];
+      if (!so || so < 2 || !g) return;
+      var m = g[2].match(/\(([A-Za-zÀ-ÿ][^)]*)\)$/), pays = m ? m[1].replace(/^comté, /, "") : "France";
+      if (pays === "France" || DEPS_NOMS[sansAccent(pays)]) return;   // un lieu corrigé à la main avec son département en toutes lettres reste français
+      if (!parPays.has(pays)) parPays.set(pays, []);
+      parPays.get(pays).push({ e: e, gen: Math.floor(Math.log2(so)) });
+    });
+    var lPays = Array.from(parPays.entries()).map(function (x) { x[1].sort(function (a, b) { return a.gen - b.gen; }); return x; })
+      .sort(function (a, b) { return a[1][0].gen - b[1][0].gen || a[0].localeCompare(b[0]); });
+    h += motCarte("pays", "Pays d'origine", lPays.length
+        ? "Des ancêtres directs sont nés dans <b>" + lPays.length + " pays</b> hors de France : " + lPays.map(function (x) { return esc(x[0]); }).join(", ") + "."
+        : "Tous les ancêtres directs dont le lieu de naissance est connu sont nés en France, pour l'instant.",
+      lPays.map(function (x) {
+        return "<h4>" + esc(x[0]) + " (le plus proche : génération " + x[1][0].gen + ")</h4>"
+          + motListe(x[1].map(function (o) { return motLien(o.e) + ' <span class="m-q">— génération ' + o.gen + ", né" + (o.e.p.sexe === "F" ? "e" : "") + " à " + esc(o.e.p.naissance.lieu) + "</span>"; }), 6);
+      }).join("")
+      + (lPays.length ? '<p class="m-aide">Certains pays accordent leur nationalité, et donc un passeport, aux descendants d\'anciens citoyens, parfois sur plusieurs générations. Les règles changent souvent. Demande à Claude : « Regarde si je pourrais demander la nationalité de ce pays » : il lit les textes officiels à jour et te dit ce qu\'il a trouvé, avec ses sources. Seul le consulat du pays, ou un avocat, peut confirmer ton droit.</p>' : ""),
+      "", "Ancêtres directs seulement, d'après les lieux de naissance placés sur la carte.");
 
     // 11. Âge au mariage et écart d'âge.
     var am = { M: [], F: [] }, ecarts = [], ageMar = function (e, c) { var d = motDate(c); return d && e.n ? motAge(e.n, d) : null; };

@@ -57,6 +57,7 @@ au lieu de `python3`, et les chemins `~/genealogie-donnees/` deviennent
 | « ça coince », une étape bloque, une phrase n'est pas claire | aider d'abord, puis noter : `references/retours.md` |
 | « envoie mes retours » / « propose mon amélioration au template » | `references/retours.md` §3 et §4 |
 | « branche ma boîte mail » | `references/courriers.md`, partie « Boîte branchée » |
+| « regarde si je pourrais demander la nationalité de… » | `references/nationalite.md` |
 | « fais-moi un export de mon arbre (sans les vivants) » | `python3 outils/exporter_gedcom.py` (avec `--sans-vivants` si demandé) ; dire où est le fichier (`partage/`) et qu'il ne contient pas les images |
 | « installe la transcription des voix » | `outils/avance/transcrire.py` (lire sa notice : installation de Whisper hors du dossier) |
 
@@ -103,6 +104,11 @@ que soit la phrase.
    de la commune où la famille vit. Navigation : règles anti-robot ci-dessous.
 6. **Lire l'acte** sur l'image (`references/lire-un-acte.md`) et le transcrire.
 7. **Mettre à jour l'arbre**, enregistrer, dire que c'est enregistré (ci-dessous).
+   Si l'ancêtre direct qu'on vient d'ajouter est **né hors de France**, et que ce
+   pays n'a encore jamais été signalé (voir `journal.md`), prévenir une fois : ce
+   pays accorde peut-être sa nationalité ou un passeport à ses descendants, et
+   Claude peut vérifier les règles à jour sur demande (`references/nationalite.md`).
+   Le noter au journal (« pays signalé : … ») pour ne pas le redire.
 8. **Noter au journal** au fil de l'eau, et chaque registre lu dans
    `explorees.py ajouter` (sites consultés avec liens, confirmé,
    hypothèse, recherches négatives avec graphies et années, actions impossibles

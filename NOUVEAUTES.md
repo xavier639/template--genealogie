@@ -8,6 +8,12 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[méthode] Roumanie : Dobrogea** — la fiche Roumanie gagne une partie sur la
+  Dobrogea (Constanța, Tulcea), ottomane jusqu'en 1878 : villages aux noms turcs ou
+  tatars renommés (surtout en 1964), et les sites qui ont servi à une utilisatrice
+  (archives départementales, pages des paroisses de l'archevêché de Tomis, mairies,
+  dictionnaires de localités, revues numérisées, presse locale). Fichier :
+  `.claude/skills/genealogie/references/pays-etrangers.md`.
 - **[fonction] Branches : lignées rangées au plus près** — dans la vue Branches,
   une lignée courte ne réserve plus de place jusqu'aux dernières générations :
   chaque branche se glisse au plus près de sa voisine, sans la chevaucher, et les

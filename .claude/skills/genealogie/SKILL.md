@@ -57,6 +57,7 @@ au lieu de `python3`, et les chemins `~/genealogie-donnees/` deviennent
 | « ça coince », une étape bloque, une phrase n'est pas claire | aider d'abord, puis noter : `references/retours.md` |
 | « envoie mes retours » / « propose mon amélioration au template » | `references/retours.md` §3 et §4 |
 | « branche ma boîte mail » | `references/courriers.md`, partie « Boîte branchée » |
+| « regarde si je pourrais demander la nationalité de… » | `references/nationalite.md` |
 | « fais-moi un export de mon arbre (sans les vivants) » | `python3 outils/exporter_gedcom.py` (avec `--sans-vivants` si demandé) ; dire où est le fichier (`partage/`) et qu'il ne contient pas les images |
 | « installe la transcription des voix » | `outils/avance/transcrire.py` (lire sa notice : installation de Whisper hors du dossier) |
 

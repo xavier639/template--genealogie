@@ -14,7 +14,6 @@ ne pas le changer une fois publié.
   (archives départementales, pages des paroisses de l'archevêché de Tomis, mairies,
   dictionnaires de localités, revues numérisées, presse locale). Fichier :
   `.claude/skills/genealogie/references/pays-etrangers.md`.
-
 - **[fonction] Branches : lignées rangées au plus près** — dans la vue Branches,
   une lignée courte ne réserve plus de place jusqu'aux dernières générations :
   chaque branche se glisse au plus près de sa voisine, sans la chevaucher, et les

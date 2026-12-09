@@ -253,6 +253,9 @@ avant de prévoir une recherche.
   2-12) et chaque année finit par une **table annuelle** : deux raccourcis avant de
   feuilleter. Le premier registre « 1792-1802 » peut commencer par le registre
   paroissial de 1792.
+- Images IIIF : `/ark:/77977/<ark>/manifest` donne une image par vue ; une capture
+  faite juste après l'ouverture d'une image montre souvent encore la précédente :
+  attendre environ 3 secondes.
 - Registres matricules (« Soldats ») : bon second acte pour un homme né après
   1850 (date et lieu de naissance, noms des parents).
 
@@ -320,6 +323,12 @@ téléchargement direct.
   lisible.
 - Les extraits `[Extrait]` d'une commune peuvent contenir la table d'une
   commune voisine : lire l'en-tête de page.
+- Aller droit à un registre : bouton « Filtre Cote », taper la cote, Entrée. Le
+  bouton des images porte l'adresse `/_recherche-api/visionneuse-infos/…` : sa
+  réponse liste une source par vue (`medias[0].sources`, index 0 = vue 1), lisible
+  par `fetch(src + '/full/<largeur>,/0/default.jpg')` depuis la page du site.
+- Registres paroissiaux sans noms en marge ni table annuelle (fréquent avant 1786) :
+  prévoir une lecture acte par acte, une dizaine de vues par an.
 - Registres de l'an II à l'an VI : souvent par cahiers annuels séparés
   (naissances, mariages, décès), chacun avec sa table ; un nom peut être indexé sans
   particule : chercher aux deux lettres.

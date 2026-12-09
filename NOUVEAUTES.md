@@ -204,3 +204,5 @@ ne pas le changer une fois publié.
 - **[méthode] Aides au téléchargement sans faux navigateur** — `iiif.py` et
   `visualiseur.py` se présentent sous un nom honnête, jamais sous celui d'un
   navigateur.
+
+- **09/12/2026** : Archives de la Haute-Saône et des Yvelines, deux astuces de lecture (attendre ~3 s avant de lire une image IIIF ; ouvrir un registre des Yvelines directement par sa cote).

@@ -8,11 +8,11 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
-- **[fonction] Combien de personnes dans l'arbre** — dans l'en-tête, « N personnes »
-  s'ouvre d'un clic sur un petit encart : ancêtres directs de la personne de départ,
-  ses descendants s'il y en a, les frères et sœurs (les siens et ceux de chaque
-  ancêtre), le total de la lignée avec frères et sœurs, puis les liens indirects
-  (conjoints, alliances, cousins). Une barre montre la part de chacun. Les pistes à
+- **[fonction] Combien de personnes dans l'arbre** — sous le titre, un petit bloc
+  toujours visible donne les ancêtres directs de la personne de départ, ses
+  descendants s'il y en a, les frères et sœurs (les siens et ceux de chaque
+  ancêtre) et les liens indirects (conjoints, alliances, cousins), avec le total de
+  la lignée avec frères et sœurs. Une barre montre la part de chacun. Les pistes à
   vérifier ne sont pas comptées. Fichier : `outils/modele.html`.
 - **[fonction] Pays d'origine des ancêtres** — l'onglet Patterns et statistiques
   de famille gagne une carte « Pays d'origine » : les ancêtres directs nés hors de

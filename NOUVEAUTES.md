@@ -8,6 +8,11 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Chemin jusqu'à l'ancêtre cliqué** — un clic sur une case de l'arbre
+  affiche au-dessus le fil déjà donné par « Trouver dans cet arbre » : « X : ancêtre
+  de …, à n générations », avec chaque personne du chemin, cliquable, depuis la
+  personne au centre. Pour un frère ou une sœur d'un ancêtre, le fil va jusqu'à cet
+  ancêtre. Fichier : `outils/modele.html`.
 - **[fonction] Combien de personnes dans l'arbre** — sous le titre, un petit bloc
   toujours visible donne les ancêtres directs de la personne de départ, ses
   descendants s'il y en a, les frères et sœurs (les siens et ceux de chaque

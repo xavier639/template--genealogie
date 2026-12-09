@@ -2834,8 +2834,8 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     if (!ligne) { b.hidden = true; b.innerHTML = ""; return; }
     var cible = ligneChemin[ligneChemin.length - 1], n = ligneChemin.length - 1;
     var titre = !n ? nomDeId(cible) + " (au centre)"
-      : ligneFrat ? nomDeId(cible) + " : frère ou sœur de " + nomDeId(ligneChemin[n - 1]) + ", ancêtre de " + prenom(P.get(racine))
-      : nomDeId(cible) + " : ancêtre de " + prenom(P.get(racine)) + ", " + (n === 1 ? "son parent" : "à " + n + " générations");
+      : ligneFrat ? nomDeId(cible) + " : " + (sexeDe(cible) === "F" ? "sœur " : sexeDe(cible) === "M" ? "frère " : "frère ou sœur ") + (ligneChemin[n - 1] === racine ? de(prenom(P.get(racine))) : de(nomDeId(ligneChemin[n - 1])) + ", ancêtre " + de(prenom(P.get(racine))))
+      : nomDeId(cible) + " : ancêtre " + de(prenom(P.get(racine))) + ", " + (n === 1 ? "son parent" : "à " + n + " générations");
     b.innerHTML = (ligneNote ? '<span class="note">' + esc(ligneNote) + "</span>" : "") + '<span class="titre">' + esc(titre) + "</span>" + ligneChemin.map(function (y, i) {
       return (i ? '<span class="fl" aria-hidden="true">›</span>' : "") + '<button class="pas' + (y === cible ? " cible" : "") + '" data-aller="' + esc(y) + '">' + esc(nomDeId(y)) + (PR.has(y) ? " (piste)" : "") + "</button>";
     }).join("") + '<button class="fermer" data-effacer="1">Effacer</button>';
@@ -2870,9 +2870,29 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
   }
   document.getElementById("voile").addEventListener("click", fermerFiche);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") fermerFiche(); });
+  // Clic sur une case (demande de Xavier, 09/12/2026) : le fil de la recherche (« ancêtre de …, à n générations »)
+  // s'affiche aussi, de la personne au centre jusqu'à la case cliquée, sans déplacer l'arbre.
+  // Frère ou sœur d'un ancêtre : le fil va jusqu'à cet ancêtre. Ni l'un ni l'autre : pas de fil.
+  function filAuClic(id) {
+    var c = id === racine ? null : cheminVers(racine, id), frat = null, x = PR.get(id);
+    if (!c && id !== racine) {
+      if (x && x.role === "fratrie") frat = x.pour;
+      else if (P.has(id)) {
+        var q = P.get(id);
+        frat = [q.pere, q.mere].filter(connu).map(function (par) {
+          return (enfants.get(par) || []).filter(function (k) { return k !== id && (k === racine || cheminVers(racine, k)); })[0];
+        }).filter(Boolean)[0] || null;
+      }
+      if (frat) c = frat === racine ? [racine] : cheminVers(racine, frat);
+    }
+    if (!c) { effacerLigne(true); return; }
+    ligneNote = ""; ligneChemin = c.slice(); ligneFrat = !!frat; if (frat) ligneChemin.push(id);
+    ligne = new Set(ligneChemin); afficherLigne();
+  }
   function ouvrirBoite(b) {
     var id = b.getAttribute("data-id");
     if (b.getAttribute("data-plus")) { racine = id; choisir(id, true); return; }
+    filAuClic(id);
     choisir(id);
     ouvrirFiche();
   }

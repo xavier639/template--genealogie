@@ -1265,13 +1265,38 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
   body.impr-arbre #impression .colophon { font-size: 7pt; color: #666; margin: 4mm 0 0; }
   body.impr-arbre #impression .feuille .colophon { position: absolute; right: 8mm; bottom: 2.5mm; margin: 0; }
 }
+/* Encart des effectifs (09/12/2026) : le nombre de personnes de l'en-tête s'ouvre sur sa répartition. */
+.effectif { position: relative; }
+.effectif-btn { font: inherit; color: var(--encre); font-weight: 600; background: none; border: 0; padding: 0 2px; margin: 0 -2px; cursor: pointer;
+  text-decoration: underline dotted var(--encre-2); text-underline-offset: 3px; border-radius: 4px; }
+.effectif-btn::after { content: " ▾"; font-size: 0.8em; color: var(--encre-2); }
+.effectif-btn.ouvert::after { content: " ▴"; }
+.effectif-btn:hover { color: var(--tampon); text-decoration-color: currentColor; }
+/* popover : dans la couche supérieure du navigateur, il échappe à la colonne étroite de l'en-tête ; placé sous le bouton par le script. */
+.effectif-pop { position: fixed; inset: auto; margin: 0; left: 16px; top: 80px; width: min(340px, calc(100vw - 32px)); padding: 14px 16px 12px;
+  background: var(--carte); color: var(--encre); border: 1px solid var(--filet); border-radius: 14px; box-shadow: 0 12px 32px var(--ombre);
+  font-family: var(--f-texte); font-size: 13.5px; line-height: 1.4; letter-spacing: 0; }
+.effectif-pop .eff-total { font-size: 15px; margin: 0 0 10px; }
+.effectif-pop .eff-total b { font-size: 26px; font-weight: 650; letter-spacing: -0.03em; margin-right: 4px; font-variant-numeric: tabular-nums; }
+.eff-barre { display: flex; height: 8px; border-radius: 999px; overflow: hidden; gap: 2px; margin-bottom: 12px; }
+.eff-barre span { min-width: 3px; }
+.e-asc { background: var(--tampon); } .e-desc { background: var(--ok, var(--tampon)); }
+.e-fra { background: color-mix(in oklch, var(--tampon) 45%, var(--carte)); } .e-aut { background: var(--filet); }
+.effectif-pop dl { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
+.effectif-pop dt { display: flex; gap: 8px; align-items: baseline; }
+.effectif-pop dt i { flex: none; width: 10px; height: 10px; border-radius: 3px; transform: translateY(1px); }
+.effectif-pop dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.effectif-pop .cumul { color: var(--encre-2); padding-left: 18px; font-size: 12.5px; }
+.effectif-pop .cumul + dd { color: var(--encre-2); font-weight: 500; font-size: 12.5px; }
+.effectif-pop .eff-note { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--filet); color: var(--encre-2); font-size: 12px; }
+@media print { .effectif-btn::after, .effectif-pop { display: none !important; } .effectif-btn { text-decoration: none; } }
 </style>
 
 <header class="tete">
   <svg class="marque" viewBox="0 0 48 48" aria-hidden="true"><ellipse class="orbite" cx="24" cy="24" rx="20" ry="7.2" transform="rotate(58 24 24)"/><ellipse class="orbite" cx="24" cy="24" rx="20" ry="7.2" transform="rotate(-58 24 24)"/><circle class="soleil" cx="24" cy="24" r="5.4"/><circle class="astre l1" cx="13.40" cy="7.04" r="3.6"/><circle class="astre l2" cx="34.60" cy="7.04" r="3.6"/><circle class="astre l3" cx="34.60" cy="40.96" r="3.6"/><circle class="astre l4" cx="13.40" cy="40.96" r="3.6"/></svg>
   <div class="titres">
     <h1 id="titre">Arbre de famille</h1>
-    <div class="compte" id="compte"></div>
+    <div class="compte"><span class="effectif"><button type="button" class="effectif-btn" id="effectif-btn" popovertarget="effectif" hidden></button><div class="effectif-pop" id="effectif" popover role="dialog" aria-label="Répartition des personnes de l'arbre"></div></span><span id="compte"></span></div>
     <div class="etat-db" id="etat-db">Chargement de tes avis…</div>
   </div>
   <div class="recherche">
@@ -4865,11 +4890,52 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
   document.addEventListener("click", function (e) { if (!e.target.closest(".recherche")) res.hidden = true; });
 
   // ---------- Rafraîchissement ----------
+  // ---------- Effectifs de l'arbre (demande de Xavier, 09/12/2026) ----------
+  // Par rapport à la personne de départ : ses ancêtres directs, ses descendants, les frères et sœurs
+  // (les siens et ceux de chaque ancêtre), puis tout le reste (conjoints, alliances, cousins…).
+  // Les pistes à vérifier ne sont pas comptées. Calcul fait à l'ouverture seulement.
+  function effectifs(dep) {
+    var anc = calculerSosa(dep), desc = new Set(), fra = new Set();
+    anc.delete(dep);
+    (function des(id) { (enfants.get(id) || []).forEach(function (k) { if (!desc.has(k)) { desc.add(k); des(k); } }); })(dep);
+    [dep].concat(Array.from(anc.keys())).forEach(function (id) {
+      fratrie(id).forEach(function (k) { if (k !== dep && !anc.has(k) && !desc.has(k)) fra.add(k); });
+    });
+    return { anc: anc.size, desc: desc.size, fra: fra.size, aut: D.personnes.length - 1 - anc.size - desc.size - fra.size };
+  }
+  function nombre(n) { return n.toLocaleString("fr-FR"); }
+  function dessinerEffectifs() {
+    var dep = DEPART, e = effectifs(dep), qui = prenom(P.get(dep)) || "la personne de départ", tot = D.personnes.length;
+    var lignes = [["e-asc", "Ancêtres directs " + de(qui), e.anc]];
+    if (e.desc) lignes.push(["e-desc", "Descendants " + de(qui), e.desc]);
+    lignes.push(["e-fra", "Frères et sœurs (" + de(qui) + " et de ses ancêtres)", e.fra]);
+    var h = '<p class="eff-total"><b>' + nombre(tot) + "</b>personnes dans l'arbre</p>"
+      + '<div class="eff-barre" aria-hidden="true">' + lignes.concat([["e-aut", "", e.aut]]).map(function (l) { return l[2] ? '<span class="' + l[0] + '" style="flex:' + l[2] + '"></span>' : ""; }).join("") + "</div><dl>";
+    lignes.forEach(function (l) { h += "<dt><i class=\"" + l[0] + "\"></i>" + esc(l[1]) + "</dt><dd>" + nombre(l[2]) + "</dd>"; });
+    h += '<dt class="cumul">Lignée avec frères et sœurs</dt><dd>' + nombre(e.anc + e.desc + e.fra) + "</dd>"
+      + '<dt><i class="e-aut"></i>Liens indirects (conjoints, alliances, cousins…)</dt><dd>' + nombre(e.aut) + "</dd></dl>";
+    var np = PROPS.length;
+    h += '<p class="eff-note">' + esc(qui) + " compte dans le total" + (np ? " ; les " + nombre(np) + " pistes à vérifier n'y sont pas." : ".") + "</p>";
+    document.getElementById("effectif").innerHTML = h;
+  }
+  (function () {
+    var btn = document.getElementById("effectif-btn"), pop = document.getElementById("effectif");
+    if (!pop.showPopover) { pop.hidden = true; btn.addEventListener("click", function () { if (pop.hidden) dessinerEffectifs(); pop.hidden = !pop.hidden; }); return; }
+    pop.addEventListener("beforetoggle", function (e) {
+      var o = e.newState === "open"; btn.classList.toggle("ouvert", o); if (!o) return;
+      dessinerEffectifs();
+      var r = btn.getBoundingClientRect(), w = Math.min(340, innerWidth - 32);
+      pop.style.left = Math.max(16, Math.min(r.left, innerWidth - w - 16)) + "px"; pop.style.top = (r.bottom + 8) + "px";
+    });
+    addEventListener("resize", function () { if (pop.matches(":popover-open")) pop.hidePopover(); });
+  })();
+
   function majCompte() {
     var nbActes = D.sources.filter(function (s) { return s.transcription; }).length;
     var nbVal = D.personnes.filter(function (p) { return verdictDe(p.id) === "valide"; }).length;
-    if (VIDE) { document.getElementById("compte").textContent = "Aucune personne pour l'instant · mis à jour le " + dateLongue({ date: D.maj }); return; }
-    document.getElementById("compte").textContent = D.personnes.length + " personnes sur " + (profondeur(D.racine) + 1) + " générations · " + nbActes + " actes lus · "
+    if (VIDE) { document.getElementById("effectif-btn").hidden = true; document.getElementById("compte").textContent = "Aucune personne pour l'instant · mis à jour le " + dateLongue({ date: D.maj }); return; }
+    var b = document.getElementById("effectif-btn"); b.hidden = false; b.textContent = nombre(D.personnes.length) + " personnes";
+    document.getElementById("compte").textContent = " sur " + (profondeur(D.racine) + 1) + " générations · " + nbActes + " actes lus · "
       + nbVal + " validées par la famille · mis à jour le " + dateLongue({ date: D.maj });
   }
   function rafraichir() {

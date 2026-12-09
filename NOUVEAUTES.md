@@ -8,8 +8,14 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Une seule recherche** — le champ « Trouver dans cet arbre » disparaît :
+  la recherche du haut (⌘K, par nom, prénom, nom d'épouse ou lieu, pistes comprises)
+  ouvre l'arbre sur la personne, éclaire sa lignée depuis la personne au centre et
+  affiche le fil « X : ancêtre de …, à n générations ». Corrige aussi un blocage de la
+  page : après un long calcul, l'animation du zoom pouvait passer par un zoom négatif
+  et figer l'onglet. Fichier : `outils/modele.html`.
 - **[fonction] Chemin jusqu'à l'ancêtre cliqué** — un clic sur une case de l'arbre
-  affiche au-dessus le fil déjà donné par « Trouver dans cet arbre » : « X : ancêtre
+  affiche au-dessus le même fil que la recherche : « X : ancêtre
   de …, à n générations », avec chaque personne du chemin, cliquable, depuis la
   personne au centre. Pour un frère ou une sœur d'un ancêtre, le fil va jusqu'à cet
   ancêtre. Fichier : `outils/modele.html`.

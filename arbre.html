@@ -764,9 +764,8 @@ tr:last-child td { border-bottom: 0; }
 .combo-liste li span { color: var(--encre-2); font-size: 12px; }
 .combo-liste li[aria-selected="true"], .combo-liste li:hover { background: var(--fond-2, #eef2f7); }
 .combo-liste li.vide { color: var(--encre-2); cursor: default; }
-/* « Trouver dans cet arbre » : la lignée entre la personne en tête et la personne cherchée
+/* Lignée éclairée (par la recherche du haut et au clic sur une case) : la lignée entre la personne en tête et la personne cherchée
    est éclairée, le reste de l'arbre s'efface ; un bandeau la récite, chaque nom mène à sa case. */
-.combo-trouve input { border-color: var(--tampon); }
 .combo-liste li em { font-style: normal; font-size: 11px; color: var(--encre-2); border: 1px dashed var(--filet); border-radius: 6px; padding: 0 4px; margin-left: 6px; }
 .ligne-info { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 6px 0; padding: 8px 12px; border-radius: 12px; background: color-mix(in oklch, var(--tampon) 10%, var(--carte)); border: 1px solid color-mix(in oklch, var(--tampon) 35%, transparent); font-size: 13px; }
 .ligne-info[hidden] { display: none; }
@@ -1319,7 +1318,6 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
       <div class="barre-arbre">
         <div class="racines-zone"><div class="racines" id="racines"></div>
           <div class="combo" id="combo-racine"><input id="racine-cherche" type="search" placeholder="Autre personne : tape un nom…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="racine-liste" aria-autocomplete="list" aria-label="Chercher une personne à mettre au centre de l'arbre"><ul class="combo-liste" id="racine-liste" role="listbox" hidden></ul></div>
-          <div class="combo combo-trouve"><input id="trouve-cherche" type="search" placeholder="Trouver dans cet arbre…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="trouve-liste" aria-autocomplete="list" aria-label="Trouver une personne dans l'arbre affiché et éclairer sa lignée"><ul class="combo-liste" id="trouve-liste" role="listbox" hidden></ul></div>
         </div>
         <div class="reglages" id="reglages">
           <div class="segment" role="group" aria-label="Affichage de l'arbre">
@@ -2507,7 +2505,8 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
   }
   function appliquer() {
     toile.style.transform = "translate(" + cam.x.toFixed(1) + "px," + cam.y.toFixed(1) + "px) scale(" + cam.s.toFixed(4) + ")";
-    var t = 18 * cam.s; while (t < 9) t *= 2;
+    // Garde-fou : un zoom nul ou négatif ferait tourner cette boucle sans fin et figerait la page.
+    var t = 18 * cam.s; while (t > 0 && t < 9) t *= 2;
     cadre.style.backgroundSize = t.toFixed(2) + "px " + t.toFixed(2) + "px";
     cadre.style.backgroundPosition = cam.x.toFixed(1) + "px " + cam.y.toFixed(1) + "px";
     niveauZoom.textContent = (cam.s < 0.1 ? (cam.s * 100).toFixed(1).replace(".", ",") : Math.round(cam.s * 100)) + " %";
@@ -2525,7 +2524,8 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     var de = { s: cam.s, x: cam.x, y: cam.y }, t0 = performance.now();
     vise = cible;
     (function pas(t) {
-      var u = Math.min(1, (t - t0) / 260), e = 1 - Math.pow(1 - u, 3);
+      // L'heure de l'image peut précéder t0 après un long calcul : sans le Math.max, la progression devient négative.
+      var u = Math.max(0, Math.min(1, (t - t0) / 260)), e = 1 - Math.pow(1 - u, 3);
       cam = { s: de.s + (cible.s - de.s) * e, x: de.x + (cible.x - de.x) * e, y: de.y + (cible.y - de.y) * e };
       appliquer();
       if (u < 1) animId = requestAnimationFrame(pas); else vise = null;
@@ -2742,11 +2742,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     for (var y = de.get(id); y; y = de.get(y)) { fermes.delete(y); forces.add(y); }
   }
 
-  // ---------- Trouver dans cet arbre ----------
-  // Toutes les personnes et toutes les pistes, pour retrouver aussi les ancêtres encore à valider.
-  var TOUS = D.personnes.map(function (p) { return { id: p.id, prenoms: p.prenoms, nom: p.nom, naissance: p.naissance, conjoints: p.conjoints, sexe: p.sexe, nomUsage: p.nomUsage }; })
-    .concat(PROPS.map(function (x) { var pe = x.personne || {}; return { id: x.id, prenoms: pe.prenoms, nom: pe.nom || "", naissance: pe.naissance, sexe: pe.sexe, etiquette: x.role === "fratrie" ? "piste, fratrie" : "piste" }; }))
-    .sort(function (a, b) { return ((a.nom || "") + " " + (a.prenoms || "")).localeCompare((b.nom || "") + " " + (b.prenoms || ""), "fr"); });
+  // ---------- Lignée éclairée (recherche du haut, clic sur une case) ----------
   var ligne = null, ligneChemin = [], ligneFrat = false, ligneNote = "";
   // Descendant le plus éloigné (en générations) d'une personne, parmi ses descendants connus.
   function plusBasDescendant(id) {
@@ -2844,7 +2840,6 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
   function effacerLigne(sansDessin) {
     if (!ligne) return;
     ligne = null; ligneChemin = []; forces.clear(); afficherLigne();
-    var t = document.getElementById("trouve-cherche"); if (t) t.value = "";
     if (!sansDessin) dessinerArbre();
   }
   document.getElementById("ligne-info").addEventListener("click", function (e) {
@@ -2853,7 +2848,6 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     var id = a.getAttribute("data-aller"); choisi = id; dessinerArbre(); dessinerFiche(id);
     var el = toile.querySelector('[data-id="' + CSS.escape(id) + '"].ligne'); if (el) zoomerSur(el);
   });
-  combo(document.getElementById("trouve-cherche"), document.getElementById("trouve-liste"), trouverLigne, TOUS);
 
   function ouvrirFiche() {
     noterAdresse(choisi);
@@ -4897,7 +4891,8 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
   res.addEventListener("click", function (e) {
     var b = e.target.closest("button[data-id]"); if (!b) return;
     res.hidden = true; champ.value = "";
-    allerA(b.getAttribute("data-id"), true);
+    // Une seule recherche (demande de Xavier, 09/12/2026) : elle mène à la personne et éclaire sa lignée depuis le centre.
+    montrer("arbre"); trouverLigne(b.getAttribute("data-id")); ouvrirFiche();
   });
   document.addEventListener("click", function (e) { if (!e.target.closest(".recherche")) res.hidden = true; });
 

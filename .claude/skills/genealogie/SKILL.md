@@ -177,6 +177,29 @@ un seul point manque, à creuser, sans grille. Une séance sans demande précise
 commence par **« un seul point manque »** : une lecture, et la piste devient une
 personne. Les « prêtes » se relisent avant d'être promues.
 
+### Quelle branche remonter : c'est la personne qui choisit (10/12/2026, retour d'un utilisateur)
+Remonter d'abord la lignée paternelle est tentant : le nom reste le même d'une
+génération à l'autre, donc il se cherche plus vite dans les tables. Mais on y est
+vite bloqué (registres perdus, lacunes, enfant naturel), et une recherche qui s'entête
+sur le nom de famille n'avance plus. L'ordre se règle en début de séance, parmi trois modes :
+- **paternelle** : la lignée du nom (père, père du père…), puis ses épouses ;
+- **maternelle** : la mère, la mère de la mère…, puis les autres branches maternelles ;
+- **cercles** : une génération entière avant la suivante, à partir de la personne de
+  départ (les 2 parents, puis les 4 grands-parents, puis les 8…) : c'est le mode qui
+  donne le plus de générations complètes.
+
+Règles :
+- **Sans consigne, demander le mode** à la première séance, puis le noter dans le journal ; aux séances suivantes, reprendre le dernier mode noté. La personne peut en changer à tout moment, pour une séance ou pour de bon.
+- **Bloqué = on passe, on ne s'entête pas.** Quand l'ancêtre visé ne donne plus rien
+  en ligne (après la liste « Avant d'ouvrir un registre »), noter le blocage et la
+  démarche possible (mairie, archives, cercle généalogique) dans le journal, puis
+  passer à l'ancêtre suivant **dans le même mode**, sans revenir de soi-même au côté
+  paternel.
+- Un mariage trouvé sert les deux côtés : il donne les parents des deux époux. Le
+  nom de la mariée ouvre souvent une branche que la lignée du nom ne donnait pas.
+- Dans le mode choisi, commencer par les pistes « un seul point manque » de
+  `trier_pistes.py` qui en font partie.
+
 ## Règles de vérité
 
 - **Personne n'entre dans l'arbre sans une source.** Chaque fiche porte une

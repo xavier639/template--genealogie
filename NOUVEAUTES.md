@@ -18,6 +18,8 @@ ne pas le changer une fois publié.
   parenté), pas de la technique. Nouveau réglage `debut` dans `moi.json`.
   Les onglets parcourus restent ouverts (cinq à huit au plus) pour montrer le
   chemin et la difficulté de la recherche ; un seul se charge à la fois.
+  Les recherches longues ou difficiles (communes voisines, registres page à page,
+  autres sites) se montrent en priorité, annoncées en une phrase.
   « Montre-moi » repasse en mode visible.
   Fichiers : `.claude/skills/genealogie/SKILL.md`,
   `references/premiere-seance.md`.

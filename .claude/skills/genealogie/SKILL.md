@@ -330,6 +330,13 @@ meilleure, dis laquelle et pourquoi.
     registre, tourner les pages, parcourir la table, zoomer sur l'acte s'il est
     là. Sans arrêter le travail ni lui demander quoi que ce soit. Pas de
     téléchargement direct ni d'image chargée d'un coup à ce moment-là.
+  - **Les recherches longues ou difficiles** : quand l'acte ne se trouve pas du
+    premier coup (communes voisines à parcourir, registres à feuilleter page à
+    page, autres sites pour comprendre la vie d'un ancêtre), c'est le meilleur
+    moment à montrer. L'annoncer (« Je ne le trouve pas ici, je vais chercher
+    dans les communes voisines, tu peux regarder. ») et faire au moins une
+    partie de cette recherche dans la fenêtre visible, en laissant la trace des
+    onglets. Voir l'IA s'acharner comme le ferait un humain est très agréable.
   - **Laisser la trace de la recherche** : pendant ces moments, ouvrir chaque
     nouvelle piste dans un nouvel onglet et laisser ouverts ceux déjà parcourus
     (table de la commune, registre de l'année d'avant, village voisin, acte

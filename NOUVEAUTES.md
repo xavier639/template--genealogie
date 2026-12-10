@@ -12,7 +12,8 @@ ne pas le changer une fois publié.
   démonstration, Claude dit une fois que la personne n'a pas besoin de regarder.
   Il ouvre ensuite la fenêtre devant elle quand elle doit intervenir (vérification,
   connexion) et, une ou deux fois par séance au hasard d'une recherche, pour
-  montrer que ça tourne (registre feuilleté, acte trouvé), sans interrompre. « Montre-moi » repasse en mode visible.
+  montrer la recherche en train de se faire : une minute de pages qui tournent,
+  au rythme d'un humain, sans interrompre. « Montre-moi » repasse en mode visible.
   Fichier : `.claude/skills/genealogie/SKILL.md`.
 - **[fonction] Démarche sans courrier** — une recherche à faire soi-même (registres
   aux archives, contrôle d'actes) n'affiche plus un cadre vide ni un bouton

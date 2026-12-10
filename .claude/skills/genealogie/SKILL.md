@@ -321,10 +321,14 @@ meilleure, dis laquelle et pourquoi.
   - **elle doit intervenir** (vérification anti-robot, connexion, conditions à
     accepter) : le dire en une phrase, comme ci-dessus ;
   - **de temps en temps, au hasard d'une recherche** (une ou deux fois par
-    séance, à un moment imprévu), pour qu'elle voie que ça tourne : ouvrir dans
-    la fenêtre la page en cours (registre qu'on feuillette, table qu'on lit, acte
-    trouvé qu'on zoome) avec une phrase de commentaire, sans arrêter le travail
-    ni lui demander quoi que ce soit.
+    séance, à un moment imprévu), pour qu'elle voie que ça tourne. Voir les
+    pages tourner et la recherche se faire est très émotionnel : montrer le
+    geste, pas seulement le résultat. Pendant une minute environ, dans la
+    fenêtre visible et au rythme d'un humain : choisir la commune, ouvrir le
+    registre, tourner les pages, parcourir la table, zoomer sur l'acte s'il est
+    là. Une phrase de commentaire, sans arrêter le travail ni lui demander quoi
+    que ce soit. Pas de téléchargement direct ni d'image chargée d'un coup à ce
+    moment-là.
   Si elle dit « montre-moi », repasser dans la fenêtre visible.
 - **Lecture seule sur les sites tiers** (arbres en ligne, comptes de la personne) :
   ne rien modifier, ne contacter personne, ne confirmer ni rejeter aucune

@@ -171,6 +171,11 @@ fiches), `qui` (qui a le droit de la faire), `pourquoi`, `attendu`, `dest` (`nom
 `adresse` en lignes, `courriel`, `tel`, `web`, `note`), `objet`, `lettre`. La page
 affiche un bouton qui ouvre la messagerie avec la lettre remplie, « Copier le
 texte » et l'impression. Règles de rédaction et de suivi : `courriers.md`.
+Une recherche à faire soi-même (lire des registres aux archives, contrôler des
+actes) est aussi une démarche, mais **sans courrier** : `type` = `sur-place`, ni
+`dest` ni `lettre`, et `pourquoi` + `attendu` disent quoi lire, où (cote, années) et
+ce qu'on cherche. La page affiche alors « Rien à envoyer » au lieu d'un bouton
+« Copier ».
 
 Toute question ouverte dont `a_qui` est un proche (ni Claude ni la personne)
 devient une carte « Message à … ».

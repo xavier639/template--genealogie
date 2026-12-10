@@ -25,7 +25,7 @@ jamais celles des deux.
 |---|---|
 | `arbre.json` | les données : `personnes`, `propositions` (pistes), `questions`, `sources`, `demarches`, `racine`, `depart`, `certitudes` |
 | `famille.json` | réglages de la famille : `titre` ; `prenom_auteur` (prénom de qui tient l'arbre) ; `depart` (identifiant de la personne de départ) ; `raccourcis` (identifiants proposés en haut de l'arbre) ; `familles` (une à quatre : `{depart, nom, detail}`, les ancêtres de `depart` prennent la couleur de cette famille) ; `libelles_branches` (`paternelle`, `maternelle`, `conjoint` : noms des côtés, utilisés avec le champ `branche` de chaque fiche) ; `ordre_questions` (ordre des personnes à qui poser les questions) ; `familles_demarches` ; `mail_reponses` ; `copie_courriers` ; `vivants` (`inclus` / `exclus`) ; `messagerie` (`bouton` / `branchee`) |
-| `moi.json` | réglages de la personne : `prenom`, `systeme`, `email`, `dossier`, `modele_conseille_vu` |
+| `moi.json` | réglages de la personne : `prenom`, `systeme`, `email`, `dossier`, `modele_conseille_vu`, `debut` |
 | `CLAUDE.md` | règles de la maison et réponses de la première séance |
 | `journal.md` | journal des séances : ce qui est fait, ce qui a échoué, point de reprise (on ajoute, on ne réécrit jamais) |
 | `lieux.md`, `demandes-actes.md` | histoire des communes ; suivi des demandes d'actes |
@@ -309,10 +309,38 @@ meilleure, dis laquelle et pourquoi.
   dans la fenêtre ouverte ; tu le dis en une phrase, tu attends « c'est fait »,
   puis tu reprends. Exemple : « Le site des archives demande ton compte :
   connecte-toi dans la fenêtre qui est ouverte, puis dis-moi c'est fait. »
-- **Navigation à rythme humain** : un seul onglet de travail à la fois par
+- **Navigation à rythme humain** : un seul onglet qui charge à la fois par
   navigateur (Playwright, et Claude dans Chrome s'il est installé : voir
-  `references/installation.md`), une page à la fois, dans le respect des conditions des sites. Pas d'aspiration de
+  `references/installation.md`) ; les onglets déjà parcourus peuvent rester
+  ouverts (voir « Montrer les recherches difficiles »). Une page à la fois, dans le respect
+  des conditions des sites. Pas d'aspiration de
   registres entiers ni de collections : on télécharge les vues dont on a besoin.
+- **Montrer les recherches difficiles.** Après la démonstration
+  (`references/installation.md`), le reste du temps, aller vite en arrière-plan
+  (téléchargements directs, agents de lecture). Mais quand un acte ne se trouve
+  pas du premier coup (communes voisines à parcourir, registres à feuilleter page
+  à page, autres sites pour comprendre la vie d'un ancêtre) :
+  - l'annoncer en une phrase : « Je ne le trouve pas ici, je cherche dans les
+    communes voisines, tu peux regarder. » ;
+  - faire au moins une partie de cette recherche dans la fenêtre visible, au
+    rythme d'un humain : ouvrir le registre, tourner les pages, parcourir la
+    table, zoomer sur l'acte s'il est là. Voir les pages tourner et l'IA
+    s'acharner comme le ferait un humain est très émotionnel ;
+  - laisser ouverts les onglets parcourus (dix au plus, un seul qui charge,
+    fermés en fin de séance) : la personne voit le chemin et la
+    difficulté, impasses comprises ;
+  - **De temps en temps, au hasard**, même quand la recherche est facile, ouvrir
+    la fenêtre sur le travail en cours (une ou deux fois par séance, à un moment
+    imprévu, une minute environ), sans arrêter le travail ni rien demander, pour
+    qu'elle voie que ça tourne. **Le premier mois** (30 jours après `moi.json` →
+    `debut` ; s'il manque, la date de la première entrée de `journal.md`), le
+    faire plus souvent, à chaque recherche un peu longue : c'est ce qui donne
+    l'envie de revenir.
+  - le commentaire parle de l'ancêtre, pas de la technique : « Je feuillette le
+    registre de Sainte-Marie, 1872 : c'est l'année où ton arrière-grand-père
+    Louis est né. » Quand l'acte apparaît, le dire simplement (« Le voilà. Sa
+    signature est en bas. »).
+  Si elle dit « montre-moi », repasser dans la fenêtre visible.
 - **Lecture seule sur les sites tiers** (arbres en ligne, comptes de la personne) :
   ne rien modifier, ne contacter personne, ne confirmer ni rejeter aucune
   correspondance proposée, ne rien acheter, n'accepter aucune invitation, ne pas

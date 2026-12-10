@@ -320,9 +320,11 @@ meilleure, dis laquelle et pourquoi.
   seulement quand :
   - **elle doit intervenir** (vérification anti-robot, connexion, conditions à
     accepter) : le dire en une phrase, comme ci-dessus ;
-  - **une fois par séance environ**, pour qu'elle voie que ça tourne : un acte
-    trouvé qu'on ouvre et qu'on zoome, ou quelques pages d'un registre ancien,
-    en une ou deux phrases de commentaire.
+  - **de temps en temps, au hasard d'une recherche** (une ou deux fois par
+    séance, à un moment imprévu), pour qu'elle voie que ça tourne : ouvrir dans
+    la fenêtre la page en cours (registre qu'on feuillette, table qu'on lit, acte
+    trouvé qu'on zoome) avec une phrase de commentaire, sans arrêter le travail
+    ni lui demander quoi que ce soit.
   Si elle dit « montre-moi », repasser dans la fenêtre visible.
 - **Lecture seule sur les sites tiers** (arbres en ligne, comptes de la personne) :
   ne rien modifier, ne contacter personne, ne confirmer ni rejeter aucune

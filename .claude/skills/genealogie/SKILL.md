@@ -309,9 +309,11 @@ meilleure, dis laquelle et pourquoi.
   dans la fenêtre ouverte ; tu le dis en une phrase, tu attends « c'est fait »,
   puis tu reprends. Exemple : « Le site des archives demande ton compte :
   connecte-toi dans la fenêtre qui est ouverte, puis dis-moi c'est fait. »
-- **Navigation à rythme humain** : un seul onglet de travail à la fois par
+- **Navigation à rythme humain** : un seul onglet qui charge à la fois par
   navigateur (Playwright, et Claude dans Chrome s'il est installé : voir
-  `references/installation.md`), une page à la fois, dans le respect des conditions des sites. Pas d'aspiration de
+  `references/installation.md`) ; les onglets déjà parcourus peuvent rester
+  ouverts (voir « Montrer la recherche »). Une page à la fois, dans le respect
+  des conditions des sites. Pas d'aspiration de
   registres entiers ni de collections : on télécharge les vues dont on a besoin.
 - **Montrer la recherche, sans la faire regarder.** Après la démonstration
   (`references/installation.md`), dire une fois : « Tu n'as pas besoin de
@@ -328,6 +330,13 @@ meilleure, dis laquelle et pourquoi.
     registre, tourner les pages, parcourir la table, zoomer sur l'acte s'il est
     là. Sans arrêter le travail ni lui demander quoi que ce soit. Pas de
     téléchargement direct ni d'image chargée d'un coup à ce moment-là.
+  - **Laisser la trace de la recherche** : pendant ces moments, ouvrir chaque
+    nouvelle piste dans un nouvel onglet et laisser ouverts ceux déjà parcourus
+    (table de la commune, registre de l'année d'avant, village voisin, acte
+    trouvé), cinq à huit au plus. La personne voit le chemin et la difficulté,
+    impasses comprises ; le dire en une phrase (« Pas dans ce registre, je
+    regarde le village voisin. »). Un seul onglet se charge à la fois : les
+    autres restent ouverts, immobiles. Les fermer en fin de séance.
   - **Le premier mois** (30 jours après `moi.json` → `debut` ; s'il manque, la
     date de la première entrée de `journal.md`) : le faire plus souvent, à
     chaque recherche un peu longue, pour donner l'envie de revenir. Ensuite, une

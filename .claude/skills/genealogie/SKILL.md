@@ -326,9 +326,13 @@ meilleure, dis laquelle et pourquoi.
     rythme d'un humain : ouvrir le registre, tourner les pages, parcourir la
     table, zoomer sur l'acte s'il est là. Voir les pages tourner et l'IA
     s'acharner comme le ferait un humain est très émotionnel ;
-  - laisser ouverts les onglets parcourus (dix au plus, un seul qui charge,
+  - laisser ouverts les onglets parcourus (sept au plus ; pas de limite pour les
+    onglets où la personne doit agir : connexion, vérification ; un seul qui charge,
     fermés en fin de séance) : la personne voit le chemin et la
-    difficulté, impasses comprises ;
+    difficulté, impasses comprises. Ces sept onglets servent seulement à
+    montrer le travail en cours et à donner envie de revenir le voir : ils ne
+    limitent pas la recherche. Consulter autant de pages qu'il faut ; au-delà de
+    sept, refermer les plus anciens ;
   - **De temps en temps, au hasard**, même quand la recherche est facile, ouvrir
     la fenêtre sur le travail en cours (une ou deux fois par séance, à un moment
     imprévu, une minute environ), sans arrêter le travail ni rien demander, pour

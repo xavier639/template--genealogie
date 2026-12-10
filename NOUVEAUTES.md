@@ -8,6 +8,12 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Démarche sans courrier** — une recherche à faire soi-même (registres
+  aux archives, contrôle d'actes) n'affiche plus un cadre vide ni un bouton
+  « Copier » qui copiait « undefined » : la carte dit « Rien à envoyer ». Le skill
+  précise comment écrire ces démarches (`type` = `sur-place`). Signalé par un
+  utilisateur. Fichiers : `outils/modele.html`,
+  `.claude/skills/genealogie/references/site.md`.
 - **[méthode] Par quoi commencer : demander, puis guider ou proposer** — Claude
   demande d'abord ce que la personne veut remonter ou prouver en priorité (lignée
   paternelle, maternelle, cercles, ou une personne ou question précise), puis si elle

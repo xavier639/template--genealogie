@@ -3408,7 +3408,8 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
   }
   function lettrePour(d) {
     var p = MOI_FICHE && P.get(MOI_FICHE), nom = p ? (p.prenoms || "").split(" ")[0] + " " + (p.nom || "") : "";
-    return nom ? d.lettre.replace("[Ton prénom et ton nom]", nom) : d.lettre;
+    var l = d.lettre || "";
+    return nom ? l.replace("[Ton prénom et ton nom]", nom) : l;
   }
   // Le lien « mailto: » n'ouvre rien quand aucun logiciel de courrier n'est réglé sur l'appareil : on ouvre donc
   // la page « nouveau message » du fournisseur, deviné d'après l'adresse de la personne connectée.
@@ -3429,23 +3430,28 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
   function carteDemarche(d) {
     var e = etatDemarche(d.id), dest = d.dest || {}, l = suivis(d.id), moi = l.filter(function (s) { return s.moi; })[0], m = moi ? moi.d : {};
     var h = '<details class="recit demarche" data-dem="' + esc(d.id) + '"><summary><b>' + esc(d.titre) + '</b> <span class="etiquettes"><span class="dem-etat ' + e.code + '">' + esc(e.texte) + "</span></span></summary>";
-    h += "<p>" + esc(d.pourquoi) + "</p>";
+    if (d.pourquoi) h += "<p>" + esc(d.pourquoi) + "</p>";
     if (d.attendu) h += "<p><b>Ce qu'on en attend :</b> " + esc(d.attendu) + "</p>";
     h += "<p><b>Qui peut le faire :</b> " + esc(d.qui || "Tout le monde.") + "</p>";
     var liens = (d.personnes || []).map(lienSeul).filter(Boolean);
     if (liens.length) h += "<p><b>Pour :</b> " + liens.join(", ") + "</p>";
-    if (!d.message) {
+    // Une démarche peut n'avoir ni destinataire ni courrier (recherche à faire soi-même aux archives) :
+    // dans ce cas, pas de cadre vide ni de bouton « Copier » qui copierait un texte vide.
+    var aLettre = !!(d.lettre && String(d.lettre).trim()), aDest = !!(dest.nom || (dest.adresse || []).length || dest.courriel || dest.tel || dest.web || dest.note);
+    if (!d.message && aDest) {
       h += '<div class="dem-dest"><b>' + esc(dest.nom || "") + "</b>" + (dest.adresse || []).map(function (x) { return "<br>" + esc(x); }).join("");
       if (dest.courriel) h += "<br>Courriel : " + esc(dest.courriel);
       if (dest.tel) h += '<br>Téléphone : <a href="tel:' + esc(dest.tel.replace(/\s/g, "")) + '">' + esc(dest.tel) + "</a>";
       if (dest.web) h += '<br><a href="' + esc(dest.web) + '" target="_blank" rel="noopener">Site ou formulaire en ligne ↗</a>';
       if (dest.note) h += '<br><span class="info">' + esc(dest.note) + "</span>";
       h += "</div>";
-      if (d.objet) h += "<p><b>Objet :</b> " + esc(d.objet) + "</p>";
     }
-    h += '<pre class="lettre">' + esc(lettrePour(d)) + "</pre>";
-    h += '<div class="boutons"><button type="button" class="bouton" data-dem-copier="' + esc(d.id) + '">Copier le ' + (d.message ? "message" : "courrier") + "</button>"
-      + (dest.courriel ? boutonsCourriel(dest.courriel, d.objet || d.titre, lettrePour(d)) : "") + "</div>";
+    if (aLettre) {
+      if (!d.message && d.objet) h += "<p><b>Objet :</b> " + esc(d.objet) + "</p>";
+      h += '<pre class="lettre">' + esc(lettrePour(d)) + "</pre>";
+      h += '<div class="boutons"><button type="button" class="bouton" data-dem-copier="' + esc(d.id) + '">Copier le ' + (d.message ? "message" : "courrier") + "</button>"
+        + (dest.courriel ? boutonsCourriel(dest.courriel, d.objet || d.titre, lettrePour(d)) : "") + "</div>";
+    } else if (!d.message) h += '<p class="info">Rien à envoyer : c\'est une recherche à faire soi-même (aux archives ou en ligne).</p>';
     // Ce que les autres ont fait, avec leurs réponses.
     l.filter(function (s) { return !s.moi; }).forEach(function (s) {
       h += '<div class="dem-suivi"><b>' + esc(auteurSuivi(s)) + "</b> : " + esc({ prevu: "s'en occupe", envoye: "a envoyé" + (s.d.date_envoi ? " le " + dateIso(s.d.date_envoi) : ""), repondu: "a reçu une réponse" }[s.d.etat] || "")

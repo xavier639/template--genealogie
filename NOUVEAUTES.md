@@ -8,12 +8,12 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
-- **[méthode] Montrer la recherche : la personne choisit** — au début de chaque
-  recherche, Claude demande si la personne veut regarder (registres qui défilent
-  dans la fenêtre) ou s'il va plus vite en arrière-plan. Même en arrière-plan,
-  chaque acte trouvé s'ouvre dans la fenêtre et se lit ; « montre-moi » repasse
-  en mode visible à tout moment ; une fois par séance au plus, Claude propose de
-  montrer un passage remarquable. Fichier : `.claude/skills/genealogie/SKILL.md`.
+- **[méthode] Montrer la recherche, sans la faire regarder** — après la
+  démonstration, Claude dit une fois que la personne n'a pas besoin de regarder.
+  Il ouvre ensuite la fenêtre devant elle quand elle doit intervenir (vérification,
+  connexion) et environ une fois par séance pour montrer que ça tourne (un acte
+  trouvé, un registre ancien). « Montre-moi » repasse en mode visible.
+  Fichier : `.claude/skills/genealogie/SKILL.md`.
 - **[fonction] Démarche sans courrier** — une recherche à faire soi-même (registres
   aux archives, contrôle d'actes) n'affiche plus un cadre vide ni un bouton
   « Copier » qui copiait « undefined » : la carte dit « Rien à envoyer ». Le skill

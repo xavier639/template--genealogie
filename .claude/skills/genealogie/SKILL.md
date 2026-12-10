@@ -313,22 +313,17 @@ meilleure, dis laquelle et pourquoi.
   navigateur (Playwright, et Claude dans Chrome s'il est installé : voir
   `references/installation.md`), une page à la fois, dans le respect des conditions des sites. Pas d'aspiration de
   registres entiers ni de collections : on télécharge les vues dont on a besoin.
-- **Montrer la recherche : la personne choisit.** Au début de chaque recherche,
-  demander en une phrase : « Tu veux regarder pendant que je cherche (plus lent,
-  tu vois les registres défiler), ou je vais plus vite en arrière-plan et je te
-  montre les actes trouvés ? » Puis :
-  - **Elle regarde** : naviguer dans la fenêtre visible comme un humain (ouvrir
-    le registre, tourner les pages, zoomer) en commentant en phrases courtes.
-  - **En arrière-plan** : téléchargements directs et agents de lecture permis ;
-    mais **chaque acte trouvé s'ouvre dans la fenêtre**, zoomé, et se lit à
-    voix haute, à l'écrit. C'est le moment que la personne veut voir.
-  - **« Montre-moi »**, à tout moment : repasser dans la fenêtre visible.
-  - **Le dire quand on bascule** : « Ce site m'oblige à passer par la fenêtre,
-    tu peux regarder. »
-  - **De temps en temps, même en arrière-plan**, proposer de montrer un passage
-    remarquable (un registre très ancien, une belle écriture, une signature
-    d'ancêtre) : « Tu veux voir ce registre de 1740 ? » Une fois par séance au
-    plus, sans insister si elle refuse.
+- **Montrer la recherche, sans la faire regarder.** Après la démonstration
+  (`references/installation.md`), dire une fois : « Tu n'as pas besoin de
+  regarder : je travaille en arrière-plan, et je t'appelle quand il faut ton aide
+  ou qu'il y a quelque chose à voir. » Ensuite, la fenêtre s'ouvre devant elle
+  seulement quand :
+  - **elle doit intervenir** (vérification anti-robot, connexion, conditions à
+    accepter) : le dire en une phrase, comme ci-dessus ;
+  - **une fois par séance environ**, pour qu'elle voie que ça tourne : un acte
+    trouvé qu'on ouvre et qu'on zoome, ou quelques pages d'un registre ancien,
+    en une ou deux phrases de commentaire.
+  Si elle dit « montre-moi », repasser dans la fenêtre visible.
 - **Lecture seule sur les sites tiers** (arbres en ligne, comptes de la personne) :
   ne rien modifier, ne contacter personne, ne confirmer ni rejeter aucune
   correspondance proposée, ne rien acheter, n'accepter aucune invitation, ne pas

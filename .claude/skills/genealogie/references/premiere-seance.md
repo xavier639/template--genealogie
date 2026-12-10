@@ -44,10 +44,11 @@ avec ce que tu sais déjà. »
 Écrire les réponses dans `moi.json` :
 
 ```json
-{"prenom": "…", "systeme": "mac", "email": "…", "dossier": "ordinateur", "modele_conseille_vu": "AAAA-MM-JJ"}
+{"prenom": "…", "systeme": "mac", "email": "…", "dossier": "ordinateur", "modele_conseille_vu": "AAAA-MM-JJ", "debut": "AAAA-MM-JJ"}
 ```
 
-(`systeme` : `mac` ou `windows` ; `dossier` : `ordinateur`, `disque` ou `drive`.)
+(`systeme` : `mac` ou `windows` ; `dossier` : `ordinateur`, `disque` ou `drive` ;
+`debut` : date du jour de la première séance, sert au rythme du premier mois.)
 Les recopier en quelques lignes dans `CLAUDE.md`, section « La personne », pour ne
 pas les redemander. Mettre aussi l'adresse dans `famille.json` → `mail_reponses`
 si le champ est vide.

@@ -13,8 +13,12 @@ ne pas le changer une fois publié.
   Il ouvre ensuite la fenêtre devant elle quand elle doit intervenir (vérification,
   connexion) et, une ou deux fois par séance au hasard d'une recherche, pour
   montrer la recherche en train de se faire : une minute de pages qui tournent,
-  au rythme d'un humain, sans interrompre. « Montre-moi » repasse en mode visible.
-  Fichier : `.claude/skills/genealogie/SKILL.md`.
+  au rythme d'un humain, sans interrompre. Le premier mois, plus souvent, pour
+  donner l'envie de revenir. Le commentaire parle de l'ancêtre (prénom, lien de
+  parenté), pas de la technique. Nouveau réglage `debut` dans `moi.json`.
+  « Montre-moi » repasse en mode visible.
+  Fichiers : `.claude/skills/genealogie/SKILL.md`,
+  `references/premiere-seance.md`.
 - **[fonction] Démarche sans courrier** — une recherche à faire soi-même (registres
   aux archives, contrôle d'actes) n'affiche plus un cadre vide ni un bouton
   « Copier » qui copiait « undefined » : la carte dit « Rien à envoyer ». Le skill

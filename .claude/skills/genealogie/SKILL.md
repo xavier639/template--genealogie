@@ -25,7 +25,7 @@ jamais celles des deux.
 |---|---|
 | `arbre.json` | les données : `personnes`, `propositions` (pistes), `questions`, `sources`, `demarches`, `racine`, `depart`, `certitudes` |
 | `famille.json` | réglages de la famille : `titre` ; `prenom_auteur` (prénom de qui tient l'arbre) ; `depart` (identifiant de la personne de départ) ; `raccourcis` (identifiants proposés en haut de l'arbre) ; `familles` (une à quatre : `{depart, nom, detail}`, les ancêtres de `depart` prennent la couleur de cette famille) ; `libelles_branches` (`paternelle`, `maternelle`, `conjoint` : noms des côtés, utilisés avec le champ `branche` de chaque fiche) ; `ordre_questions` (ordre des personnes à qui poser les questions) ; `familles_demarches` ; `mail_reponses` ; `copie_courriers` ; `vivants` (`inclus` / `exclus`) ; `messagerie` (`bouton` / `branchee`) |
-| `moi.json` | réglages de la personne : `prenom`, `systeme`, `email`, `dossier`, `modele_conseille_vu` |
+| `moi.json` | réglages de la personne : `prenom`, `systeme`, `email`, `dossier`, `modele_conseille_vu`, `debut` |
 | `CLAUDE.md` | règles de la maison et réponses de la première séance |
 | `journal.md` | journal des séances : ce qui est fait, ce qui a échoué, point de reprise (on ajoute, on ne réécrit jamais) |
 | `lieux.md`, `demandes-actes.md` | histoire des communes ; suivi des demandes d'actes |
@@ -326,9 +326,17 @@ meilleure, dis laquelle et pourquoi.
     geste, pas seulement le résultat. Pendant une minute environ, dans la
     fenêtre visible et au rythme d'un humain : choisir la commune, ouvrir le
     registre, tourner les pages, parcourir la table, zoomer sur l'acte s'il est
-    là. Une phrase de commentaire, sans arrêter le travail ni lui demander quoi
-    que ce soit. Pas de téléchargement direct ni d'image chargée d'un coup à ce
-    moment-là.
+    là. Sans arrêter le travail ni lui demander quoi que ce soit. Pas de
+    téléchargement direct ni d'image chargée d'un coup à ce moment-là.
+  - **Le premier mois** (30 jours après `moi.json` → `debut` ; s'il manque, la
+    date de la première entrée de `journal.md`) : le faire plus souvent, à
+    chaque recherche un peu longue, pour donner l'envie de revenir. Ensuite, une
+    ou deux fois par séance.
+  - **Le commentaire porte l'émotion**, pas la technique : dire à qui appartient
+    ce registre et ce qu'on y cherche, avec le prénom et le lien de parenté.
+    Exemple : « Je feuillette le registre de Sainte-Marie, 1872 : c'est l'année
+    où ton arrière-grand-père Louis est né. » Quand l'acte apparaît, le dire
+    simplement (« Le voilà. Sa signature est en bas. »), sans en rajouter.
   Si elle dit « montre-moi », repasser dans la fenêtre visible.
 - **Lecture seule sur les sites tiers** (arbres en ligne, comptes de la personne) :
   ne rien modifier, ne contacter personne, ne confirmer ni rejeter aucune

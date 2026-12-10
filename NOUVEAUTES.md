@@ -8,12 +8,14 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
-- **[méthode] Quelle branche remonter : la personne choisit** — trois modes :
-  paternelle (la lignée du nom), maternelle, ou cercles (une génération entière avant
-  la suivante). Sans consigne, Claude demande le mode à la première séance et le
-  reprend ensuite. Quand un ancêtre bloque, il note la démarche possible et passe au
-  suivant dans le même mode, au lieu de s'entêter sur le côté paternel. Proposé par un
-  utilisateur. Fichier : `.claude/skills/genealogie/SKILL.md`.
+- **[méthode] Par quoi commencer : demander, puis guider ou proposer** — Claude
+  demande d'abord ce que la personne veut remonter ou prouver en priorité (lignée
+  paternelle, maternelle, cercles, ou une personne ou question précise), puis si elle
+  le guide ou s'il propose. S'il propose, il donne trois recherches au plus, classées
+  selon les chances d'avoir un résultat dans la séance, chacune avec sa raison. Quand
+  un ancêtre bloque, il note la démarche possible et passe à la suite dans la même
+  priorité, au lieu de s'entêter sur le côté paternel. Proposé par un utilisateur.
+  Fichier : `.claude/skills/genealogie/SKILL.md`.
 - **[fonction] Une seule recherche** — le champ « Trouver dans cet arbre » disparaît :
   la recherche du haut (⌘K, par nom, prénom, nom d'épouse ou lieu, pistes comprises)
   ouvre l'arbre sur la personne, éclaire sa lignée depuis la personne au centre et

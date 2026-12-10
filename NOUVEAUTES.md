@@ -8,21 +8,15 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
-- **[méthode] Montrer la recherche, sans la faire regarder** — après la
-  démonstration, Claude dit une fois que la personne n'a pas besoin de regarder.
-  Il ouvre ensuite la fenêtre devant elle quand elle doit intervenir (vérification,
-  connexion) et, une ou deux fois par séance au hasard d'une recherche, pour
-  montrer la recherche en train de se faire : une minute de pages qui tournent,
-  au rythme d'un humain, sans interrompre. Le premier mois, plus souvent, pour
-  donner l'envie de revenir. Le commentaire parle de l'ancêtre (prénom, lien de
-  parenté), pas de la technique. Nouveau réglage `debut` dans `moi.json`.
-  Les onglets parcourus restent ouverts (cinq à huit au plus) pour montrer le
-  chemin et la difficulté de la recherche ; un seul se charge à la fois.
-  Les recherches longues ou difficiles (communes voisines, registres page à page,
-  autres sites) se montrent en priorité, annoncées en une phrase.
-  « Montre-moi » repasse en mode visible.
-  Fichiers : `.claude/skills/genealogie/SKILL.md`,
-  `references/premiere-seance.md`.
+- **[méthode] Montrer les recherches difficiles** — à la fin de la démonstration,
+  Claude explique qu'il travaille surtout en arrière-plan et qu'on le verra
+  chercher quand c'est difficile ou qu'il faut une aide. Ensuite, quand un acte
+  ne se trouve pas du premier coup (communes voisines, registres page à page,
+  autres sites), il l'annonce et fait au moins une partie de la recherche dans
+  la fenêtre visible, au rythme d'un humain, en laissant ouverts les onglets
+  parcourus (cinq à huit au plus). Le commentaire parle de l'ancêtre, pas de la
+  technique. « Montre-moi » repasse en mode visible. Fichiers :
+  `.claude/skills/genealogie/SKILL.md`, `references/installation.md`.
 - **[fonction] Démarche sans courrier** — une recherche à faire soi-même (registres
   aux archives, contrôle d'actes) n'affiche plus un cadre vide ni un bouton
   « Copier » qui copiait « undefined » : la carte dit « Rien à envoyer ». Le skill

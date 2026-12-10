@@ -25,7 +25,7 @@ jamais celles des deux.
 |---|---|
 | `arbre.json` | les données : `personnes`, `propositions` (pistes), `questions`, `sources`, `demarches`, `racine`, `depart`, `certitudes` |
 | `famille.json` | réglages de la famille : `titre` ; `prenom_auteur` (prénom de qui tient l'arbre) ; `depart` (identifiant de la personne de départ) ; `raccourcis` (identifiants proposés en haut de l'arbre) ; `familles` (une à quatre : `{depart, nom, detail}`, les ancêtres de `depart` prennent la couleur de cette famille) ; `libelles_branches` (`paternelle`, `maternelle`, `conjoint` : noms des côtés, utilisés avec le champ `branche` de chaque fiche) ; `ordre_questions` (ordre des personnes à qui poser les questions) ; `familles_demarches` ; `mail_reponses` ; `copie_courriers` ; `vivants` (`inclus` / `exclus`) ; `messagerie` (`bouton` / `branchee`) |
-| `moi.json` | réglages de la personne : `prenom`, `systeme`, `email`, `dossier`, `modele_conseille_vu`, `debut` |
+| `moi.json` | réglages de la personne : `prenom`, `systeme`, `email`, `dossier`, `modele_conseille_vu` |
 | `CLAUDE.md` | règles de la maison et réponses de la première séance |
 | `journal.md` | journal des séances : ce qui est fait, ce qui a échoué, point de reprise (on ajoute, on ne réécrit jamais) |
 | `lieux.md`, `demandes-actes.md` | histoire des communes ; suivi des demandes d'actes |
@@ -312,47 +312,27 @@ meilleure, dis laquelle et pourquoi.
 - **Navigation à rythme humain** : un seul onglet qui charge à la fois par
   navigateur (Playwright, et Claude dans Chrome s'il est installé : voir
   `references/installation.md`) ; les onglets déjà parcourus peuvent rester
-  ouverts (voir « Montrer la recherche »). Une page à la fois, dans le respect
+  ouverts (voir « Montrer les recherches difficiles »). Une page à la fois, dans le respect
   des conditions des sites. Pas d'aspiration de
   registres entiers ni de collections : on télécharge les vues dont on a besoin.
-- **Montrer la recherche, sans la faire regarder.** Après la démonstration
-  (`references/installation.md`), dire une fois : « Tu n'as pas besoin de
-  regarder : je travaille en arrière-plan, et je t'appelle quand il faut ton aide
-  ou qu'il y a quelque chose à voir. » Ensuite, la fenêtre s'ouvre devant elle
-  seulement quand :
-  - **elle doit intervenir** (vérification anti-robot, connexion, conditions à
-    accepter) : le dire en une phrase, comme ci-dessus ;
-  - **de temps en temps, au hasard d'une recherche** (une ou deux fois par
-    séance, à un moment imprévu), pour qu'elle voie que ça tourne. Voir les
-    pages tourner et la recherche se faire est très émotionnel : montrer le
-    geste, pas seulement le résultat. Pendant une minute environ, dans la
-    fenêtre visible et au rythme d'un humain : choisir la commune, ouvrir le
-    registre, tourner les pages, parcourir la table, zoomer sur l'acte s'il est
-    là. Sans arrêter le travail ni lui demander quoi que ce soit. Pas de
-    téléchargement direct ni d'image chargée d'un coup à ce moment-là.
-  - **Les recherches longues ou difficiles** : quand l'acte ne se trouve pas du
-    premier coup (communes voisines à parcourir, registres à feuilleter page à
-    page, autres sites pour comprendre la vie d'un ancêtre), c'est le meilleur
-    moment à montrer. L'annoncer (« Je ne le trouve pas ici, je vais chercher
-    dans les communes voisines, tu peux regarder. ») et faire au moins une
-    partie de cette recherche dans la fenêtre visible, en laissant la trace des
-    onglets. Voir l'IA s'acharner comme le ferait un humain est très agréable.
-  - **Laisser la trace de la recherche** : pendant ces moments, ouvrir chaque
-    nouvelle piste dans un nouvel onglet et laisser ouverts ceux déjà parcourus
-    (table de la commune, registre de l'année d'avant, village voisin, acte
-    trouvé), cinq à huit au plus. La personne voit le chemin et la difficulté,
-    impasses comprises ; le dire en une phrase (« Pas dans ce registre, je
-    regarde le village voisin. »). Un seul onglet se charge à la fois : les
-    autres restent ouverts, immobiles. Les fermer en fin de séance.
-  - **Le premier mois** (30 jours après `moi.json` → `debut` ; s'il manque, la
-    date de la première entrée de `journal.md`) : le faire plus souvent, à
-    chaque recherche un peu longue, pour donner l'envie de revenir. Ensuite, une
-    ou deux fois par séance.
-  - **Le commentaire porte l'émotion**, pas la technique : dire à qui appartient
-    ce registre et ce qu'on y cherche, avec le prénom et le lien de parenté.
-    Exemple : « Je feuillette le registre de Sainte-Marie, 1872 : c'est l'année
-    où ton arrière-grand-père Louis est né. » Quand l'acte apparaît, le dire
-    simplement (« Le voilà. Sa signature est en bas. »), sans en rajouter.
+- **Montrer les recherches difficiles.** Après la démonstration
+  (`references/installation.md`), le reste du temps, aller vite en arrière-plan
+  (téléchargements directs, agents de lecture). Mais quand un acte ne se trouve
+  pas du premier coup (communes voisines à parcourir, registres à feuilleter page
+  à page, autres sites pour comprendre la vie d'un ancêtre) :
+  - l'annoncer en une phrase : « Je ne le trouve pas ici, je cherche dans les
+    communes voisines, tu peux regarder. » ;
+  - faire au moins une partie de cette recherche dans la fenêtre visible, au
+    rythme d'un humain : ouvrir le registre, tourner les pages, parcourir la
+    table, zoomer sur l'acte s'il est là. Voir les pages tourner et l'IA
+    s'acharner comme le ferait un humain est très émotionnel ;
+  - laisser ouverts les onglets parcourus (cinq à huit au plus, un seul qui
+    charge, fermés en fin de séance) : la personne voit le chemin et la
+    difficulté, impasses comprises ;
+  - le commentaire parle de l'ancêtre, pas de la technique : « Je feuillette le
+    registre de Sainte-Marie, 1872 : c'est l'année où ton arrière-grand-père
+    Louis est né. » Quand l'acte apparaît, le dire simplement (« Le voilà. Sa
+    signature est en bas. »).
   Si elle dit « montre-moi », repasser dans la fenêtre visible.
 - **Lecture seule sur les sites tiers** (arbres en ligne, comptes de la personne) :
   ne rien modifier, ne contacter personne, ne confirmer ni rejeter aucune

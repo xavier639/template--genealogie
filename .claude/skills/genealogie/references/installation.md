@@ -137,6 +137,11 @@ phrases courtes :
 4. si une vérification ou une connexion s'affiche : « Le site demande une
    vérification : fais-la dans la fenêtre ouverte, puis dis-moi c'est fait. »
 
+À la fin, expliquer en deux phrases : « La plupart du temps, je travaille en
+arrière-plan, c'est plus rapide et tu n'as pas besoin de regarder. Quand une
+recherche est difficile, ou s'il faut ton aide (connexion, vérification), je
+t'appelle et tu me vois chercher dans cette fenêtre. »
+
 Règles de navigation : celles de `SKILL.md` (un seul onglet de travail, rythme
 humain, pas d'aspiration, jamais forcer une protection).
 

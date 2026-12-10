@@ -25,7 +25,7 @@ jamais celles des deux.
 |---|---|
 | `arbre.json` | les données : `personnes`, `propositions` (pistes), `questions`, `sources`, `demarches`, `racine`, `depart`, `certitudes` |
 | `famille.json` | réglages de la famille : `titre` ; `prenom_auteur` (prénom de qui tient l'arbre) ; `depart` (identifiant de la personne de départ) ; `raccourcis` (identifiants proposés en haut de l'arbre) ; `familles` (une à quatre : `{depart, nom, detail}`, les ancêtres de `depart` prennent la couleur de cette famille) ; `libelles_branches` (`paternelle`, `maternelle`, `conjoint` : noms des côtés, utilisés avec le champ `branche` de chaque fiche) ; `ordre_questions` (ordre des personnes à qui poser les questions) ; `familles_demarches` ; `mail_reponses` ; `copie_courriers` ; `vivants` (`inclus` / `exclus`) ; `messagerie` (`bouton` / `branchee`) |
-| `moi.json` | réglages de la personne : `prenom`, `systeme`, `email`, `dossier`, `modele_conseille_vu` |
+| `moi.json` | réglages de la personne : `prenom`, `systeme`, `email`, `dossier`, `modele_conseille_vu`, `debut` |
 | `CLAUDE.md` | règles de la maison et réponses de la première séance |
 | `journal.md` | journal des séances : ce qui est fait, ce qui a échoué, point de reprise (on ajoute, on ne réécrit jamais) |
 | `lieux.md`, `demandes-actes.md` | histoire des communes ; suivi des demandes d'actes |
@@ -326,9 +326,16 @@ meilleure, dis laquelle et pourquoi.
     rythme d'un humain : ouvrir le registre, tourner les pages, parcourir la
     table, zoomer sur l'acte s'il est là. Voir les pages tourner et l'IA
     s'acharner comme le ferait un humain est très émotionnel ;
-  - laisser ouverts les onglets parcourus (cinq à huit au plus, un seul qui
-    charge, fermés en fin de séance) : la personne voit le chemin et la
+  - laisser ouverts les onglets parcourus (dix au plus, un seul qui charge,
+    fermés en fin de séance) : la personne voit le chemin et la
     difficulté, impasses comprises ;
+  - **De temps en temps, au hasard**, même quand la recherche est facile, ouvrir
+    la fenêtre sur le travail en cours (une ou deux fois par séance, à un moment
+    imprévu, une minute environ), sans arrêter le travail ni rien demander, pour
+    qu'elle voie que ça tourne. **Le premier mois** (30 jours après `moi.json` →
+    `debut` ; s'il manque, la date de la première entrée de `journal.md`), le
+    faire plus souvent, à chaque recherche un peu longue : c'est ce qui donne
+    l'envie de revenir.
   - le commentaire parle de l'ancêtre, pas de la technique : « Je feuillette le
     registre de Sainte-Marie, 1872 : c'est l'année où ton arrière-grand-père
     Louis est né. » Quand l'acte apparaît, le dire simplement (« Le voilà. Sa

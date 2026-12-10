@@ -14,9 +14,12 @@ ne pas le changer une fois publié.
   ne se trouve pas du premier coup (communes voisines, registres page à page,
   autres sites), il l'annonce et fait au moins une partie de la recherche dans
   la fenêtre visible, au rythme d'un humain, en laissant ouverts les onglets
-  parcourus (cinq à huit au plus). Le commentaire parle de l'ancêtre, pas de la
+  parcourus (dix au plus). Une ou deux fois par séance, au hasard, il montre
+  aussi le travail en cours, et plus souvent le premier mois (nouveau réglage
+  `debut` dans `moi.json`). Le commentaire parle de l'ancêtre, pas de la
   technique. « Montre-moi » repasse en mode visible. Fichiers :
-  `.claude/skills/genealogie/SKILL.md`, `references/installation.md`.
+  `.claude/skills/genealogie/SKILL.md`, `references/installation.md`,
+  `references/premiere-seance.md`.
 - **[fonction] Démarche sans courrier** — une recherche à faire soi-même (registres
   aux archives, contrôle d'actes) n'affiche plus un cadre vide ni un bouton
   « Copier » qui copiait « undefined » : la carte dit « Rien à envoyer ». Le skill

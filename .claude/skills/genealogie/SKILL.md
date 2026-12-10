@@ -92,7 +92,8 @@ que soit la phrase.
 3. **Relever les courriers** si la boîte est branchée (`famille.json` →
    `messagerie` = `branchee`) : au plus une fois par jour, sinon quand la personne
    signale un retour (`references/courriers.md`).
-4. **Choisir la prochaine recherche** et la proposer en une phrase avant de
+4. **Choisir la prochaine recherche** selon la priorité et le mode choisis par la
+   personne (« Par quoi commencer », plus bas), et la proposer en une phrase avant de
    commencer. Partir des trous dans les lignées directes de la personne de départ
    (numéros Sosa), pas de la liste « à faire » du journal. Vérifier d'abord que la
    personne cherchée est bien un ancêtre direct : les collatéraux et les alliés se
@@ -176,6 +177,50 @@ donnent rien. Dans l'ordre, avant toute lecture :
 un seul point manque, à creuser, sans grille. Une séance sans demande précise
 commence par **« un seul point manque »** : une lecture, et la piste devient une
 personne. Les « prêtes » se relisent avant d'être promues.
+
+### Par quoi commencer : demander, puis guider ou proposer (10/12/2026, retour d'un utilisateur)
+Remonter d'abord la lignée paternelle est tentant : le nom reste le même d'une
+génération à l'autre, donc il se cherche plus vite dans les tables. Mais on y est vite
+bloqué (registres perdus, lacunes, enfant naturel), et une recherche qui s'entête sur
+le nom de famille n'avance plus. Ce n'est donc pas à Claude de décider de l'ordre.
+À la première séance, et à toute séance sans consigne, poser ces deux questions, une seule fois, en reprenant le dernier choix noté s'il existe. Puis on enchaîne sans redemander.
+
+**1. Que voulez-vous remonter ou prouver en priorité ?** Proposer les réponses
+habituelles, la personne peut en donner une autre :
+- **paternelle** : la lignée du nom (père, père du père…), puis ses épouses ;
+- **maternelle** : la mère, la mère de la mère…, puis les autres branches maternelles ;
+- **cercles** : une génération entière avant la suivante, à partir de la personne de
+  départ (2 parents, 4 grands-parents, 8…) ; c'est le mode qui donne le plus de
+  générations complètes ;
+- **une personne ou une question précise** : prouver un lien de famille, une légende,
+  un héros, un ancêtre dont on ne connaît que le nom.
+
+**2. Vous me guidez, ou je vous propose quoi travailler ?**
+- **Elle guide** : on suit ses demandes dans la priorité choisie.
+- **Claude propose** : dans la priorité choisie, il classe les prochaines recherches
+  selon les chances d'avoir un résultat dans la séance, et en propose trois au plus,
+  chacune avec sa raison en une phrase. Ce qui fait monter les chances :
+  - une piste « un seul point manque » (`trier_pistes.py`) : une lecture suffit ;
+  - un registre en ligne, pas encore lu pour cette recherche (`explorees.json`),
+    aux bonnes années ;
+  - après 1792, avec des tables décennales : la recherche est plus rapide qu'avant 1792 ;
+  - un acte qui donne deux générations d'un coup (mariage, décès d'un jeune adulte) ;
+  - un indice déjà en main : âge, commune, témoin, métier, nom de la mariée.
+  Ce qui les fait baisser : un registre hors ligne ou lacunaire, une commune
+  inconnue, un nom très courant dans la région sans second critère.
+  Une recherche bloquée en ligne n'est pas proposée comme recherche : elle devient
+  une démarche (mairie, archives, cercle généalogique), proposée à part.
+
+Ensuite :
+- **Bloqué = on passe, on ne s'entête pas.** Quand l'ancêtre visé ne donne plus rien
+  en ligne (après la liste « Avant d'ouvrir un registre »), noter le blocage et la
+  démarche possible dans le journal, puis passer à la recherche suivante **dans la
+  même priorité**, sans revenir de soi-même au côté paternel.
+- Un mariage trouvé sert les deux côtés : il donne les parents des deux époux, et le
+  nom de la mariée ouvre souvent une branche que la lignée du nom ne donnait pas.
+- Noter en tête de l'entrée du journal la priorité et le choix (« guide » ou
+  « propose ») ; la séance suivante les reprend, et la personne peut en changer à
+  tout moment.
 
 ## Règles de vérité
 

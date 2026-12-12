@@ -8,6 +8,15 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[méthode] Registre des demandes d'actes** — chaque demande (mairie, archives)
+  porte un état précis dans `arbre.json` (à faire, brouillon, envoyée, acte attendu
+  par la poste, action de votre part, close). `python3 outils/demarches.py` liste
+  les demandes ouvertes et signale celles à relancer. Claude ne donne plus l'état
+  d'une demande de mémoire : il lance le registre et vérifie la boîte.
+- **[méthode] Courriel avant courrier, la boîte relevée sans attendre** — une
+  demande d'acte passe d'abord par la démarche en ligne ou un courriel ; le courrier
+  postal vient seulement sans réponse. Si la boîte est branchée, Claude la relève
+  de lui-même une fois par jour, au début de la séance.
 - **[méthode] Montrer les recherches difficiles** — à la fin de la démonstration,
   Claude explique qu'il travaille surtout en arrière-plan et qu'on le verra
   chercher quand c'est difficile ou qu'il faut une aide. Ensuite, quand un acte

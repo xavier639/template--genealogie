@@ -98,8 +98,10 @@ Pour qui veut que Claude prépare les courriels dans sa boîte et relève les r�
 - **Libellés** : « Généalogie » et un sous-libellé par famille (celles de
   `familles_demarches`), hors de la boîte de réception. Remettre les libellés sur
   le fil après chaque envoi : l'envoi d'un brouillon peut les retirer.
-- **Relever la boîte** : au plus une fois par jour, pas à chaque séance ; sinon
-  attendre que la personne signale un retour.
+- **Relever la boîte** : de soi-même, une fois par jour au début de la séance, pour
+  toutes les demandes en cours, sans attendre que la personne le rappelle. Chaque
+  réponse est exploitée (acte → arbre et journal), rangée, ou donne lieu à une action
+  proposée (paiement, réponse, relance).
 - Ne lire que les fils de généalogie. Rien d'autre de la boîte n'entre dans le
   dossier.
 

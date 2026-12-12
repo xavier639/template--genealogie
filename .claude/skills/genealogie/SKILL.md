@@ -90,8 +90,9 @@ que soit la phrase.
    pas trancher. Ne jamais modifier ni effacer les documents des autres dans la
    base. Les brouillons ne se lisent jamais : ils ne sont pas envoyés.
 3. **Relever les courriers** si la boîte est branchée (`famille.json` →
-   `messagerie` = `branchee`) : au plus une fois par jour, sinon quand la personne
-   signale un retour (`references/courriers.md`).
+   `messagerie` = `branchee`) : de soi-même, une fois par jour au début de la
+   séance, sans attendre que la personne le demande ; chaque réponse est exploitée,
+   rangée, ou donne lieu à une action proposée (`references/courriers.md`).
 4. **Choisir la prochaine recherche** selon la priorité et le mode choisis par la
    personne (« Par quoi commencer », plus bas), et la proposer en une phrase avant de
    commencer. Partir des trous dans les lignées directes de la personne de départ

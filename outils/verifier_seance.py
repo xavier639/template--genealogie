@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Contrôle de début et de fin de séance : à lancer AVANT de commencer et AVANT de
+conclure une séance de généalogie. Chaque point a déjà donné lieu à une erreur ;
+une règle écrite ne suffit pas, ce script la vérifie.
+
+1. Si la boîte est branchée (famille.json → messagerie = branchee) : relevée
+   aujourd'hui. Après la relève (connecteur de messagerie, voir
+   references/courriers.md), l'enregistrer avec `--boite-relevee`.
+2. Registre des demandes : toutes ont un `etat` valide (outils/demarches.py), liste
+   des demandes ouvertes et de celles à relancer.
+3. Reports journal → arbre.json pour les dates de séance données
+   (outils/controle_reports.py).
+4. arbre.html reconstruit après la dernière modification d'arbre.json.
+5. Git : rien d'oublié (modifié non commité, hors outils/suivi.json) et rien de
+   non poussé.
+
+Usage : python3 outils/verifier_seance.py [JJ/MM/AAAA ...]   (défaut : aujourd'hui)
+        python3 outils/verifier_seance.py --boite-relevee      (note la relève du jour)
+Sortie : « OK » ou la liste des points à reprendre (code 1).
+"""
+import datetime, json, pathlib, subprocess, sys
+
+R = pathlib.Path(__file__).resolve().parent.parent
+O = R / "outils"
+auj = datetime.date.today()
+f = O / "releve_boite.json"
+if "--boite-relevee" in sys.argv:
+    f.write_text(json.dumps({"derniere_releve": str(auj)}, indent=1) + "\n")
+    sys.exit(f"Relève de la boîte notée pour le {auj:%d/%m/%Y}.")
+dates = sys.argv[1:] or [f"{auj:%d/%m/%Y}"]
+pb = []
+
+
+def run(*cmd):
+    return subprocess.run([*cmd], capture_output=True, text=True, cwd=R)
+
+
+# 1. Boîte (seulement si branchée)
+fam = json.loads((R / "famille.json").read_text())
+d = json.loads(f.read_text()).get("derniere_releve") if f.exists() else None
+if fam.get("messagerie") == "branchee" and d != str(auj):
+    pb.append(f"Boîte non relevée aujourd'hui (dernière : {d or 'jamais'}) → relever, puis --boite-relevee")
+
+# 2. Registre des demandes
+r = run(sys.executable, str(O / "demarches.py"))
+print("=== Demandes ouvertes ===\n" + r.stdout.strip())
+if r.returncode:
+    pb.append("Registre des demandes : démarche(s) sans `etat` valide (voir ci-dessus)")
+if "à relancer" in r.stdout:
+    pb.append("Demande(s) à relancer : préparer la relance (courriel), accord de la personne avant envoi")
+
+# 3. Reports
+r = run(sys.executable, str(O / "controle_reports.py"), *dates)
+if not r.stdout.strip().endswith("OK : dates et noms reportés sur les bonnes fiches"):
+    pb.append("Reports journal → arbre incomplets :\n" + r.stdout.strip())
+
+# 4. Page reconstruite
+if (R / "arbre.html").stat().st_mtime + 1 < (R / "arbre.json").stat().st_mtime:
+    pb.append("arbre.html plus ancien qu'arbre.json → python3 outils/construire.py")
+
+# 5. Git
+st = [l for l in run("git", "status", "--porcelain").stdout.splitlines()
+      if not l.endswith("outils/suivi.json")]
+if st:
+    pb.append("Fichiers non commités : " + ", ".join(l[3:] for l in st))
+run("git", "fetch", "-q")
+ahead = run("git", "rev-list", "--count", "@{u}..HEAD").stdout.strip()
+if ahead not in ("", "0"):
+    pb.append(f"{ahead} commit(s) non poussé(s) → git pull --rebase --autostash && git push")
+
+print("\n=== Contrôle de séance ===")
+print("OK" if not pb else "\n".join(f"❌ {p}" for p in pb))
+sys.exit(1 if pb else 0)

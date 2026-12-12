@@ -8,6 +8,10 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[méthode] Contrôle de séance** — `python3 outils/verifier_seance.py` au début
+  et à la fin de chaque séance : relève de la boîte (si branchée), registre des
+  demandes, reports dans l'arbre, page reconstruite, Git. Claude ne fait pas son
+  compte rendu tant qu'il ne répond pas « OK ».
 - **[méthode] Registre des demandes d'actes** — chaque demande (mairie, archives)
   porte un état précis dans `arbre.json` (à faire, brouillon, envoyée, acte attendu
   par la poste, action de votre part, close). `python3 outils/demarches.py` liste

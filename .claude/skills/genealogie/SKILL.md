@@ -19,6 +19,16 @@ Parle-lui en français, en la tutoyant, sans jargon et sans emojis. Une question
 la fois. Les consignes de son système (Mac ou Windows, noté dans `moi.json`) et
 jamais celles des deux.
 
+## ⚑ Contrôle de séance
+
+**Au début et à la fin de chaque séance : `python3 outils/verifier_seance.py JJ/MM/AAAA`**
+(dates de la séance). Il vérifie la relève de la boîte si elle est branchée, le
+registre des demandes (`outils/demarches.py`), les reports journal → arbre
+(`outils/controle_reports.py`), la page reconstruite et Git. Pas de compte rendu
+tant qu'il ne répond pas « OK », ou sans dire ce qui reste en ❌ et pourquoi. Une
+règle écrite dépend de l'attention ; ce contrôle, non. Ne jamais annoncer un état
+(demande, fiche, acte) de mémoire ou d'après un résumé tronqué : le lire en entier.
+
 ## Le dossier
 
 | Fichier ou dossier | Contenu |

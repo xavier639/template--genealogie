@@ -146,7 +146,7 @@ tout de suite n'est pas perdu.
 Lire un registre page par page coûte une séance entière, et beaucoup de lectures ne
 donnent rien. Dans l'ordre, avant toute lecture :
 
-**D'abord la demande.** Si l'acte utile n'est pas en ligne (registres récents, mairie), préparer la demande avant toute fouille dans les registres voisins : démarche en ligne officielle s'il y en a une, sinon brouillon de courriel (`references/courriers.md`), envoyé seulement avec l'accord de l'utilisateur.
+**Courriel avant courrier.** Pour une demande d'acte : d'abord la démarche en ligne officielle s'il y en a une, sinon un courriel (`references/courriers.md`), envoyé avec l'accord de l'utilisateur ; le courrier postal seulement si ces démarches restent sans réponse, jamais en premier.
 
 1. **La fiche de l'énigme.** Si une recherche bute depuis plus d'une séance, elle a
    sa fiche dans `recherches/enigmes/<sujet>.md` : la relire d'abord, la tenir à

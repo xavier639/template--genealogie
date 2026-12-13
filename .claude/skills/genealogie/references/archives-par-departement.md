@@ -51,6 +51,9 @@ ne prévoient pas les parents. Aide : voir `outils/archives/LISEZ-MOI.md` (visua
 
 ## 15 Cantal
 
+- Tables décennales 1793-an X : mariages et décès seulement, pas de naissances ;
+  une naissance de cette période se cherche page à page, ou par le lieu de
+  naissance donné au mariage ou au décès de la personne.
 - Site www.archives.cantal.fr : état civil en ligne jusqu'en 1932, recensements
   1836-1946, matricules, contrats de mariage. Registres paroissiaux en général à
   partir du XVIIe siècle.

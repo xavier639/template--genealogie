@@ -10,7 +10,8 @@ ne pas le changer une fois publié.
 
 - **[méthode] Fiche de présence des agents** — `python3 outils/presence.py` : chaque
   session ou agent prend son périmètre (une lignée, une plage de sosa, MyHeritage,
-  un service d'archives) avant de commencer et le rend à la fin. Deux sessions ne
+  un service d'archives ; les correspondances MyHeritage par plage de sosa, un onglet
+  par agent) avant de commencer et le rend à la fin. Deux sessions ne
   font plus le même travail en même temps ; plusieurs peuvent avancer en parallèle
   sur des lignées différentes. Le contrôle de séance signale les présences oubliées.
 - **[méthode] Contrôle de séance** — `python3 outils/verifier_seance.py` au début

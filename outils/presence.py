@@ -7,9 +7,10 @@ Le fichier presence.json est commité et poussé à chaque changement, donc visi
 des autres sessions, même sur une autre machine.
 
 Périmètres (clés) :
-  myheritage            un seul agent à la fois (la limite quotidienne est commune)
+  sosa:A-B              les sosa A à B (séries de correspondances MyHeritage :
+                        plusieurs agents en parallèle, chacun sa plage et SON onglet
+                        MyHeritage ; la limite quotidienne du site est commune)
   lignee:N              l'ascendance du sosa N (N compris)
-  sosa:A-B              les sosa A à B, un par un (séries de correspondances)
   autre texte           périmètre libre (ex. « archives:AD72 », « demarches »),
                         en conflit seulement avec la même clé
 

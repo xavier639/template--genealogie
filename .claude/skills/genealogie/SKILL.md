@@ -31,8 +31,12 @@ règle écrite dépend de l'attention ; ce contrôle, non. Ne jamais annoncer un
 
 **Fiche de présence** : avant de commencer, `python3 outils/presence.py prendre CLE
 "ce que je fais" --qui NOM` ; à la fin, `python3 outils/presence.py rendre CLE`.
-Clés : `myheritage` (un seul agent à la fois), `lignee:N` (ascendance du sosa N),
-`sosa:A-B`, ou une clé libre (`archives:AD72`). Si c'est déjà pris (code 1), choisir
+Clés : `lignee:N` (ascendance du sosa N), `sosa:A-B` (plage de sosa), ou une clé
+libre (`archives:AD72`). Correspondances MyHeritage en parallèle : chaque agent prend
+sa plage `sosa:A-B`, travaille dans son propre onglet et ne traite que les personnes
+de sa plage ; la limite quotidienne du site est commune (au premier « Maximum usage
+reached », chacun note son point de reprise et s'arrête). Des plages courtes, d'une
+vingtaine de sosa, coûtent moins de tokens qu'un long agent. Si c'est déjà pris (code 1), choisir
 autre chose sans forcer. Plusieurs agents ou sessions sur des lignées ou des sources
 différentes : très bien, ça va plus vite ; deux sur le même périmètre : jamais.
 

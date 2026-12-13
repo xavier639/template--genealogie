@@ -11,7 +11,8 @@ une règle écrite ne suffit pas, ce script la vérifie.
 3. Reports journal → arbre.json pour les dates de séance données
    (outils/controle_reports.py).
 4. arbre.html reconstruit après la dernière modification d'arbre.json.
-5. Git : rien d'oublié (modifié non commité, hors outils/suivi.json) et rien de
+5. Fiche de présence : aucune présence oubliée depuis plus de 8 h (outils/presence.py).
+6. Git : rien d'oublié (modifié non commité, hors outils/suivi.json) et rien de
    non poussé.
 
 Usage : python3 outils/verifier_seance.py [JJ/MM/AAAA ...]   (défaut : aujourd'hui)
@@ -58,7 +59,13 @@ if not r.stdout.strip().endswith("OK : dates et noms reportés sur les bonnes fi
 if (R / "arbre.html").stat().st_mtime + 1 < (R / "arbre.json").stat().st_mtime:
     pb.append("arbre.html plus ancien qu'arbre.json → python3 outils/construire.py")
 
-# 5. Git
+# 5. Fiche de présence (outils/presence.py) : rien d'oublié
+r = run(sys.executable, str(O / "presence.py"), "liste")
+print("\n=== Présence des agents ===\n" + r.stdout.strip())
+if "PÉRIMÉE" in r.stdout:
+    pb.append("Présence oubliée (> 8 h) : la rendre → python3 outils/presence.py rendre CLE")
+
+# 6. Git
 st = [l for l in run("git", "status", "--porcelain").stdout.splitlines()
       if not l.endswith("outils/suivi.json")]
 if st:

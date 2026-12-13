@@ -29,6 +29,13 @@ tant qu'il ne répond pas « OK », ou sans dire ce qui reste en ❌ et pourquoi
 règle écrite dépend de l'attention ; ce contrôle, non. Ne jamais annoncer un état
 (demande, fiche, acte) de mémoire ou d'après un résumé tronqué : le lire en entier.
 
+**Fiche de présence** : avant de commencer, `python3 outils/presence.py prendre CLE
+"ce que je fais" --qui NOM` ; à la fin, `python3 outils/presence.py rendre CLE`.
+Clés : `myheritage` (un seul agent à la fois), `lignee:N` (ascendance du sosa N),
+`sosa:A-B`, ou une clé libre (`archives:AD72`). Si c'est déjà pris (code 1), choisir
+autre chose sans forcer. Plusieurs agents ou sessions sur des lignées ou des sources
+différentes : très bien, ça va plus vite ; deux sur le même périmètre : jamais.
+
 ## Le dossier
 
 | Fichier ou dossier | Contenu |

@@ -10,6 +10,8 @@ Périmètres (clés) :
   sosa:A-B              les sosa A à B (séries de correspondances MyHeritage :
                         plusieurs agents en parallèle, chacun sa plage et SON onglet
                         MyHeritage ; la limite quotidienne du site est commune)
+  Les sosa se comptent depuis la personne de départ (`depart` d'arbre.json, sosa 1),
+  jamais depuis un autre point de l'arbre.
   lignee:N              l'ascendance du sosa N (N compris)
   autre texte           périmètre libre (ex. « archives:AD72 », « demarches »),
                         en conflit seulement avec la même clé

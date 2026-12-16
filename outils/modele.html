@@ -1277,6 +1277,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
 .effectifs dd i { flex: none; width: 8px; height: 8px; border-radius: 2px; }
 .effectifs dt { font-size: 11.5px; line-height: 1.25; color: var(--encre-2); }
 .effectifs .eff-note { margin: 8px 0 0; font-size: 11.5px; line-height: 1.35; color: var(--encre-2); }
+.effectifs .eff-pistes { font-size: 11px; font-weight: 400; color: var(--encre-2); white-space: nowrap; }
 .effectifs .eff-note b { color: var(--encre); font-weight: 600; font-variant-numeric: tabular-nums; }
 @media (max-width: 900px) { .effectifs { margin-top: 6px; padding: 8px 10px; max-width: none; } .effectifs dd { font-size: 15px; } .effectifs .eff-note { display: none; } }
 </style>
@@ -4913,7 +4914,11 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     [dep].concat(Array.from(anc.keys())).forEach(function (id) {
       fratrie(id).forEach(function (k) { if (k !== dep && !anc.has(k) && !desc.has(k)) fra.add(k); });
     });
-    return { anc: anc.size, desc: desc.size, fra: fra.size, aut: D.personnes.length - 1 - anc.size - desc.size - fra.size };
+    // Frères et sœurs restés en pistes (une seule mention lue, ou non cherchés) : affichés à part, jamais additionnés (16/12/2026).
+    var lignee = new Set([dep].concat(Array.from(anc.keys())));
+    var fp = PROPS.filter(function (x) { return x.role === "fratrie" && lignee.has(x.pour); });
+    return { anc: anc.size, desc: desc.size, fra: fra.size, aut: D.personnes.length - 1 - anc.size - desc.size - fra.size,
+      fraPistes: fp.length, fraPistes90: fp.filter(function (x) { return (x.certitude || 0) >= 90; }).length };
   }
   function nombre(n) { return n.toLocaleString("fr-FR"); }
   var EFF = null;
@@ -4925,8 +4930,9 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     if (e.desc) l.push(["e-desc", "descendants", e.desc]);
     l.push(["e-fra", "frères et sœurs", e.fra], ["e-aut", "indirects", e.aut]);
     bloc.innerHTML = '<div class="eff-barre" aria-hidden="true">' + l.map(function (x) { return x[2] ? '<span class="' + x[0] + '" style="flex:' + x[2] + '"></span>' : ""; }).join("") + "</div>"
-      + '<dl style="--n:' + l.length + '">' + l.map(function (x) { return '<div><dt>' + x[1] + '</dt><dd><i class="' + x[0] + '" aria-hidden="true"></i>' + nombre(x[2]) + "</dd></div>"; }).join("") + "</dl>"
-      + '<p class="eff-note">Lignée ' + esc(de(qui)) + " avec frères et sœurs : <b>" + nombre(e.anc + e.desc + e.fra) + "</b>" + (PROPS.length ? " · pistes non comptées" : "") + "</p>";
+      + '<dl style="--n:' + l.length + '">' + l.map(function (x) { return '<div><dt>' + x[1] + '</dt><dd><i class="' + x[0] + '" aria-hidden="true"></i>' + nombre(x[2])
+        + (x[0] === "e-fra" && e.fraPistes ? ' <small class="eff-pistes" title="' + esc(nombre(e.fraPistes) + " frères et sœurs en pistes, dont " + nombre(e.fraPistes90) + " à 90 % ou plus : non comptés tant qu'ils ne sont pas prouvés") + '">+ ' + nombre(e.fraPistes) + " en pistes</small>" : "") + "</dd></div>"; }).join("") + "</dl>"
+      + '<p class="eff-note">Lignée ' + esc(de(qui)) + " avec frères et sœurs : <b>" + nombre(e.anc + e.desc + e.fra) + "</b>" + (e.fraPistes ? " · + " + nombre(e.fraPistes) + " frères et sœurs en pistes, dont " + nombre(e.fraPistes90) + " à 90 % ou plus" : "") + (PROPS.length ? " · pistes non comptées" : "") + "</p>";
     bloc.hidden = false;
   }
 

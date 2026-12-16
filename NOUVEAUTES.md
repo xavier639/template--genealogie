@@ -8,6 +8,12 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Effectifs : frères et sœurs en pistes affichés à part** — sous le
+  compteur des frères et sœurs, « + N en pistes » (et, dans la note, combien sont à
+  90 % ou plus). Ils ne sont pas additionnés : seuls les prouvés comptent. Les
+  effectifs sont aussi recalculés à chaque rafraîchissement (ils restaient figés sur
+  les chiffres de l'ouverture). Fichier : `outils/modele.html`.
+
 - **[méthode] Fiche de présence des agents** — `python3 outils/presence.py` : chaque
   session ou agent prend son périmètre (une lignée, une plage de sosa, MyHeritage,
   un service d'archives ; les correspondances MyHeritage par plage de sosa, un onglet

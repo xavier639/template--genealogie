@@ -8,6 +8,12 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[méthode] Liste « À trancher »** — `A-TRANCHER.md`, à la racine, rassemble
+  tout ce qui attend une décision : une partie écrite à la main (décisions en
+  attente, branches en pause), puis, refaites à chaque `construire.py`, les
+  correspondances MyHeritage classées DOUTE, les questions ouvertes de l'arbre
+  par destinataire et les pistes notées. Claude y ajoute toute décision qu'il
+  ne peut pas prendre seul, pour ne rien oublier d'une séance à l'autre.
 - **[méthode] Contrôle de séance** — `python3 outils/verifier_seance.py` au début
   et à la fin de chaque séance : relève de la boîte (si branchée), registre des
   demandes, reports dans l'arbre, page reconstruite, Git. Claude ne fait pas son

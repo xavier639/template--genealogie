@@ -336,6 +336,9 @@ def main():
             print(f"miniatures : {faits} faites, {retires} retirées (dossier miniatures/, à committer)")
     except ImportError:
         print("Pillow absent : vignettes non refaites (pip install pillow)")
+    # Liste unique de ce qui attend une décision (A-TRANCHER.md, à committer).
+    from a_trancher import main as a_trancher
+    a_trancher()
     ouvertes = sum(1 for q in d.get("questions", []) if q.get("statut") == "ouverte")
     if not d["personnes"]:
         print("arbre.html construit : l'arbre est vide pour l'instant.")

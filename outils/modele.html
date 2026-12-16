@@ -4905,7 +4905,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
   // ---------- Effectifs de l'arbre (demande de Xavier, 09/12/2026) ----------
   // Par rapport à la personne de départ : ses ancêtres directs, ses descendants, les frères et sœurs
   // (les siens et ceux de chaque ancêtre), puis tout le reste (conjoints, alliances, cousins…).
-  // Les pistes à vérifier ne sont pas comptées. Calcul fait à l'ouverture seulement.
+  // Les pistes à vérifier ne sont pas comptées. Recalculé à chaque rafraîchissement, comme le total.
   function effectifs(dep) {
     var anc = calculerSosa(dep), desc = new Set(), fra = new Set();
     anc.delete(dep);
@@ -4935,7 +4935,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     var nbVal = D.personnes.filter(function (p) { return verdictDe(p.id) === "valide"; }).length;
     if (VIDE) { document.getElementById("effectifs").hidden = true; document.getElementById("compte").textContent = "Aucune personne pour l'instant · mis à jour le " + dateLongue({ date: D.maj }); return; }
     document.getElementById("compte").textContent = nombre(D.personnes.length) + " personnes sur " + (profondeur(D.racine) + 1) + " générations · " + nbActes + " actes lus · "
-      + nbVal + " validées par la famille · mis à jour le " + dateLongue({ date: D.maj }); dessinerEffectifs();
+      + nbVal + " validées par la famille · mis à jour le " + dateLongue({ date: D.maj }); EFF = null; dessinerEffectifs();
   }
   function rafraichir() {
     dessinerArbre(); dessinerListe(); majCompte();

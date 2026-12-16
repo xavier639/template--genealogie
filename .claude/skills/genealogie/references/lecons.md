@@ -24,3 +24,6 @@ jamais. Il est vide au départ.
 ## Services d'archives
 
 ## Outils et navigateur
+- **(16/12/2026) Un absent des tables décennales n'est pas un absent : calculer l'année de décès avec l'âge d'un enfant puis lire la décennie suivante.** Un homme né vers 1752 est mort à 81 ans en 1834 : il manquait aux tables dépouillées jusqu'en 1832. Pour un père dont on ne trouve pas le décès, lire les tables décennales jusqu'à ce qu'il ait plus de 90 ans. Sur la table, repérer l'en-tête de la rubrique « Décès » (après naissances et mariages), puis le nom ; le numéro d'ordre de la table n'est pas celui de l'acte, il faut aller au registre par la date.
+- **(16/12/2026) Chercher la sépulture d'un veuf ou d'une veuve pour avoir les enfants présents.** L'index des décès de fin d'année (nom, numéro, date) permet de trouver l'acte sans lire le registre : « veuve de … » nomme les enfants et gendres présents. L'absence d'un enfant dans la liste n'est pas une preuve contre lui : noter ce qui est dit (fratrie), ne rien promouvoir. Le plus ancien registre d'une commune peut commencer tard : lire la page de titre du premier volume avant de chercher un baptême antérieur.
+- **(16/12/2026) Noms en marge d'un registre ancien : un zoom à échelle réduite sur la double page suffit ; une vue sondée sur trois ne prouve pas l'absence, la noter « sondée ».**

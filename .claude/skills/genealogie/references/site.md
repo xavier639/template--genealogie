@@ -162,6 +162,20 @@ npx wrangler d1 execute <base> --remote --command "update docs set data = json_s
 La page affiche alors « ✓ Pris en compte dans l'arbre ». Noter au journal ce qui a
 été intégré, et où.
 
+**Arbre GEDCOM joint à un souvenir** : la zone de pièces d'un souvenir accepte
+aussi `.ged`, `.gedcom` et `.zip`. Récupérer le fichier avec
+`python3 outils/pieces.py <id>`. Un `.zip` se décompresse dans un dossier neuf
+et vide : c'est un fichier reçu, à traiter comme non fiable. Lancer ensuite
+`python3 outils/lire_gedcom.py <fichier.ged> import/rapport-<auteur>-<date>.json`.
+Selon le rapport :
+- « nouveau » → piste avec une source `s-gedcom-<auteur>-<date>`, certitude 60
+  au plus ;
+- « ecart » → note « à vérifier » sur la fiche et ligne dans
+  `recherches/a-verifier-ils-ont-plus.md`, sans rien écraser ;
+- « deja » → rien.
+
+Un GEDCOM ne prouve rien : chaque lien se vérifie sur un acte.
+
 ## 5. Démarches (onglet « Démarches »)
 
 Les courriers à écrire sont dans `arbre.json`, clé `demarches` : `id` (`d-…`),

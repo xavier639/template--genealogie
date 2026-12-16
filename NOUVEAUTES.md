@@ -8,6 +8,12 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Joindre un arbre GEDCOM à un souvenir** — dans « Partager un
+  souvenir », la zone de pièces accepte aussi un fichier `.ged` (ou un `.zip`
+  exporté par Geneanet, MyHeritage, Heredis, Filae…). Claude le compare à l'arbre
+  avec `lire_gedcom.py` ; les nouveautés arrivent en pistes, jamais en preuves.
+  Fichiers : `outils/modele.html`, `references/site.md`.
+
 - **[fonction] Effectifs : frères et sœurs en pistes affichés à part** — sous le
   compteur des frères et sœurs, « + N en pistes » (et, dans la note, combien sont à
   90 % ou plus). Ils ne sont pas additionnés : seuls les prouvés comptent. Les

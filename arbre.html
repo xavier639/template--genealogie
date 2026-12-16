@@ -3033,7 +3033,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
         + '<div id="r-choix"' + (connu ? " hidden" : "") + '><label for="r-auteur">Qui es-tu ?</label><select id="r-auteur">' + optionsAuteur(a) + '</select>'
         + '<input type="text" id="r-auteur-libre" placeholder="Ton prénom et ton nom, et ton lien avec la famille"' + (a === "autre" ? "" : " hidden") + '></div>'
         + '<div id="r-brouillon"></div><div><label for="r-texte">Ton texte</label><textarea id="r-texte" placeholder="Raconte avec tes mots, aussi long que tu veux. Tu pourras revenir le compléter plus tard."></textarea></div>'
-        + '<div><label>Photos, audios, documents (facultatif)</label><p class="info">Une vieille photo, la photo d\'un papier retrouvé, une lettre reçue, ou ta voix qui raconte : tout est bienvenu.</p><div data-pieces="recit"></div></div>'
+        + '<div><label>Photos, audios, documents, arbre (facultatif)</label><p class="info">Une vieille photo, la photo d\'un papier retrouvé, une lettre reçue, ou ta voix qui raconte : tout est bienvenu.</p><p class="info">Tu as fait ton propre arbre (Geneanet, MyHeritage, Heredis, Filae…) ? Exporte-le au format <b>GEDCOM</b> (un fichier .ged, parfois dans un .zip) et joins-le ici : il sera comparé au nôtre, et tout ce qu\'il apporte sera vérifié dans les archives avant d\'entrer dans l\'arbre.</p><div data-pieces="recit"></div></div>'
         + '<div class="boutons"><button class="bouton envoyer" type="submit" id="r-envoyer" data-envoi="recit">Envoyer mon souvenir</button> <button type="button" class="lien-p" data-brouillon-effacer="recit" data-abandon="recit" hidden>Abandonner ce message</button> <button class="bouton" type="button" id="r-annuler" hidden>Annuler la modification</button> <span id="r-etat" data-envoi-etat="recit"></span></div>'
         + '</form><div id="liste-recits"></div>';
       var f = document.getElementById("form-recit");
@@ -3150,7 +3150,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     return '<div class="pieces">' + htmlPieces(PIECES[cle] || [], cle) + "</div>"
       + (vx ? '<div class="voix-apercu"><audio controls src="' + vx.url + '"></audio> <button type="button" class="bouton oui" data-voix-garder>✓ Garder cet enregistrement</button> '
         + '<button type="button" class="bouton" data-voix-refaire>↺ Recommencer</button> <button type="button" class="lien-p" data-voix-jeter>Jeter</button></div>' : "")
-      + '<div class="boutons"' + (vx ? " hidden" : "") + '><label class="bouton"><input type="file" multiple hidden accept="image/*,audio/*,video/mp4,video/quicktime,application/pdf">' + ico("camera") + 'Ajouter une photo ou un document</label> '
+      + '<div class="boutons"' + (vx ? " hidden" : "") + '><label class="bouton"><input type="file" multiple hidden accept="image/*,audio/*,video/mp4,video/quicktime,application/pdf' + (cle === "recit" ? ",.ged,.gedcom,.zip" : "") + '">' + ico("camera") + (cle === "recit" ? "Ajouter une photo, un document ou un arbre" : "Ajouter une photo ou un document") + '</label> '
       + (window.MediaRecorder && navigator.mediaDevices ? '<button type="button" class="bouton" data-piece-micro>' + ico("mic") + 'Enregistrer ma voix</button> ' : "")
       + '<span class="info" data-piece-etat></span></div>'
       + '<p class="info">Rien n\'est transmis avant ton clic sur le bouton vert « Envoyer ».</p>';
@@ -3197,9 +3197,11 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     });
     return suite.then(function () {
       DEPOTS--; zones().forEach(dessinerZone);
-      var voix = fichiers.length === 1 && /^voix-/.test(fichiers[0].nom), photo = fichiers.some(function (f) { return /^image\//.test(f.blob.type || ""); });
+      var voix = fichiers.length === 1 && /^voix-/.test(fichiers[0].nom), photo = fichiers.some(function (f) { return /^image\//.test(f.blob.type || ""); }),
+        arbre = fichiers.some(function (f) { return /\.(ged|gedcom|zip)$/i.test(f.nom || ""); });
       if (fichiers.length > rates.length) marquer(cle);
       dire(rates.length ? "Pas pu joindre : " + rates.join(", ") + "."
+        : arbre ? "Arbre ajouté. Il partira avec ton message, au clic sur le bouton vert ; il sera comparé au nôtre, et ce qu'il apporte sera vérifié dans les archives."
         : voix ? "Ta voix est ajoutée. Elle partira avec ton message, au clic sur le bouton vert."
         : photo ? "Photo ajoutée. Dis sous la photo qui est qui, puis clique sur le bouton vert."
         : "Ajouté. Il partira avec ton message, au clic sur le bouton vert.");

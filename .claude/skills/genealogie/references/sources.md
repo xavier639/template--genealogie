@@ -102,6 +102,9 @@ lire `archives-par-departement.md` avant d'en ouvrir un.
 - **Prisonniers de guerre 1914-1918** : archives du CICR (grandeguerre.icrc.org),
   toutes nationalités. À consulter pour chaque soldat « disparu » ou « prisonnier »
   d'une fiche matricule.
+- **Prisonniers de guerre 1939-1945** : *Liste officielle des prisonniers de guerre*
+  (Gallica), avec date et lieu de naissance, grade et code de camp ; la légende
+  « Adresses des camps » (éditions de 1941) traduit le code.
 - **Archives municipales** : correspondance sur les blessés, prisonniers et tués,
   sépultures militaires, listes des monuments aux morts (souvent dans les séries
   « affaires militaires » et « police locale », en salle de lecture).

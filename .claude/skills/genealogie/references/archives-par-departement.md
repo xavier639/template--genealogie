@@ -51,6 +51,9 @@ ne prévoient pas les parents. Aide : voir `outils/archives/LISEZ-MOI.md` (visua
 
 ## 15 Cantal
 
+- Tables décennales 1793-an X : mariages et décès seulement, pas de naissances ;
+  une naissance de cette période se cherche page à page, ou par le lieu de
+  naissance donné au mariage ou au décès de la personne.
 - Site www.archives.cantal.fr : état civil en ligne jusqu'en 1932, recensements
   1836-1946, matricules, contrats de mariage. Registres paroissiaux en général à
   partir du XVIIe siècle.
@@ -222,7 +225,12 @@ Visualiseur `ressources.archives.oise.fr/v2/ad60/visualiseur/registre.html?id=�
 la liste déroulante des années donne le numéro de la première vue de chaque année.
 Registres récents (cotes `3E…`) : image plein écran en remplaçant `_0001_` par le
 numéro de vue dans l'adresse de l'image en cache ; registres anciens (`EDT…`) :
-image produite à la demande, passer par la visionneuse. Registres où naissances,
+image produite à la demande, passer par la visionneuse. **Toute vue, registres anciens compris, se télécharge sans visionneuse** (curl
+simple, sans en-tête imité) : appeler d'abord
+`…/v2/images/genereImage.html?r=0&n=0&b=0&c=0&o=IMG&id=visu_image_1&image=/mnt/lustre/ad60/ec_mi/<reg>/<reg>_<nnnn>_e.jpg`,
+puis lire l'image produite dans le cache :
+`…/cache/mnt_lustre_ad60_ec_mi_<reg>_<reg>_<nnnn>_e_1800_1800_0_0_0_0_img.jpg`.
+Registres où naissances,
 mariages et décès sont mêlés dans l'ordre des dates : un acte peut commencer en bas
 d'une vue et finir sur la suivante.
 Beaucoup de petites communes ont une **table à la fin de chaque année** : quand la

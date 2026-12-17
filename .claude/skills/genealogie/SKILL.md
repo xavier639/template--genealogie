@@ -40,6 +40,16 @@ vingtaine de sosa, coûtent moins de tokens qu'un long agent. Si c'est déjà pr
 autre chose sans forcer. Plusieurs agents ou sessions sur des lignées ou des sources
 différentes : très bien, ça va plus vite ; deux sur le même périmètre : jamais.
 
+**Correspondances MyHeritage en attente : la vue d'ensemble d'abord.** Chaque page
+« correspondances par personne » ouverte compte dans la limite quotidienne : ne
+jamais ouvrir toutes les fiches une par une pour les recompter (la limite tombe
+au bout de quelques dizaines). Ouvrir plutôt `discovery-hub/<site>/matches-by-people?matchType=1&matchStatus=32&confirmedByOthers=0`
+(« Correspondances par personne », filtre « En attente ») : une seule page liste
+toutes les personnes concernées. Faire défiler, relever les liens
+`matches-for-person/<id>` (une personne à une seule correspondance affiche
+« Vérifier la correspondance » sans chiffre : compter les liens), croiser avec
+les ancêtres directs, puis n'ouvrir que ces fiches-là.
+
 ## Le dossier
 
 | Fichier ou dossier | Contenu |

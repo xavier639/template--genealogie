@@ -8,6 +8,11 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[méthode] MyHeritage : la vue d'ensemble des correspondances en attente** —
+  une seule page liste toutes les personnes qui ont des correspondances à traiter ;
+  plus de recomptage fiche par fiche, qui épuisait la limite quotidienne du site.
+  Fichier : `.claude/skills/genealogie/SKILL.md`.
+
 - **[fonction] Joindre un arbre GEDCOM à un souvenir** — dans « Partager un
   souvenir », la zone de pièces accepte aussi un fichier `.ged` (ou un `.zip`
   exporté par Geneanet, MyHeritage, Heredis, Filae…). Claude le compare à l'arbre

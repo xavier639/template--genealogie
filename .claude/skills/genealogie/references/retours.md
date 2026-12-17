@@ -136,6 +136,19 @@ et demande : « Je les envoie au créateur du template ? » Elle peut dire oui �
 toutes, à certaines, ou non. Rien ne part sans ce oui (même règle qu'au §3). Si
 `retours_template` vaut `"jamais"`, ne rien préparer.
 
+**Les droits, une seule fois.** À la toute première proposition d'amélioration
+(`moi.json` → `droits_contribution` absent), ajouter avant la question d'envoi :
+« Quand une de tes améliorations est validée, celle-ci ou une prochaine, les droits
+sur cette contribution reviennent à Xavier Sourceau, créateur du template. Tu es
+d'accord ? Je ne te le demanderai qu'une fois. » Écrire la réponse dans `moi.json` → `droits_contribution` :
+`"accepté le AAAA-MM-JJ"` ou `"refusé le AAAA-MM-JJ"`.
+- Accepté : ne plus reposer cette question. L'accord d'envoi, lui, reste demandé à
+  chaque proposition.
+- Refusé : n'envoyer aucune proposition d'amélioration et ne plus en préparer, sauf
+  si la personne revient d'elle-même sur sa réponse. Les retours de blocage (§3)
+  restent possibles.
+- Pas de réponse claire : ne rien envoyer, ne rien noter.
+
 **Après** : noter dans `retours-template.md` chaque proposition envoyée, avec son
 lien, pour ne pas l'envoyer deux fois.
 

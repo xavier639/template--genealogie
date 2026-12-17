@@ -35,7 +35,7 @@ règle écrite dépend de l'attention ; ce contrôle, non. Ne jamais annoncer un
 |---|---|
 | `arbre.json` | les données : `personnes`, `propositions` (pistes), `questions`, `sources`, `demarches`, `racine`, `depart`, `certitudes` |
 | `famille.json` | réglages de la famille : `titre` ; `prenom_auteur` (prénom de qui tient l'arbre) ; `depart` (identifiant de la personne de départ) ; `raccourcis` (identifiants proposés en haut de l'arbre) ; `familles` (une à quatre : `{depart, nom, detail}`, les ancêtres de `depart` prennent la couleur de cette famille) ; `libelles_branches` (`paternelle`, `maternelle`, `conjoint` : noms des côtés, utilisés avec le champ `branche` de chaque fiche) ; `ordre_questions` (ordre des personnes à qui poser les questions) ; `familles_demarches` ; `mail_reponses` ; `copie_courriers` ; `vivants` (`inclus` / `exclus`) ; `messagerie` (`bouton` / `branchee`) |
-| `moi.json` | réglages de la personne : `prenom`, `systeme`, `email`, `dossier`, `modele_conseille_vu`, `debut` |
+| `moi.json` | réglages de la personne : `prenom`, `systeme`, `email`, `dossier`, `modele_conseille_vu`, `debut`, `droits_contribution` (absent tant que la question n'a pas été posée, `references/retours.md` §4) |
 | `CLAUDE.md` | règles de la maison et réponses de la première séance |
 | `journal.md` | journal des séances : ce qui est fait, ce qui a échoué, point de reprise (on ajoute, on ne réécrit jamais) |
 | `lieux.md`, `demandes-actes.md` | histoire des communes ; suivi des demandes d'actes |

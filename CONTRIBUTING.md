@@ -23,6 +23,9 @@ Règles :
 - **Aucune donnée de famille** : ni nom, ni lieu, ni date d'un proche, ni adresse,
   ni capture montrant des noms réels. Remplacer chaque exemple par un exemple
   inventé.
+- **Droits sur ta contribution** : en proposant une amélioration, tu acceptes
+  qu'elle soit utilisée dans le template. Si elle est validée, les droits sur
+  cette contribution reviennent à Xavier Sourceau, créateur du template.
 - En français, phrases simples.
 - Seul le créateur du template peut modifier le dépôt ; il relit les propositions une fois par mois. Ce qui est retenu arrive chez
   tout le monde avec la mise à jour des 30 jours (`NOUVEAUTES.md`) : la méthode

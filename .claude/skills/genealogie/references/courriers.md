@@ -44,6 +44,12 @@ Deux niveaux, selon `famille.json` → `messagerie` :
   collectivité choisir entre une réponse par courriel et un retour postal. Dans
   `arbre.json`, la lettre finit par « [Ton prénom et ton nom] / [Ton adresse
   postale] » : la page met le nom de la personne connectée.
+- Réponses aux autres généalogistes (MyHeritage, Geneanet…) : donner avant de
+  demander. Chaque réponse apporte quelque chose tiré des actes déjà lus (date,
+  parents, témoin, lien de parenté, référence de vue, photo proposée), pas
+  seulement des remerciements ou des questions. Garder dans un fichier ce que
+  chacun a donné et reçu. Dans la messagerie MyHeritage, coller le texte depuis le
+  presse-papiers : la frappe lettre par lettre en perd.
 - Copie d'un proche : seulement si `famille.json` → `copie_courriers` le prévoit,
   pour les sujets qu'il indique.
 

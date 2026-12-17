@@ -18,6 +18,11 @@ ne pas le changer une fois publié.
   et à la fin de chaque séance : relève de la boîte (si branchée), registre des
   demandes, reports dans l'arbre, page reconstruite, Git. Claude ne fait pas son
   compte rendu tant qu'il ne répond pas « OK ».
+- **[méthode] Droits sur les contributions** — à ta première proposition
+  d'amélioration, Claude te demande une seule fois si tu acceptes que les droits
+  sur tes contributions validées reviennent au créateur du template, et retient ta
+  réponse. Chaque envoi demande toujours ton accord. Fichiers : `CONTRIBUTING.md`,
+  `references/retours.md`.
 - **[méthode] Registre des demandes d'actes** — chaque demande (mairie, archives)
   porte un état précis dans `arbre.json` (à faire, brouillon, envoyée, acte attendu
   par la poste, action de votre part, close). `python3 outils/demarches.py` liste

@@ -24,3 +24,5 @@ jamais. Il est vide au départ.
 ## Services d'archives
 
 ## Outils et navigateur
+
+- **Visionneuse d'archives toute blanche** : un onglet qui a beaucoup servi peut afficher une page vide, même à la première vue (constaté aux Archives de la Moselle). Ouvrir un onglet neuf avec la même adresse : l'image revient. Ce n'est pas un blocage du site.

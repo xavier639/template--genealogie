@@ -10,8 +10,13 @@ ne pas le changer une fois publié.
 
 - **[méthode] Un mois avant de relancer une mairie** — Claude attend au moins
   un mois après l'envoi avant de proposer une relance, surtout pour une première
-  demande : les mairies et les archives répondent quand elles peuvent.
-  `outils/demarches.py` signale une relance à 30 jours (21 auparavant).
+  demande : les mairies et les archives répondent quand elles peuvent. Tant que
+  le registre n'est pas mis à jour (entrée suivante), Claude applique le mois
+  même si `demarches.py` affiche « à relancer » plus tôt.
+- **[fonction] Registre des demandes : relance à 30 jours** — `outils/demarches.py`
+  ne signale une relance qu'après 30 jours (`RELANCE_JOURS`, 21 auparavant), en
+  accord avec la règle du mois. Une ligne change ; pour revenir en arrière,
+  remettre 21.
 - **[méthode] Liste « À trancher »** — `A-TRANCHER.md`, à la racine, rassemble
   tout ce qui attend une décision : une partie écrite à la main (décisions en
   attente, branches en pause), puis, refaites à chaque `construire.py`, les

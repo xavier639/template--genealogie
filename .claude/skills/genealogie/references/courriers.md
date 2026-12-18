@@ -99,6 +99,7 @@ Pour qui veut que Claude prépare les courriels dans sa boîte et relève les r�
   `familles_demarches`), hors de la boîte de réception. Remettre les libellés sur
   le fil après chaque envoi : l'envoi d'un brouillon peut les retirer.
 - **Registre des demandes** : chaque démarche d'arbre.json porte `etat` (a_faire, brouillon, envoye, attente_courrier, attente_xavier, close, sans_objet ; `attente_xavier` = action de l'utilisateur attendue), `etat_verifie_le`, `envoye_le` et, si besoin, `prochaine_action` / `relance_pas_avant`. Ne jamais annoncer l'état d'une demande de mémoire ni d'après un résumé : lancer `python3 outils/demarches.py`, vérifier dans la boîte et le journal, et mettre `etat` à jour dans le même commit que toute réponse, tout envoi ou toute clôture.
+- **Délai avant relance** : un mois au moins après l'envoi avant de relancer une demande d'acte, surtout la première fois qu'on écrit à une mairie ou à un service d'archives. Ils répondent quand ils peuvent : il faut leur laisser du temps. `outils/demarches.py` signale une relance à partir de `RELANCE_JOURS` (30 depuis décembre 2026) : si ton registre affiche encore « à relancer » avant un mois, c'est la règle du mois qui compte.
 - **Relever la boîte** : de soi-même, une fois par jour au début de la séance, pour
   toutes les demandes en cours, sans attendre que la personne le rappelle. Chaque
   réponse est exploitée (acte → arbre et journal), rangée, ou donne lieu à une action

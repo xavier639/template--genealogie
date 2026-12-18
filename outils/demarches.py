@@ -21,7 +21,7 @@ ETATS = {
     "sans_objet": "Sans objet",
 }
 OUVERTS = ["attente_xavier", "brouillon", "a_faire", "attente_courrier", "envoye"]
-RELANCE_JOURS = 21
+RELANCE_JOURS = 30  # un mois au moins avant toute relance, surtout pour une première demande
 
 def jour(s):
     try: return datetime.datetime.strptime(s, "%d/%m/%Y").date()

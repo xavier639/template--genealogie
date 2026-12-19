@@ -115,6 +115,9 @@ que soit la phrase.
    d'abord pour toute personne née après 1870, puis tables décennales et registres
    de la commune où la famille vit. Navigation : règles anti-robot ci-dessous.
 6. **Lire l'acte** sur l'image (`references/lire-un-acte.md`) et le transcrire.
+   En complément, pour raconter la vie (foyer, métier, départ, guerre) : recensements,
+   matricules, notaires, presse, annuaires (`references/sources-histoires.md`). Ces
+   sources ne prouvent pas un lien et ne changent jamais la fiabilité.
 7. **Mettre à jour l'arbre**, enregistrer, dire que c'est enregistré (ci-dessous).
    Si l'ancêtre direct qu'on vient d'ajouter est **né hors de France**, et que ce
    pays n'a encore jamais été signalé (voir `journal.md`), prévenir une fois : ce

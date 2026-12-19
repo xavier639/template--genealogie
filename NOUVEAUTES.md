@@ -8,6 +8,12 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[méthode] Sources qui racontent une vie** — `references/sources-histoires.md` :
+  recensements, fiches matricules, successions et notaires, presse ancienne,
+  annuaires et listes électorales, lus en complément de l'état civil pour le
+  foyer, le métier, le départ ou la guerre. Ils ne prouvent pas un lien et ne
+  changent ni la fiabilité ni la certitude d'une fiche ; l'archive et le récit
+  familial restent séparés.
 - **[fonction] Page de l'arbre à jour (19/12)** — reprise de l'atelier d'origine :
   page plus lisible (texte en 16 px, rien sous 12 px, contrastes RGAA 3.2 et
   3.3, petits boutons d'au moins 24 px, `lang="fr"`) ; un seul affichage pour

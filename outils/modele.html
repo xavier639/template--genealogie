@@ -1219,8 +1219,24 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
 .effectifs .eff-note { margin: 8px 0 0; font-size: 11.5px; line-height: 1.35; color: var(--encre-2); }
 .effectifs .eff-note b { color: var(--encre); font-weight: 600; font-variant-numeric: tabular-nums; }
 @media (max-width: 900px) { .effectifs { margin-top: 6px; padding: 8px 10px; max-width: none; } .effectifs dd { font-size: 15px; } .effectifs .eff-note { display: none; } }
+/* Grand écran : la colonne de gauche (en-tête et menu) est un seul bloc, qui défile seul si la fenêtre
+   est basse. La grille n'a que deux lignes : la zone principale puis le pied (19/12/2026). */
+aside.laterale { display: contents; }
+header.tete, nav.onglets, .pied { flex-shrink: 0; }
+@media (min-width: 1100px) {
+  body { grid-template-rows: minmax(0, 1fr) auto; }
+  aside.laterale {
+    display: flex; flex-direction: column; grid-column: 1; grid-row: 1 / -1; min-height: 0;
+    overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-bottom: 12px;
+  }
+  aside.laterale > * { flex: none; }
+  aside.laterale nav.onglets { position: static; }
+  main { grid-column: 2; grid-row: 1; min-height: 0; }
+  .pied { grid-column: 2; grid-row: 2; }
+}
 </style>
 
+<aside class="laterale">
 <header class="tete">
   <svg class="marque" viewBox="0 0 48 48" aria-hidden="true"><ellipse class="orbite" cx="24" cy="24" rx="20" ry="7.2" transform="rotate(58 24 24)"/><ellipse class="orbite" cx="24" cy="24" rx="20" ry="7.2" transform="rotate(-58 24 24)"/><circle class="soleil" cx="24" cy="24" r="5.4"/><circle class="astre l1" cx="13.40" cy="7.04" r="3.6"/><circle class="astre l2" cx="34.60" cy="7.04" r="3.6"/><circle class="astre l3" cx="34.60" cy="40.96" r="3.6"/><circle class="astre l4" cx="13.40" cy="40.96" r="3.6"/></svg>
   <div class="titres">
@@ -1248,6 +1264,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
   <button role="tab" id="tab-liste" aria-selected="false" data-vue="liste"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/> <path d="M16 3.128a4 4 0 0 1 0 7.744"/> <path d="M22 21v-2a4 4 0 0 0-3-3.87"/> <circle cx="9" cy="7" r="4"/></svg>Toutes les personnes</button>
   <button role="tab" id="tab-motifs" aria-selected="false" data-vue="motifs"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/> <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></svg>Patterns et statistiques de famille</button>
 </nav>
+</aside>
 
 <main>
   <section class="vue vue-arbre" id="vue-arbre">

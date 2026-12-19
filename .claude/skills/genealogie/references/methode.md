@@ -139,6 +139,9 @@ recherches réelles. Les exemples à noms sont inventés et signalés comme tels
   1810-1815 ne prévoient pas les parents, et un décès tardif peut recopier la
   naissance d'un homonyme. Les actes contemporains, où le parent est présent,
   priment ; le conflit est noté et signalé, jamais tranché en silence.
+  Un index nominatif des décès (MyHeritage, Filae, Geneanet), interrogé par nom et
+  département, trouve l'acte plus vite que les tables. L'âge au décès peut aussi
+  corriger de dix ans une naissance supposée : revoir alors quels registres chercher.
 - **Décès de jeunes parents = double génération** : le décès d'un adulte mort jeune
   nomme ses parents, et ses déclarants sont souvent le père et l'aïeul. Un acte de
   décès qui donne parents et commune de naissance est à préférer au mariage quand

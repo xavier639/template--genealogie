@@ -534,59 +534,6 @@ body.arbre-vide .barre-arbre, body.arbre-vide #cadre, body.arbre-vide #legende, 
 }
 
 
-/* ---- Frise du temps : bandes d'époques, barres de vie par génération, panneau « a connu » ---- */
-:root { --ep1: oklch(94.5% 0.028 140); --ep2: oklch(94.5% 0.028 35); --ep3: oklch(94.5% 0.028 265); --ep4: oklch(94.5% 0.028 80); --ep5: oklch(94.5% 0.028 185); --ep6: oklch(94.5% 0.028 330); --ep7: oklch(94.5% 0.028 225); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ep1: oklch(25% 0.03 140); --ep2: oklch(25% 0.03 35); --ep3: oklch(25% 0.03 265); --ep4: oklch(25% 0.03 80); --ep5: oklch(25% 0.03 185); --ep6: oklch(25% 0.03 330); --ep7: oklch(25% 0.03 225); } }
-:root[data-theme="dark"] { --ep1: oklch(25% 0.03 140); --ep2: oklch(25% 0.03 35); --ep3: oklch(25% 0.03 265); --ep4: oklch(25% 0.03 80); --ep5: oklch(25% 0.03 185); --ep6: oklch(25% 0.03 330); --ep7: oklch(25% 0.03 225); }
-.frise-vue { display: grid; gap: 14px; }
-.frise-tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px; }
-.frise-tete h2 { font-family: var(--f-titre); font-weight: 400; font-size: 34px; line-height: 1.05; margin: 0; text-wrap: balance; }
-.frise-tete p { margin: 6px 0 0; color: var(--encre-2); max-width: 65ch; }
-.frise-choix { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.frise-choix .lbl { font-size: 12px; color: var(--encre-2); }
-.frise-choix .bouton[aria-pressed="true"] { border-color: var(--tampon); color: var(--tampon); font-weight: 600; }
-.frise-cadre { overflow-x: auto; border: 1px solid var(--filet); border-radius: 6px; background: var(--carte); box-shadow: 0 18px 40px -30px var(--ombre); }
-.frise-grille { position: relative; padding: 64px 0 18px; min-width: 100%; }
-.frise-fond { position: absolute; top: 0; bottom: 0; left: var(--lab); right: 0; pointer-events: none; }
-.epoque { position: absolute; top: 0; bottom: 0; background: var(--ep, var(--ep1)); }
-.epoque span { position: sticky; left: 0; display: block; padding: 8px 8px 0; font-family: var(--f-titre); font-size: 15px; line-height: 1.1; color: var(--encre); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.e1 { --ep: var(--ep1); } .e2 { --ep: var(--ep2); } .e3 { --ep: var(--ep3); } .e4 { --ep: var(--ep4); } .e5 { --ep: var(--ep5); } .e6 { --ep: var(--ep6); } .e7 { --ep: var(--ep7); }
-.graduation { position: absolute; top: 30px; bottom: 0; border-left: 1px dashed var(--filet); }
-.graduation span { position: absolute; top: 0; left: 4px; font-family: var(--f-cote); font-size: 11px; color: var(--encre-2); }
-.evt { position: absolute; top: 46px; bottom: 0; border-left: 1.5px solid var(--mat); opacity: 0.35; pointer-events: auto; }
-.evt span { display: none; }
-.aujourdhui { position: absolute; top: 30px; bottom: 0; border-left: 2px solid var(--tampon); }
-.frise-gen { position: relative; z-index: 1; padding: 14px 0 4px 10px; font-family: var(--f-cote); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--encre-2); }
-.frise-gen span { background: var(--carte); padding: 1px 6px; border-radius: 3px; }
-.frise-ligne { position: relative; height: 26px; }
-.frise-nom { position: sticky; left: 0; z-index: 2; width: var(--lab); height: 26px; padding: 0 10px; border: 0; text-align: left; cursor: pointer; background: var(--carte); color: var(--encre); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-right: 1px solid var(--filet); }
-.frise-nom b { font-family: var(--f-nom); font-weight: 400; }
-.barre { position: absolute; top: 4px; height: 18px; padding: 0 6px; border: 0; border-radius: 9px; cursor: pointer; background: var(--c); color: var(--sur-plein); font-family: var(--f-cote); font-size: 10.5px; line-height: 18px; text-align: left; overflow: hidden; white-space: nowrap; box-shadow: 0 2px 6px -3px var(--ombre); }
-.barre.deb-flou { border-top-left-radius: 2px; border-bottom-left-radius: 2px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18px); mask-image: linear-gradient(90deg, transparent, #000 18px); }
-.barre.fin-floue { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); }
-.barre.deb-flou.fin-floue { -webkit-mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 24px), transparent); }
-.barre:hover, .barre:focus-visible { filter: brightness(1.12); }
-.barre.choisie { outline: 2.5px solid var(--encre); outline-offset: 2px; }
-.frise-detail { position: sticky; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); z-index: 5; max-height: 45vh; overflow: auto; }
-.frise-detail > .vide-h { display: inline-block; margin: 0; padding: 6px 12px; border-radius: 999px; background: var(--encre); color: var(--papier); font-style: normal; font-size: 13px; }
-.frise-detail .carte-detail { background: var(--carte); border: 1px solid var(--filet); border-radius: 6px; padding: 14px 16px; display: grid; gap: 6px; max-width: 760px; box-shadow: 0 18px 50px -12px var(--ombre); }
-.carte-detail { position: relative; }
-.fermer-detail { position: absolute; top: 6px; right: 8px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: none; color: var(--encre-2); font-size: 22px; line-height: 1; cursor: pointer; }
-.fermer-detail:hover { background: var(--papier); color: var(--encre); }
-.carte-detail h3 { padding-right: 36px; font-family: var(--f-titre); font-weight: 400; font-size: 24px; margin: 0; }
-.carte-detail h3 b { font-family: var(--f-nom); font-weight: 400; }
-.intro-v { margin: 6px 0 0; font-weight: 600; }
-.vecu { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 4px 16px; }
-.vecu li { display: flex; gap: 8px; align-items: baseline; font-size: 14px; }
-.vecu b { font-family: var(--f-cote); color: var(--mat); }
-.vecu .age { margin-left: auto; font-family: var(--f-cote); font-size: 12px; color: var(--encre-2); white-space: nowrap; }
-.frise-note { font-size: 12px; color: var(--encre-2); margin: 4px 0 0; }
-.carte-detail .bouton { justify-self: start; margin-top: 6px; }
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes pousse { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  .barre { transform-origin: left center; animation: pousse 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
-}
-@media (max-width: 900px) { .frise-tete h2 { font-size: 26px; } .frise-nom { font-size: 12px; } }
 
 
 /* ---- Questions : barre « Pour qui ? », destinataire en tête, archives repliables ---- */
@@ -990,7 +937,7 @@ nav.onglets {
 .segment { border-radius: 999px; padding: 3px; }
 .segment button { border-radius: 999px; padding: 5px 12px; }
 .segment button[aria-pressed="true"] { background: var(--encre); color: var(--papier); box-shadow: none; }
-.racines .bouton[aria-pressed="true"], .frise-choix .bouton[aria-pressed="true"], .q-qui .bouton[aria-pressed="true"] {
+.racines .bouton[aria-pressed="true"], .q-qui .bouton[aria-pressed="true"] {
   background: color-mix(in oklch, var(--tampon) 12%, var(--carte)); border-color: var(--tampon); color: var(--tampon);
 }
 .mini { border-radius: 8px; }
@@ -1083,7 +1030,7 @@ nav.onglets {
 .zone-avis textarea, .question textarea { border-radius: 14px; padding: 10px 12px; }
 
 /* Cartes des autres vues. */
-.carte-v, .question, .croise, .nouveautes, .tableau, .carte-cadre, .carte-liste, .frise-cadre, .frise-detail .carte-detail {
+.carte-v, .question, .croise, .nouveautes, .tableau, .carte-cadre, .carte-liste {
   border-radius: 20px; border-color: var(--filet); box-shadow: 0 1px 2px var(--ombre), 0 18px 36px -30px var(--ombre);
 }
 .carte-v { padding: 14px 16px; }
@@ -1110,12 +1057,6 @@ th { font-family: var(--f-cote); font-weight: 500; font-size: 10.5px; }
 .chap h3 b, .croise h3 b { font-family: var(--f-texte); font-weight: 700; }
 .acte-h img { border-radius: 12px; transform: none; filter: none; box-shadow: 0 10px 22px -14px var(--ombre); }
 
-/* Frise du temps. */
-.frise-tete h2 { font-family: var(--f-titre); font-weight: 600; font-size: 30px; letter-spacing: -0.025em; }
-.epoque span { font-family: var(--f-texte); font-weight: 600; font-size: 13px; }
-.barre { border-radius: 999px; font-family: var(--f-cote); }
-.frise-nom b { font-family: var(--f-texte); font-weight: 700; }
-.frise-gen span { border-radius: 999px; padding: 2px 8px; }
 
 /* Une seule entrée en douceur, à l'ouverture. */
 @media (prefers-reduced-motion: no-preference) {
@@ -1137,19 +1078,18 @@ th { font-family: var(--f-cote); font-weight: 500; font-size: 10.5px; }
   .fiche { border-radius: 24px 24px 0 0; }
   .intro-h h2 { font-size: 26px; } .lignee h2, .croisements > h2 { font-size: 23px; }
   .chap { grid-template-columns: 48px minmax(0, 1fr); } .chap .an { font-size: 14px; }
-  .frise-tete h2 { font-size: 23px; }
 }
 /* ==== Refonte UX : Geist pour la lisibilité, barre latérale sur grand écran,
    cases allégées (le détail est dans la fiche), recherche rapide ⌘K. ==== */
 body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; font-feature-settings: "ss01", "cv11"; }
-.compte, .reglette span, .score, .date, .barre, th, .cmd.niveau { font-family: var(--f-texte); font-variant-numeric: tabular-nums; }
+.compte, .reglette span, .score, .date, th, .cmd.niveau { font-family: var(--f-texte); font-variant-numeric: tabular-nums; }
 .compte { font-size: 12.5px; }
 .reglette span { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
 .tete h1 { font-weight: 650; letter-spacing: -0.03em; }
 .fiche h2 { font-weight: 650; font-size: 26px; letter-spacing: -0.03em; }
 .fiche h2 b, .carte-v h3 b { font-weight: 700; }
 .fiche h3.sec { font-family: var(--f-texte); font-weight: 600; font-size: 11.5px; letter-spacing: 0.07em; }
-.intro-h h2, .lignee h2, .croisements > h2, .frise-tete h2, .pile h2, .groupe-q { font-weight: 650; letter-spacing: -0.03em; }
+.intro-h h2, .lignee h2, .croisements > h2, .pile h2, .groupe-q { font-weight: 650; letter-spacing: -0.03em; }
 .chap .an { font-weight: 600; font-variant-numeric: tabular-nums; }
 .bloc-certitude .score { font-family: var(--f-titre); font-weight: 650; }
 .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -1305,7 +1245,6 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
   <button role="tab" id="tab-histoires" aria-selected="false" data-vue="histoires"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16"/> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>Histoires de famille</button>
   <button role="tab" id="tab-carte" aria-selected="false" data-vue="carte"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/> <path d="M15 5.764v15"/> <path d="M9 3.236v15"/></svg>Carte</button>
   <button role="tab" id="tab-heros" aria-selected="false" data-vue="heros"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/> <path d="M11 12 5.12 2.2"/> <path d="m13 12 5.88-9.8"/> <path d="M8 7h8"/> <circle cx="12" cy="17" r="5"/> <path d="M12 18v-2h-.5"/></svg>Héros</button>
-  <button role="tab" id="tab-frise" aria-selected="false" data-vue="frise"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/> <path d="M16 2v3"/> <path d="M3 9h18"/> <path d="M8 2v3"/> <path d="M17 13h-6"/> <path d="M13 17H7"/> <path d="M7 13h.01"/> <path d="M17 17h.01"/></svg>Frise du temps</button>
   <button role="tab" id="tab-liste" aria-selected="false" data-vue="liste"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/> <path d="M16 3.128a4 4 0 0 1 0 7.744"/> <path d="M22 21v-2a4 4 0 0 0-3-3.87"/> <circle cx="9" cy="7" r="4"/></svg>Toutes les personnes</button>
   <button role="tab" id="tab-motifs" aria-selected="false" data-vue="motifs"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/> <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></svg>Patterns et statistiques de famille</button>
 </nav>
@@ -1515,18 +1454,6 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
       <tbody id="corps-liste"></tbody>
     </table></div>
   </section>
-  <section class="vue" id="vue-frise" hidden>
-    <div class="frise-vue">
-      <div class="frise-tete">
-        <div><h2>La famille à travers l'Histoire</h2>
-        <p>Chaque barre est une vie, de la naissance à la mort, rangée par génération. Les bandes de couleur sont les grandes époques de la France. Touche une barre pour voir ce que la personne a traversé.</p></div>
-        <div class="frise-choix" id="frise-choix" role="group" aria-label="Ancêtres de"></div>
-      </div>
-      <div class="frise-cadre" id="frise-cadre"><div class="frise" id="frise"></div></div>
-      <div class="frise-detail" id="frise-detail" aria-live="polite"></div>
-    </div>
-  </section>
-
   <section class="vue" id="vue-carte" hidden>
     <div class="carte-vue">
       <div class="carte-barre" id="carte-barre"></div>
@@ -1892,7 +1819,6 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
   var VIDE = !D.personnes.length || !P.has(racine);
   var VUES_VIDES = {
     histoires: "Les histoires de chaque lignée s'écriront ici, à partir des actes retrouvés.",
-    frise: "La frise placera la vie de chacun face aux grandes dates de l'Histoire.",
     heros: "Les soldats, résistants et destins singuliers de la famille apparaîtront ici, chacun avec le document qui le prouve.",
     carte: "La carte placera les naissances, mariages et décès de la famille.",
     liste: "Toutes les personnes de l'arbre seront listées ici.",
@@ -4559,7 +4485,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     if (v !== "raconter" && AENV.recit && !document.getElementById("vue-raconter").hidden) bandeau("recit");
     if (v !== "arbre" && choisi && AENV["avis:" + choisi] && !document.getElementById("vue-arbre").hidden) bandeau("avis:" + choisi);
     document.body.classList.toggle("sur-arbre", v === "arbre");
-    ["histoires", "frise", "arbre", "raconter", "demarches", "valider", "questions", "liste", "carte", "heros", "motifs"].forEach(function (x) {
+    ["histoires", "arbre", "raconter", "demarches", "valider", "questions", "liste", "carte", "heros", "motifs"].forEach(function (x) {
       document.getElementById("vue-" + x).hidden = x !== v;
       document.getElementById("tab-" + x).setAttribute("aria-selected", String(x === v));
     });
@@ -4570,7 +4496,6 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
     }
     if (v === "carte") dessinerCarte();
     if (v === "histoires") dessinerHistoires();
-    if (v === "frise") dessinerFrise();
     if (v === "heros") dessinerHeros();
     if (v === "motifs") dessinerMotifs();
     if (v === "raconter") dessinerRaconter();
@@ -5530,111 +5455,7 @@ body { font-size: 15px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
   }
 
 
-  // ---------- Frise du temps ----------
-  // Une barre par ancêtre (de la personne choisie), de la naissance à la mort, rangée par génération (numéro Sosa) ;
-  // les grandes époques de la France en bandes de fond, des événements repères en traits verticaux.
-  var EPOQUES = [
-    { de: 1600, a: 1789, t: "Ancien Régime", k: 1 },
-    { de: 1789, a: 1815, t: "Révolution et Empire", k: 2 },
-    { de: 1815, a: 1848, t: "Restauration, monarchie de Juillet", k: 3 },
-    { de: 1848, a: 1870, t: "IIe République, Second Empire", k: 4 },
-    { de: 1870, a: 1940, t: "IIIe République", k: 5 },
-    { de: 1940, a: 1946, t: "Guerre", k: 6 },
-    { de: 1946, a: 2030, t: "IVe et Ve République", k: 7 }
-  ];
-  var EVENEMENTS = [
-    { a: 1685, t: "Révocation de l'édit de Nantes" }, { a: 1709, t: "Grand hiver et famine" }, { a: 1715, t: "Mort de Louis XIV" },
-    { a: 1789, t: "Prise de la Bastille" }, { a: 1793, t: "La Terreur" }, { a: 1804, t: "Sacre de Napoléon" },
-    { a: 1815, t: "Waterloo" }, { a: 1832, t: "Épidémie de choléra" }, { a: 1848, t: "Suffrage universel masculin" },
-    { a: 1870, t: "Guerre de 1870" }, { a: 1871, t: "Commune de Paris" }, { a: 1882, t: "École gratuite, laïque et obligatoire" },
-    { a: 1914, t: "Première Guerre mondiale" }, { a: 1918, t: "Grippe espagnole" }, { a: 1936, t: "Premiers congés payés" },
-    { a: 1939, t: "Seconde Guerre mondiale" }, { a: 1944, t: "Droit de vote des femmes" }, { a: 1958, t: "Ve République" },
-    { a: 1969, t: "Premier pas sur la Lune" }, { a: 1989, t: "Chute du mur de Berlin" }, { a: 2002, t: "Passage à l'euro" }, { a: 2020, t: "Covid-19" }
-  ];
-  var friseBase = null;
   function anNum(e) { return e && e.date ? parseInt(e.date.slice(0, 4), 10) : null; }
-  function vieAns(p) {
-    var n = anNum(p.naissance), m = anNum(p.deces), fin = new Date().getFullYear();
-    if (!n && !m) return null;
-    var nOk = !!n && !(p.naissance || {}).approx, mOk = !!m || !!p.vivant;
-    if (!n) n = m - 60;
-    if (!m) m = p.vivant || n > fin - 100 ? fin : Math.min(fin, n + 60);
-    return { n: n, m: m, nOk: nOk, mOk: mOk };
-  }
-  function dessinerFrise() {
-    var choix = (D.racines_rapides || [D.racine]).filter(function (i) { return P.has(i); });
-    if (!friseBase) friseBase = DEPART;
-    document.getElementById("frise-choix").innerHTML = '<span class="lbl">Ancêtres de</span>' + choix.map(function (i) {
-      return '<button class="bouton" data-base="' + esc(i) + '" aria-pressed="' + (i === friseBase) + '">' + esc(prenom(P.get(i))) + "</button>";
-    }).join("");
-    var so = calculerSosa(friseBase), lignes = [], sans = 0;
-    so.forEach(function (n, id) {
-      var p = P.get(id), v = vieAns(p); if (!v) { sans++; return; }
-      lignes.push({ id: id, p: p, n: n, g: Math.floor(Math.log2(n)), v: v });
-    });
-    lignes.sort(function (a, b) { return a.g - b.g || a.n - b.n; });
-    var A0 = Math.min.apply(null, lignes.map(function (l) { return l.v.n; })) - 10, A1 = new Date().getFullYear() + 4;
-    A0 = Math.floor(A0 / 10) * 10;
-    var cadre = document.getElementById("frise-cadre"), LAB = etroit.matches ? 120 : 190;
-    var px = Math.max(etroit.matches ? 3 : 2.2, (cadre.clientWidth - LAB - 16) / (A1 - A0));
-    var W = Math.round((A1 - A0) * px), x = function (a) { return Math.round((a - A0) * px); };
-    var h = '<div class="frise-grille" style="--lab:' + LAB + "px;width:" + (W + LAB) + 'px">';
-    // Bandes d'époques et graduations
-    h += '<div class="frise-fond">';
-    EPOQUES.forEach(function (e) {
-      var d = Math.max(e.de, A0), f = Math.min(e.a, A1); if (f <= d) return;
-      h += '<div class="epoque e' + e.k + '" style="left:' + x(d) + "px;width:" + (x(f) - x(d)) + 'px"><span>' + esc(e.t) + "</span></div>";
-    });
-    for (var a = Math.ceil(A0 / 50) * 50; a <= A1; a += 50) h += '<div class="graduation" style="left:' + x(a) + 'px"><span>' + a + "</span></div>";
-    EVENEMENTS.forEach(function (e) { if (e.a > A0 && e.a < A1) h += '<div class="evt" style="left:' + x(e.a) + 'px" title="' + esc(e.a + " · " + e.t) + '"><span>' + esc(e.t) + "</span></div>"; });
-    h += '<div class="aujourdhui" style="left:' + x(new Date().getFullYear()) + 'px"></div></div>';
-    var gPrec = -1;
-    lignes.forEach(function (l) {
-      if (l.g !== gPrec) {
-        gPrec = l.g;
-        var nomG = l.g === 0 ? "La personne choisie" : l.g === 1 ? "Parents" : l.g === 2 ? "Grands-parents" : l.g === 3 ? "Arrière-grands-parents" : "Génération " + (l.g + 1) + " · " + Math.pow(2, l.g) + " ancêtres possibles";
-        h += '<div class="frise-gen"><span>' + esc(nomG) + "</span></div>";
-      }
-      var br = l.p.branche === "conjoint" ? "perr" : l.p.branche === "maternelle" ? "mat" : "pat";
-      h += '<div class="frise-ligne"><button class="frise-nom" data-id="' + esc(l.id) + '">' + nomHtml(l.p) + "</button>"
-        + '<button class="barre t-' + br + (l.v.nOk ? "" : " deb-flou") + (l.v.mOk ? "" : " fin-floue") + '" data-id="' + esc(l.id) + '" style="left:' + (LAB + x(l.v.n)) + "px;width:" + Math.max(6, x(l.v.m) - x(l.v.n)) + 'px" aria-label="' + esc(nomTexte(l.p) + ", " + vie(l.p)) + '">'
-        + '<span class="ans">' + esc(vie(l.p)) + "</span></button></div>";
-    });
-    h += "</div>";
-    if (sans) h += '<p class="frise-note">' + sans + " ancêtre" + (sans > 1 ? "s" : "") + " sans aucune date ne " + (sans > 1 ? "sont" : "est") + " pas sur la frise.</p>";
-    document.getElementById("frise").innerHTML = h;
-    document.getElementById("frise-detail").innerHTML = '<p class="vide-h">Touche une barre : tu verras ici ce que la personne a vécu.</p>';
-    cadre.scrollLeft = cadre.scrollWidth;
-  }
-  function detailFrise(id) {
-    var p = P.get(id), v = vieAns(p); if (!p || !v) return;
-    var vecu = EVENEMENTS.filter(function (e) { return e.a >= v.n && e.a <= v.m && (v.mOk || e.a <= v.m); }).map(function (e) {
-      var age = e.a - v.n;
-      return "<li><b>" + e.a + "</b> " + esc(e.t) + (v.nOk ? ' <span class="age">' + (age === 0 ? "l'année de sa naissance" : age + " an" + (age > 1 ? "s" : "")) + "</span>" : "") + "</li>";
-    });
-    var lieu = p.naissance && p.naissance.lieu ? lieuCourt(p.naissance.lieu) : "", met = metierCourt(p);
-    document.getElementById("frise-detail").innerHTML = '<div class="carte-detail"><button class="fermer-detail" aria-label="Fermer">×</button><h3>' + nomHtml(p, true) + "</h3>"
-      + '<div class="info-h">' + esc([vie(p), lieu ? "né" + (p.sexe === "F" ? "e" : "") + " à " + lieu : "", met].filter(Boolean).join(" · ")) + "</div>"
-      + (vecu.length ? '<p class="intro-v">' + (p.sexe === "F" ? "Elle" : "Il") + " a connu :</p><ul class=\"vecu\">" + vecu.join("") + "</ul>" : '<p class="vide-h">Aucun des événements repères de la frise pendant sa vie connue.</p>')
-      + (!v.nOk || !v.mOk ? '<p class="frise-note">Une partie de ses dates est estimée : les âges sont approximatifs.</p>' : "")
-      + '<button class="bouton lien-fiche" data-id="' + esc(id) + '">Voir sa fiche dans l\'arbre</button></div>';
-  }
-  document.getElementById("vue-frise").addEventListener("click", function (e) {
-    if (e.target.closest(".fermer-detail")) {
-      document.getElementById("frise-detail").innerHTML = "";
-      Array.prototype.forEach.call(document.querySelectorAll(".barre.choisie"), function (x) { x.classList.remove("choisie"); });
-      return;
-    }
-    var b = e.target.closest("[data-base]");
-    if (b) { friseBase = b.getAttribute("data-base"); dessinerFrise(); return; }
-    var f = e.target.closest(".lien-fiche, .frise-nom"); if (f) { allerA(f.getAttribute("data-id"), true); return; }
-    var r = e.target.closest(".barre");
-    if (r) {
-      Array.prototype.forEach.call(document.querySelectorAll(".barre.choisie"), function (x) { x.classList.remove("choisie"); });
-      r.classList.add("choisie"); detailFrise(r.getAttribute("data-id"));
-    }
-  });
-
   // ---------- Liens directs ----------
   // #p=<id> ouvre la fiche, #q=jour la question du jour, #q=<id> une question, #v=<vue> un onglet.
   // L'adresse suit la fiche ouverte : copier l'adresse du navigateur suffit aussi.

@@ -14,6 +14,14 @@ ne pas le changer une fois publié.
   foyer, le métier, le départ ou la guerre. Ils ne prouvent pas un lien et ne
   changent ni la fiabilité ni la certitude d'une fiche ; l'archive et le récit
   familial restent séparés.
+- **[fonction] Page de l'arbre à jour (19/12)** — reprise de l'atelier d'origine :
+  page plus lisible (texte en 16 px, rien sous 12 px, contrastes RGAA 3.2 et
+  3.3, petits boutons d'au moins 24 px, `lang="fr"`) ; un seul affichage pour
+  tous (plus d'interrupteur Famille / Chercheur ni de cercles) ; frères et sœurs
+  en pistes comptés à part ; en-tête court sur téléphone et tablette ; « Toutes »
+  les générations sans plafond. La page peut aussi charger `arbre.json` à part
+  quand le site le publie séparément. Pour revenir en arrière : reprendre
+  l'ancien `outils/modele.html` dans l'historique.
 
 - **[méthode] Un mois avant de relancer une mairie** — Claude attend au moins
   un mois après l'envoi avant de proposer une relance, surtout pour une première

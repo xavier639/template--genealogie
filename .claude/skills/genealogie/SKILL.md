@@ -35,7 +35,7 @@ règle écrite dépend de l'attention ; ce contrôle, non. Ne jamais annoncer un
 |---|---|
 | `arbre.json` | les données : `personnes`, `propositions` (pistes), `questions`, `sources`, `demarches`, `racine`, `depart`, `certitudes` |
 | `famille.json` | réglages de la famille : `titre` ; `prenom_auteur` (prénom de qui tient l'arbre) ; `depart` (identifiant de la personne de départ) ; `raccourcis` (identifiants proposés en haut de l'arbre) ; `familles` (une à quatre : `{depart, nom, detail}`, les ancêtres de `depart` prennent la couleur de cette famille) ; `libelles_branches` (`paternelle`, `maternelle`, `conjoint` : noms des côtés, utilisés avec le champ `branche` de chaque fiche) ; `ordre_questions` (ordre des personnes à qui poser les questions) ; `familles_demarches` ; `mail_reponses` ; `copie_courriers` ; `vivants` (`inclus` / `exclus`) ; `messagerie` (`bouton` / `branchee`) |
-| `moi.json` | réglages de la personne : `prenom`, `systeme`, `email`, `dossier`, `modele_conseille_vu`, `debut`, `droits_contribution` (absent tant que la question n'a pas été posée, `references/retours.md` §4) |
+| `moi.json` | réglages de la personne : `prenom`, `systeme`, `email`, `dossier`, `modele_conseille_vu`, `debut`, `droits_contribution` (absent tant que la question n'a pas été posée, `references/retours.md` §4), `agents_paralleles` (« oui » / « non », absent tant que la question n'a pas été posée, voir « Agents et modèle ») |
 | `CLAUDE.md` | règles de la maison et réponses de la première séance |
 | `journal.md` | journal des séances : ce qui est fait, ce qui a échoué, point de reprise (on ajoute, on ne réécrit jamais) |
 | `lieux.md`, `demandes-actes.md` | histoire des communes ; suivi des demandes d'actes |
@@ -81,6 +81,9 @@ que soit la phrase.
 1. **Relire le contexte.** `CLAUDE.md`, `moi.json`, `famille.json`, puis la fin de
    `journal.md` : le dernier point de reprise, ce qui a échoué, ce qui reste. Ne
    refais pas une recherche déjà notée négative sans raison nouvelle.
+   Si `moi.json` → `agents_paralleles` est absent, pose la question avant de
+   commencer (voir « Agents et modèle ») ; s'il vaut « oui », prends ton périmètre
+   avec `outils/presence.py` avant de toucher à l'arbre.
 2. **Relire les avis de la famille.** Selon ce qui existe :
    - site en ligne : `python3 outils/rapatrier.py` copie la base dans
      `travail/site/docs.json` et dit ce qui est **nouveau** depuis la dernière
@@ -526,6 +529,23 @@ l'abonnement. Tableau, mise à jour des noms et garde-fous :
 (voir `references/conversation.md`), par agent. Chaque image remplit sa mémoire de travail : au-delà,
 il s'arrête à mi-chemin. Découper en plusieurs agents en parallèle ; une relance
 repart de son rapport et des vues déjà téléchargées.
+
+**Un autre agent en parallèle ?** Avant le premier travail sur l'arbre, si
+`moi.json` → `agents_paralleles` est absent, demande une fois : « Est-ce qu'un
+autre agent travaille aussi sur cet arbre en même temps que moi (une autre
+fenêtre Claude, Codex, Cursor, un agent en ligne) ? » Écris « oui » ou « non »
+dans `moi.json`. Redemande seulement si la personne parle d'un nouvel agent.
+- « non » : rien à faire, pas de fiche de présence.
+- « oui » : chaque agent prend son périmètre avant de commencer et le rend à la
+  fin : `python3 outils/presence.py prendre CLE "ce que je fais" --qui NOM`,
+  puis `rendre CLE`. Clés : `lignee:N` (ascendance du sosa N), `sosa:A-B` (une
+  plage, sosa comptés depuis la personne de départ), ou une clé libre comme
+  `archives:AD72`. Périmètre déjà pris (code 1) : en choisir un autre, sans
+  forcer. Deux agents sur des lignées différentes, c'est voulu ; sur le même
+  périmètre, jamais. Dépôt relié à GitHub : la fiche vit sur la branche git
+  `presence` ; sinon dans `travail/presence.json`, sur cet ordinateur.
+Les agents que tu lances toi-même dans la séance n'ont pas besoin de la fiche :
+tu leur donnes des tâches qui ne se recouvrent pas.
 
 ## Quand lire quel fichier
 

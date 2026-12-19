@@ -8,6 +8,13 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[méthode] Sources qui racontent une vie** — `references/sources-histoires.md` :
+  recensements, fiches matricules, successions et notaires, presse ancienne,
+  annuaires et listes électorales, lus en complément de l'état civil pour le
+  foyer, le métier, le départ ou la guerre. Ils ne prouvent pas un lien et ne
+  changent ni la fiabilité ni la certitude d'une fiche ; l'archive et le récit
+  familial restent séparés.
+
 - **[méthode] Un mois avant de relancer une mairie** — Claude attend au moins
   un mois après l'envoi avant de proposer une relance, surtout pour une première
   demande : les mairies et les archives répondent quand elles peuvent. Tant que

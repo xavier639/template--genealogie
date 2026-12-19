@@ -8,6 +8,14 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Page plus lisible (RGAA)** — `outils/modele.html` : texte courant
+  en 16 px et plus rien sous 12 px ; textes colorés du thème clair (orange « à
+  vérifier », vert, couleurs de branche) assombris pour atteindre 4,5:1 ;
+  bordures des champs et des boutons à 3:1 ; petits boutons de l'arbre d'au
+  moins 24 px ; cases de l'arbre un peu plus grandes ; `<!DOCTYPE html>` et
+  `lang="fr"`. Tout tient dans un bloc CSS commenté « Lisibilité et RGAA » en
+  fin de feuille de style : pour revenir en arrière, reprendre l'ancien modèle.
+
 - **[méthode] Un mois avant de relancer une mairie** — Claude attend au moins
   un mois après l'envoi avant de proposer une relance, surtout pour une première
   demande : les mairies et les archives répondent quand elles peuvent. Tant que

@@ -8,6 +8,12 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[méthode] Un autre agent en parallèle** — Claude demande une fois si un autre
+  agent (autre fenêtre Claude, Codex, Cursor, agent en ligne) travaille sur le même
+  arbre en même temps, et note la réponse dans `moi.json` (`agents_paralleles`).
+  Si oui, chacun prend son périmètre (une lignée, une plage de sosa, un service
+  d'archives) avec `outils/presence.py` et le rend à la fin : deux agents ne font
+  plus le même travail. Si non, rien ne change.
 - **[méthode] Sources qui racontent une vie** — `references/sources-histoires.md` :
   recensements, fiches matricules, successions et notaires, presse ancienne,
   annuaires et listes électorales, lus en complément de l'état civil pour le

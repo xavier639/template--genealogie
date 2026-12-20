@@ -46,6 +46,13 @@
   est permis s'il est un fait (une loi, un siège), jamais une supposition sur les
   sentiments ou les raisons.
 
+- **Acte de naissance cité dans un mariage de 1793 à l'an II** : l'officier recopie
+  souvent « vu l'acte de naissance de [l'époux] en date du …, qui constate qu'il est
+  né le … à … de … ». Lire cette ligne en entier avant de chercher le baptême : elle
+  donne le jour, la paroisse et le nom de la mère sous une autre graphie, ce qui
+  corrige aussi une lecture douteuse ailleurs dans l'acte. Elle est plus sûre que
+  l'âge déclaré, souvent faux d'un an ou deux.
+
 ## 3. Dates, âges, numéros
 
 - **La date d'une table annuelle est celle de la déclaration**, pas de la

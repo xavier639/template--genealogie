@@ -8,6 +8,11 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[méthode] Mariages de 1793 qui citent l'acte de naissance** — Claude lit en
+  entier la ligne « vu l'acte de naissance de … » d'un mariage révolutionnaire
+  avant de chercher le baptême : elle donne le jour, la paroisse et la graphie du
+  nom de la mère (`lire-un-acte.md` §2).
+
 - **[méthode] Un autre agent en parallèle** — Claude demande une fois si un autre
   agent (autre fenêtre Claude, Codex, Cursor, agent en ligne) travaille sur le même
   arbre en même temps, et note la réponse dans `moi.json` (`agents_paralleles`).

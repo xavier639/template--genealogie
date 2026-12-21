@@ -8,6 +8,12 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[méthode] Visionneuse d'archives : images d'un seul registre** — `outils/archives/visualiseur.py`
+  ne garde plus que les images de l'ark demandé. L'API de certaines visionneuses
+  (archives de l'Eure) renvoie aussi des images du registre voisin, et la liste
+  pouvait mélanger deux registres : la vue 340 tombait en 1717 dans un registre
+  annoncé 1738-1763. Rien à faire : les listes déjà enregistrées (`liste.json`)
+  peuvent être supprimées pour être refaites.
 - **[méthode] Un autre agent en parallèle** — Claude demande une fois si un autre
   agent (autre fenêtre Claude, Codex, Cursor, agent en ligne) travaille sur le même
   arbre en même temps, et note la réponse dans `moi.json` (`agents_paralleles`).

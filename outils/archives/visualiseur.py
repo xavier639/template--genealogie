@@ -39,7 +39,11 @@ def main():
         def pose(m):
             me = m["media"]
             for k, x in (me.items() if isinstance(me, dict) else enumerate(me)):
-                L[int(k)] = x["uuid"]
+                # l'API peut renvoyer des images d'un registre voisin : ne garder que celles de cet ark
+                if ((x.get("record") or {}).get("arkId") or {}).get("arkName", nom_ark) != nom_ark:
+                    continue
+                if 0 <= int(k) < len(L):
+                    L[int(k)] = x["uuid"]
         pose(m)
         while None in L:  # la fenêtre couvre la position demandée ± 7 : on avance par le dernier connu
             i = L.index(None)

@@ -1,4 +1,6 @@
-"""promouvoir.py <piste> <regle> [direct] [concordance] : transforme une piste père/mère en personne prouvée (règle des deux actes).
+"""promouvoir.py <piste> <regle> [direct] [concordance] : transforme une piste père, mère, frère, sœur ou enfant en personne prouvée (règle des deux actes).
+
+Rôles : pere/mere (devient parent de « pour ») ; fratrie (reçoit le père et la mère de « pour », qui doivent être des fiches) ; enfant (« pour » devient son père ou sa mère selon son sexe).
 
 À lancer depuis le dossier de l'arbre. Seulement quand la règle de validation est remplie (voir le skill).
 """
@@ -14,8 +16,14 @@ conc = sys.argv[4] if len(sys.argv) > 4 else "Second acte original lu qui énonc
 a = json.load(open('arbre.json'))
 L = a['personnes']; isd = isinstance(L, dict); P = {q['id']: q for q in (L.values() if isd else L)}
 x = next(y for y in a['propositions'] if y['id'] == pid)
-assert x['role'] in ('pere', 'mere'), x['role']
+role = x['role']
+if role not in ('pere', 'mere', 'fratrie', 'enfant'):
+    sys.exit(f"Rôle non promouvable : {role}")
 enfant = P[x['pour']]
+if role == 'fratrie' and not (enfant.get('pere') in P and enfant.get('mere') in P):
+    sys.exit(f"Refus : {enfant['id']} n'a pas ses deux parents en fiches ; un frère ou une sœur ne se rattache qu'à des parents prouvés.")
+if role == 'enfant' and enfant.get('sexe') not in ('M', 'F'):
+    sys.exit(f"Refus : sexe de {enfant['id']} inconnu.")
 a['propositions'].remove(x)
 p = dict(x['personne'])
 p.update({"id": pid, "branche": enfant.get("branche"), "fiabilite": "prouve", "certitude": 100, "valide_claude": True,
@@ -28,10 +36,15 @@ p.update({"id": pid, "branche": enfant.get("branche"), "fiabilite": "prouve", "c
 p['notes'] = (p.get('notes', '') + f" Validé(e) par la règle le {D:%d/%m/%Y} ; la personne peut l'annuler.").strip()
 if isd: L[pid] = p
 else: L.append(p)
-enfant[x['role']] = pid
+if role == 'fratrie':
+    p['pere'], p['mere'] = enfant['pere'], enfant['mere']
+elif role == 'enfant':
+    p['pere' if enfant['sexe'] == 'M' else 'mere'] = enfant['id']
+else:
+    enfant[role] = pid
 # relier au conjoint s'il est déjà personne
-autre = enfant.get('mere' if x['role'] == 'pere' else 'pere')
-if autre in P or autre == pid:
+autre = enfant.get('mere' if role == 'pere' else 'pere') if role in ('pere', 'mere') else None
+if autre and (autre in P or autre == pid):
     o = P.get(autre)
     if o:
         p.setdefault('conjoints', [])

@@ -24,6 +24,11 @@ ne pas le changer une fois publié.
   pouvait mélanger deux registres : la vue 340 tombait en 1717 dans un registre
   annoncé 1738-1763. Rien à faire : les listes déjà enregistrées (`liste.json`)
   peuvent être supprimées pour être refaites.
+- **[méthode] Rejeter une correspondance : lire la page, pas la liste** — le résumé de la liste peut
+  montrer l'âge d'un autre témoin ; on ouvre la page avant de rejeter, et « Annuler le rejet »
+  répare une erreur. Avec trois autres leçons : séries contrôlées page par page, homonyme
+  tranché par un acte de la même année, piste débloquée par sa naissance.
+
 - **[méthode] Un autre agent en parallèle** — Claude demande une fois si un autre
   agent (autre fenêtre Claude, Codex, Cursor, agent en ligne) travaille sur le même
   arbre en même temps, et note la réponse dans `moi.json` (`agents_paralleles`).

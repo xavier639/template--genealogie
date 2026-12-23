@@ -1514,6 +1514,11 @@ p, li { text-wrap: pretty; }
           <div class="segment pour-branches" role="group" aria-label="Frères, sœurs et descendants">
             <button data-fratrie="1" aria-pressed="true" title="Afficher ou cacher les frères, sœurs et descendants, à gauche"><span class="long">Frères, sœurs, descendants</span><span class="court">Fratrie</span></button>
           </div>
+          <div class="segment pour-eventail" role="group" aria-label="Largeur des parts de l'éventail">
+            <span class="lbl">Parts</span>
+            <button data-parts="ajustees" aria-pressed="true" title="Les branches connues s'élargissent, les branches vides se resserrent : les noms se lisent jusqu'à la dernière génération">Ajustées</button>
+            <button data-parts="egales" aria-pressed="false" title="Chaque ancêtre a la même largeur dans sa génération : on voit d'un coup d'œil ce qui manque">Égales</button>
+          </div>
           <div class="segment" role="group" aria-label="Générations affichées">
             <span class="lbl"><span class="long">Générations</span><span class="court">Gén.</span></span>
             <button data-gen="4" aria-pressed="false">4</button>
@@ -1634,6 +1639,7 @@ p, li { text-wrap: pretty; }
               <option value="1.5">Grande (≈ 10 pt, à lire à un pas du mur)</option>
             </select>
           </label>
+          <label class="coche" id="impr-ajuste-l"><input type="checkbox" id="impr-ajuste" checked> Éventail : élargir les branches connues, resserrer les vides (à partir de 6 générations)</label>
           <label class="coche"><input type="checkbox" id="impr-pistes"> Montrer aussi les pistes (en italique, à valider)</label>
         </details>
         <div class="apercu-impr" id="impr-apercu" aria-hidden="true"></div>
@@ -2113,15 +2119,16 @@ p, li { text-wrap: pretty; }
   // Réglages d'affichage (Branches ou Éventail, nombre de générations), gardés dans ce navigateur seulement.
   // « Famille » : les descendants des parents (frères, sœurs, neveux),
   // des grands-parents (oncles, cousins) ou des arrière-grands-parents de la personne choisie.
-  var mode = "branches", limite = 0, fratrieOn = true;
+  var mode = "branches", limite = 0, fratrieOn = true, partsEgales = false;
   try {
     var regl = JSON.parse(localStorage.getItem("arbre-affichage-2") || "{}");
     if (regl.mode === "eventail") mode = "eventail";
     // Le nombre de générations n'est pas gardé : on rouvre toujours sur toutes les générations ; on réduit
     // à 4 ou 6 si on le souhaite.
     if (regl.fratrie === false) fratrieOn = false;
+    if (regl.egales === true) partsEgales = true;
   } catch (e) {}
-  function garderReglages() { try { localStorage.setItem("arbre-affichage-2", JSON.stringify({ mode: mode, gen: limite, fratrie: fratrieOn })); } catch (e) {} }
+  function garderReglages() { try { localStorage.setItem("arbre-affichage-2", JSON.stringify({ mode: mode, gen: limite, fratrie: fratrieOn, egales: partsEgales })); } catch (e) {} }
   // Branches repliées ou dépliées à la main ; « forces » ouvre le chemin jusqu'à une personne cherchée.
   var fermes = new Set(), ouverts = new Set(), forces = new Set(), fratOuv = new Set();
   // Autres unions d'un ancêtre (conjoint sans enfant commun dans l'arbre) et la descendance de ce conjoint,
@@ -2526,20 +2533,9 @@ p, li { text-wrap: pretty; }
     REG = null;
     var maxG = Math.max(1, limite ? Math.min(profondeur(racine), limite - 1) : profondeur(racine));   // « Toutes » : jusqu'au plus ancien ancêtre connu
     var r0 = 80, W1 = 66, W2 = 130, NT = 4;   // anneaux 1 à 4 : texte le long de l'anneau ; au-delà : texte rayonnant
-    var rIn = function (g) { return g <= NT ? r0 + (g - 1) * W1 : r0 + NT * W1 + (g - 1 - NT) * W2; };
-    var rOut = function (g) { return rIn(g) + (g <= NT ? W1 : W2); };
-    var R = rOut(maxG), M = 14, cx = R + M, cy = R + M, T = 2 * (R + M);
-    // Zoom assez fort pour lire la plus petite part (environ 40 px de large à l'écran).
-    MAXS = Math.max(2.5, Math.min(40, 40 / (2 * Math.PI * (rIn(maxG) + rOut(maxG)) / 2 / Math.pow(2, maxG))));
-    // Encoche en bas (entre côté père et côté mère) pour numéroter les générations ; panneau des générations à droite.
-    // Côté père à gauche, côté mère à droite.
-    var GAP = 0.2, PW = 410, LT = T + PW, U = 2 * Math.PI - GAP;
-    var angle = function (f) { return -Math.PI + GAP / 2 + f * U; };
-    var pt = function (r, t) { return (cx + r * Math.sin(t)).toFixed(1) + " " + (cy - r * Math.cos(t)).toFixed(1); };
-    var secteur = function (r1, r2, t0, t1) {
-      var gd = t1 - t0 > Math.PI + 1e-6 ? 1 : 0;
-      return "M" + pt(r2, t0) + "A" + r2 + " " + r2 + " 0 " + gd + " 1 " + pt(r2, t1) + "L" + pt(r1, t1) + "A" + r1 + " " + r1 + " 0 " + gd + " 0 " + pt(r1, t0) + "Z";
-    };
+    var W3 = W2, NS = 8;   // parts ajustées : anneaux 5 à 8 allongés autant qu'il faut (W2), les suivants juste assez longs pour un nom (W3)
+    var rIn = function (g) { return g <= NT ? r0 + (g - 1) * W1 : r0 + NT * W1 + Math.min(g - 1 - NT, NS - NT) * W2 + Math.max(0, g - 1 - NS) * W3; };
+    var rOut = function (g) { return rIn(g) + (g <= NT ? W1 : g <= NS ? W2 : W3); };
     var segs = [];
     (function poser(id, k, g, anEnf) {
       var p = P.get(id);
@@ -2562,6 +2558,44 @@ p, li { text-wrap: pretty; }
         if (y) { segs.push({ k: 2 * k + j, g: g + 1, piste: y.piste, de: pid }); poserPiste(y.piste.id, 2 * k + j, g + 1); }
       });
     }
+    // Parts ajustées (à la 12e génération, 4 096 places égales pour quelques dizaines d'ancêtres : rien n'était
+    // lisible). On remonte des plus lointains vers le centre pour savoir la place que demande chaque branche (LP, LTR : largeur
+    // voulue en pixels), on allonge les anneaux jusqu'à ce que tout tienne, puis on partage le tour selon ces besoins.
+    var ajuste = !partsEgales && maxG > NT, bornes = new Map();
+    if (ajuste) {
+      var LP = 17, LTR = 5, tour = 2 * Math.PI - 0.2, besoin, tri = segs.slice().sort(function (x, y) { return y.g - x.g; });
+      for (W2 = 150; ; W2 += 10) {
+        W3 = Math.min(W2, 190);
+        besoin = new Map();
+        tri.forEach(function (s) {
+          var enHaut = (besoin.get(2 * s.k) || 0) + (besoin.get(2 * s.k + 1) || 0);
+          besoin.set(s.k, Math.max((s.p || s.piste ? LP : LTR) * 2 / (rIn(s.g) + rOut(s.g)), enHaut));
+        });
+        if ((besoin.get(2) || 0) + (besoin.get(3) || 0) <= tour || W2 >= 600) break;
+      }
+      bornes.set(1, [0, 1]);
+      tri.reverse().forEach(function (s) {
+        var pk = Math.floor(s.k / 2), b = bornes.get(pk); if (!b || bornes.has(s.k)) return;
+        var f = besoin.get(2 * pk) || 0, m = besoin.get(2 * pk + 1) || 0, c = f / (f + m);
+        // Parents : moitié-moitié si chaque côté tient dans sa moitié, comme dans l'éventail habituel.
+        if (pk === 1 && f && m && Math.max(f, m) <= tour / 2) c = 0.5;
+        var x = b[0] + (b[1] - b[0]) * c;
+        if (f) bornes.set(2 * pk, [b[0], x]);
+        if (m) bornes.set(2 * pk + 1, [x, b[1]]);
+      });
+    }
+    var R = rOut(maxG), M = 14, cx = R + M, cy = R + M, T = 2 * (R + M);
+    // Zoom assez fort pour lire la plus petite part (environ 40 px de large à l'écran).
+    MAXS = ajuste ? 4 : Math.max(2.5, Math.min(40, 40 / (2 * Math.PI * (rIn(maxG) + rOut(maxG)) / 2 / Math.pow(2, maxG))));
+    // Encoche en bas (entre côté père et côté mère) pour numéroter les générations ; panneau des générations à droite.
+    // Côté père à gauche, côté mère à droite.
+    var GAP = 0.2, PW = 410, LT = T + PW, U = 2 * Math.PI - GAP;
+    var angle = function (f) { return -Math.PI + GAP / 2 + f * U; };
+    var pt = function (r, t) { return (cx + r * Math.sin(t)).toFixed(1) + " " + (cy - r * Math.cos(t)).toFixed(1); };
+    var secteur = function (r1, r2, t0, t1) {
+      var gd = t1 - t0 > Math.PI + 1e-6 ? 1 : 0;
+      return "M" + pt(r2, t0) + "A" + r2 + " " + r2 + " 0 " + gd + " 1 " + pt(r2, t1) + "L" + pt(r1, t1) + "A" + r1 + " " + r1 + " 0 " + gd + " 0 " + pt(r1, t0) + "Z";
+    };
     // Texte d'une part : le long de l'anneau si la part est large, sinon dans le sens du rayon ; toujours lisible.
     var largeur = { n: 0.55, nf: 0.64, an: 0.6 };
     function texte(lignes, g, t0, t1) {
@@ -2576,6 +2610,9 @@ p, li { text-wrap: pretty; }
         if (nb === 1 || l.length === 2) l = [{ t: l.slice(0, 2).map(function (x) { return x.t; }).join(" "), c: "nf" }];
         else l = [{ t: l[0].t + " " + l[1].t, c: "nf" }, l[2]];
         l = l.slice(0, nb);
+        // Une seule ligne : les dates suivent le nom quand elles tiennent.
+        var dates = nb === 1 && lignes[2] && lignes[2].t;
+        if (dates && Math.max(12, (l[0].t + " " + dates).length) * f * largeur.nf <= long) l[0] = { t: l[0].t + " " + dates, c: "nf" };
       }
       var deg = tm * 180 / Math.PI, rot = tang ? deg : deg - 90;
       if (rot > 90) rot -= 180; else if (rot < -90) rot += 180;
@@ -2598,7 +2635,7 @@ p, li { text-wrap: pretty; }
     for (g = 1; g <= maxG; g++) stat[g] = { n: 0, ans: [] };
     segs.forEach(function (s) { if (s.p) { stat[s.g].n++; if (s.an && !s.est) stat[s.g].ans.push(s.an); } });
     segs.forEach(function (s) {
-      var n = Math.pow(2, s.g), t0 = angle((s.k - n) / n), t1 = angle((s.k - n + 1) / n);
+      var n = Math.pow(2, s.g), bo = bornes.get(s.k) || [(s.k - n) / n, (s.k - n + 1) / n], t0 = angle(bo[0]), t1 = angle(bo[1]);
       var cls, lignes, lab, id, o = "";
       if (s.p) {
         var v = verdictDe(s.p.id);
@@ -2901,11 +2938,14 @@ p, li { text-wrap: pretty; }
     Array.prototype.forEach.call(document.querySelectorAll("#reglages button[data-mode]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-mode") === mode)); });
     Array.prototype.forEach.call(document.querySelectorAll("#reglages button[data-gen]"), function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-gen") === limite)); });
     Array.prototype.forEach.call(document.querySelectorAll("#reglages button[data-fratrie]"), function (b) { b.setAttribute("aria-pressed", String(fratrieOn)); });
+    Array.prototype.forEach.call(document.querySelectorAll("#reglages button[data-parts]"), function (b) { b.setAttribute("aria-pressed", String((b.getAttribute("data-parts") === "egales") === partsEgales)); });
     cadre.setAttribute("aria-label", mode === "eventail" ? "Éventail des ancêtres" : "Arbre des ancêtres, frères, sœurs et descendants");
   }
   document.getElementById("reglages").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-fratrie]");
     if (b) { fratrieOn = !fratrieOn; garderReglages(); majReglages(); dessinerArbre(); vueDepart(true); return; }
+    b = e.target.closest("button[data-parts]");
+    if (b) { partsEgales = b.getAttribute("data-parts") === "egales"; garderReglages(); majReglages(); dessinerArbre(); toutVoir(true); return; }
     b = e.target.closest("button[data-mode]");
     if (b) {
       if (b.getAttribute("data-mode") === mode) return;
@@ -6565,7 +6605,7 @@ p, li { text-wrap: pretty; }
     function metier(p) { try { return metierCourt(p); } catch (err) { return p.profession || ""; } }
     // Les cinq lignes d'une case : prénoms, NOM, années, métier, lieu de vie.
     // Réglages du dessin : numéros de case (renvoient aux fiches) et branche choisie (le reste est estompé).
-    var OPT = { num: false, br: "tous" };
+    var OPT = { num: false, br: "tous", ajuste: true };
     // Branche d'un numéro Sosa : côté du père (2, 4-5, 8-11…), côté de la mère, ou remontée du nom (1, 2, 4, 8…).
     function dansBranche(n, br) {
       if (n === 1 || !br || br === "tous") return true;
@@ -6601,17 +6641,46 @@ p, li { text-wrap: pretty; }
       var epais = function (g) { return g <= 2 ? TT : TR; };
       var besoin = function (g) { return g <= 2 ? LT * Math.pow(2, g) / Math.PI - TT / 2 : HL * Math.pow(2, g) / Math.PI; };
       var rin = [0, R0];
-      for (var g = 2; g <= G - 1; g++) rin[g] = Math.max(rin[g - 1] + epais(g - 1), besoin(g));
+      // Parts ajustées, au-delà de 5 générations : chaque branche reçoit la largeur que demandent
+      // ses ancêtres connus, un parent inconnu ne prend qu'un trait. Les anneaux 2 à 4 s'allongent jusqu'à ce que tout tienne.
+      var ajuste = OPT.ajuste && G > 5, bornes = new Map(), sup = 0, g;
+      var haut = function (nl) { return nl >= 5 ? HL : FN * LH + (nl - 1) * FS * LH + 1.3; };
+      if (ajuste) {
+        var voulu = function (g) { return haut(g <= 3 ? 5 : g <= 5 ? 3 : g <= 7 ? 2 : 1); }, VIDE = 1.6, cles = [], place;
+        m.forEach(function (e, n) { var k = Math.floor(Math.log2(n)); if (n > 1) cles.push(n); if (k < G - 1) [2 * n, 2 * n + 1].forEach(function (x) { if (!m.has(x)) cles.push(x); }); });
+        cles.sort(function (a, b) { return b - a; });
+        for (sup = 0; sup < 2000; sup += 2) {
+          for (g = 2; g <= G - 1; g++) rin[g] = rin[g - 1] + epais(g - 1) + (g >= 3 && g <= 5 ? sup : 0);
+          place = new Map();
+          cles.forEach(function (n) {
+            var k = Math.floor(Math.log2(n));
+            place.set(n, Math.max((m.has(n) ? (k <= 2 ? Math.min(LT, 34) : voulu(k)) : VIDE) / rin[k], (place.get(2 * n) || 0) + (place.get(2 * n + 1) || 0)));
+          });
+          if ((place.get(2) || 0) + (place.get(3) || 0) <= Math.PI) break;
+        }
+        bornes.set(1, [0, 1]);
+        cles.reverse().forEach(function (n) {
+          var f = n >> 1, b = bornes.get(f); if (!b || bornes.has(n)) return;
+          var x = place.get(2 * f) || 0, y = place.get(2 * f + 1) || 0, c = f === 1 && Math.max(x, y) <= Math.PI / 2 ? 0.5 : x / (x + y), mil = b[0] + (b[1] - b[0]) * c;
+          bornes.set(2 * f, [b[0], mil]); bornes.set(2 * f + 1, [mil, b[1]]);
+        });
+      } else for (g = 2; g <= G - 1; g++) rin[g] = Math.max(rin[g - 1] + epais(g - 1), besoin(g));
       var Rmax = G > 1 ? rin[G - 1] + epais(G - 1) : R0, W = 2 * Rmax + 2, H = TITRE + Rmax + 10;
       var svg = el("svg", { viewBox: (-Rmax - 1) + " " + (-Rmax - TITRE) + " " + W + " " + H, "font-family": "Georgia, serif" });
       titre(svg, -Rmax, -Rmax - TITRE, entete[0], entete[1]);
       svg.appendChild(el("path", { d: "M" + (-R0) + " 0A" + R0 + " " + R0 + " 0 0 1 " + R0 + " 0Z", fill: "#fff", stroke: "#333", "stroke-width": 0.35 }));
       var g0 = el("g", { transform: "translate(0 " + (-R0 * 0.45).toFixed(1) + ")" }); bloc(g0, lignes(m.get(1), 1), 2 * R0 * 0.8); svg.appendChild(g0);
       var P0 = function (r, a) { return (r * Math.cos(a)).toFixed(2) + " " + (-r * Math.sin(a)).toFixed(2); };
+      // Anneaux allongés : le texte grandit avec la case (trois fois au plus).
+      var grossi = 1, gros = function (ep, ep0, arc, arc0) { grossi = ajuste ? Math.max(1, Math.min(3, ep / ep0, arc / arc0)) : 1; return grossi > 1.02 ? " scale(" + grossi.toFixed(2) + ")" : ""; };
       for (g = 1; g < G; g++) {
         var nb = Math.pow(2, g), r0 = rin[g], r1 = g + 1 < G ? rin[g + 1] : Rmax, pas = Math.PI / nb;
         for (var i = 0; i < nb; i++) {
           var n = nb + i, e = m.get(n), a0 = Math.PI - i * pas, a1 = a0 - pas;
+          if (ajuste) {
+            var bo = bornes.get(n); if (!bo) continue;
+            a0 = Math.PI * (1 - bo[0]); a1 = Math.PI * (1 - bo[1]);
+          }
           var d = "M" + P0(r0, a0) + "L" + P0(r1, a0) + "A" + r1 + " " + r1 + " 0 0 1 " + P0(r1, a1) + "L" + P0(r0, a1) + "A" + r0 + " " + r0 + " 0 0 0 " + P0(r0, a0) + "Z";
           svg.appendChild(el("path", { d: d, fill: e ? teinte(n) : "#fff", stroke: e ? "#555" : "#bbb", "stroke-width": e ? 0.25 : 0.18, "stroke-dasharray": e && !e.piste ? "" : "1.2 0.8" }));
           if (!e) continue;
@@ -6620,12 +6689,22 @@ p, li { text-wrap: pretty; }
           var am = (a0 + a1) / 2, deg = am * 180 / Math.PI, grp = el("g", { "font-style": e.piste ? "italic" : "normal", fill: hors ? "#666" : e.piste ? "#555" : "#000" }), gt;
           if (g <= 2) {
             var rm = (r0 + r1) / 2;
-            gt = el("g", { transform: "translate(" + (rm * Math.cos(am)).toFixed(2) + " " + (-rm * Math.sin(am)).toFixed(2) + ") rotate(" + (90 - deg).toFixed(1) + ")" });
-            bloc(gt, lignes(e, n), Math.min(LT, rm * pas * 0.95));
+            gt = el("g", { transform: "translate(" + (rm * Math.cos(am)).toFixed(2) + " " + (-rm * Math.sin(am)).toFixed(2) + ") rotate(" + (90 - deg).toFixed(1) + ")" + gros(r1 - r0, TT, rm * (a0 - a1), LT) });
+            bloc(gt, lignes(e, n), Math.min(LT, rm * (a0 - a1) * 0.95));
           } else {
             var rr = (r0 + r1) / 2, droite = deg < 90;
-            gt = el("g", { transform: "translate(" + (rr * Math.cos(am)).toFixed(2) + " " + (-rr * Math.sin(am)).toFixed(2) + ") rotate(" + (droite ? -deg : 180 - deg).toFixed(1) + ")" });
-            bloc(gt, lignes(e, n), r1 - r0 - 4);
+            gt = el("g", { transform: "translate(" + (rr * Math.cos(am)).toFixed(2) + " " + (-rr * Math.sin(am)).toFixed(2) + ") rotate(" + (droite ? -deg : 180 - deg).toFixed(1) + ")" + gros(r1 - r0, TR, r0 * (a0 - a1), HL) });
+            var l = lignes(e, n), nl = 5, arc = r0 * (a0 - a1) + 0.01;
+            if (ajuste) while (nl > 1 && haut(nl) > arc) nl--;
+            // Moins de place : prénom et NOM sur une ligne, puis années, métier, lieu ; sur une seule ligne, les années suivent le nom.
+            // Si le tout est trop long, on retire d'abord les années, puis le second prénom.
+            if (nl < 5) {
+              var tient = function (s) { return s.length <= Math.floor((r1 - r0 - 4) / grossi * 0.88 / (FN * CW)); };
+              if (!tient(l[0] + " " + l[1])) l[0] = l[0].replace(/^((?:\d+ · )?\S+) .*$/, "$1");
+              if (nl === 1) l = [l[0], l[1] + (l[2] && tient(l[0] + " " + l[1] + " " + l[2]) ? " " + l[2] : "")];
+            }
+            if (nl === 1) { /* une seule ligne : déjà prête */ } else if (nl < 5) l = l.slice(0, nl + 1);
+            bloc(gt, l, (r1 - r0 - 4) / grossi, nl < 5);
           }
           grp.appendChild(gt); svg.appendChild(grp);
         }
@@ -7024,10 +7103,11 @@ p, li { text-wrap: pretty; }
       return best;
     }
     // Le meilleur rendu sur un papier : le plus de générations lisibles (ou celles demandées).
-    function meilleur(id, forme, pistes, pp, Gimpose) {
+    function meilleur(id, forme, pistes, pp, Gimpose, faits) {
       var gm = maxGen(id), res = null;
       for (var G = Gimpose || gm; G >= 3; G--) {
-        var d = dessin(id, forme, G, pistes), f = surPapier(d, pp);
+        var d = faits && faits[G] || dessin(id, forme, G, pistes), f = surPapier(d, pp);
+        if (faits) faits[G] = d;   // même dessin pour les cinq papiers
         res = { d: d, f: f, G: G };
         if (Gimpose || f.s >= LISIBLE) break;
       }
@@ -7041,7 +7121,7 @@ p, li { text-wrap: pretty; }
         images: document.getElementById("impr-images").checked, br: document.getElementById("impr-branche").value };
     }
     // Les numéros de case s'écrivent dès qu'un cahier accompagne le dessin ; la branche estompe le reste.
-    function reglerOpt(c) { OPT.num = c.heros || c.fiches; OPT.br = c.br; }
+    function reglerOpt(c) { OPT.num = c.heros || c.fiches; OPT.br = c.br; OPT.ajuste = document.getElementById("impr-ajuste").checked; }
     // ===== Choix des fiches =====
     // Le cahier n'est plus borné par l'éventail : il peut aller jusqu'à la dernière génération connue. Les numéros sont
     // les numéros Sosa (père de n = 2n, mère = 2n + 1) : ceux des générations dessinées sont écrits dans les cases.
@@ -7241,14 +7321,15 @@ p, li { text-wrap: pretty; }
       reglerOpt(c);
       var gm = maxGen(c.id), gv = selGen.value;
       document.getElementById("impr-taille-l").hidden = !c.affiche;
+      document.getElementById("impr-ajuste-l").hidden = c.forme !== "eventail";
       if (c.affiche) { if (!modeAffiche) papier = "A4"; modeAffiche = true; return recalculeAffiche(c, gm, gv); }   // A4 par défaut : tout le monde en a
       if (modeAffiche) papier = "A3"; modeAffiche = false;
       selGen.innerHTML = '<option value="0">Automatique : le plus possible, lisible</option>' + Array.from({ length: gm - 2 }, function (_, k) { return '<option value="' + (k + 3) + '">' + (k + 3) + " générations</option>"; }).join("");
       selGen.value = gv && +gv <= gm ? gv : "0";
       c.G = +selGen.value || 0;
       // Ce que donne chaque papier, affiché sous son bouton.
-      var res = {};
-      PAPIERS.forEach(function (pp) { res[pp[0]] = meilleur(c.id, c.forme, c.pistes, pp, c.G); });
+      var res = {}, faits = {};
+      PAPIERS.forEach(function (pp) { res[pp[0]] = meilleur(c.id, c.forme, c.pistes, pp, c.G, faits); });
       document.getElementById("impr-papiers").innerHTML = PAPIERS.map(function (pp) {
         var r = res[pp[0]], lis = r.f.s >= LISIBLE;
         return '<button type="button" role="radio" aria-checked="' + (pp[0] === papier) + '" data-papier="' + pp[0] + '"><b>' + pp[0] + "</b><span>" + Math.round(pp[1] / 10) + "×" + Math.round(pp[2] / 10) + " cm</span><span>" + (lis ? r.G + " gén." : "trop petit") + "</span></button>";

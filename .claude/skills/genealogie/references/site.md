@@ -32,6 +32,23 @@ le site en ligne, sur le site de la famille. Elle montre sans rien saisir :
 - sur chaque fiche : **Sa vie** (avec la biographie à la fin), **Sources et actes**
   (chaque source doit s'ouvrir), un bouton **Imprimer** et un bouton
   **Télécharger l'arbre (GED)**.
+- l'onglet **Photos**, par lignée, avec « À identifier » (voir §6) ;
+- dans **Patterns et statistiques** : durée de vie par siècle, prénoms les plus donnés et
+  peu classiques, signes astrologiques (pour s'amuser, calculés d'après la date) ;
+- sur chaque fiche, **Le jour de sa naissance** : qui, parmi ses ancêtres, vivait encore, et
+  les événements de l'année (`outils/epoque.json`).
+
+**Journaux et contemporains du jour (facultatif).** Si la personne le demande, créer
+`outils/epoque_famille.json` :
+`{"journaux": {"AAAA-MM-JJ": ["J", "<ark Gallica>", 0]}, "celebres": {"AAAA-MM-JJ": [["Nom affiché", "Titre de la page Wikipédia", "métier"]]}}`.
+Le code du journal est dans `JOURNAUX` (`outils/modele.html`) ; le dernier nombre dit de
+combien de jours le numéro suit la naissance. Vérifier chaque date avant de l'écrire. Ce
+fichier contient les dates de naissance de la famille : il reste dans son dépôt privé.
+
+**Contrôle sur téléphone**, après tout ajout à la page : l'ouvrir à 390, 360 et 320 px de
+large, passer chaque onglet et une fiche ; rien ne doit dépasser en largeur. Piège connu :
+la règle générale `table { min-width: 760px }` élargit tout nouveau tableau, lui donner
+`min-width: 0`.
 
 Après chaque construction, ouvrir la page et vérifier que l'arbre s'affiche. Images
 dans la page : passer par la visionneuse intégrée, jamais de lien qui ouvre une
@@ -207,6 +224,19 @@ devient une carte « Message à … ».
   3. À la réponse : corriger la légende, déplacer le visage en portrait sur la
      bonne fiche, ajouter la source `s-photo-<clé>` (description et donateur),
      clore la question.
+- **Onglet « Photos »** : il range seul, par lignée, les photos des fiches et des pistes
+  (`photo` et `photo.autres`). Une photo et son gros plan (même légende + « (détail) ») ne
+  font qu'une carte.
+  - Photo sans nom : l'ajouter à `photos_a_identifier` dans `arbre.json`
+    (`{"src": "actes/…", "lignee": "f-1", "source": "qui l'a donnée"}` ; `f-1` à `f-4` =
+    ordre des `familles` de `famille.json`). Une fois reconnue, la mettre sur la fiche et la
+    retirer de cette liste.
+  - La famille dépose des photos et dit qui est dessus depuis le site : base partagée,
+    collection `photos-par`. Un dépôt porte `pieces`, `connu`, `lignee` ; une identification
+    porte `fichiers`, `personnes`, `noms`, `quand`. À chaque séance, lire les nouvelles
+    (celles sans `integre`), les ranger, puis mettre `integre` à vrai.
+  - Un proche qui reconnaît quelqu'un apporte un témoignage : il nomme la photo, il ne
+    prouve pas une filiation.
 - **Voix** : l'audio reste tel quel. La transcription est une option avancée
   (`outils/avance/transcrire.py`, transcription en local ; installation à la
   demande de la personne). Elle écrit la collection `transcriptions` et

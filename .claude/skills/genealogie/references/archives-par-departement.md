@@ -28,6 +28,15 @@ Règles communes à tous les sites :
   page.
 - **Visionneuses à `data-visionneuse-url`** (Paris, Maine-et-Loire…) : chaque ligne
   de résultat porte un lien JSON qui donne les adresses des vues.
+- **Visionneuses IIIF lues dans le navigateur** : une grande taille mise dans une balise
+  `<img>` peut expirer sans erreur. Passer par `fetch` depuis la page, puis
+  `URL.createObjectURL(blob)`, afficher l'image, puis faire une capture enregistrée sur le
+  disque.
+- **Téléchargement refusé par le navigateur et par le site** : capture d'écran de
+  l'onglet, l'acte coupé en deux moitiés pour rester lisible. Ne pas changer les réglages
+  du navigateur, ne pas monter de serveur local.
+- **Archinoé v2** (Oise…) : `genereImage.html` répond par le chemin `/cache/…` de l'image ;
+  il se lit à la racine du site, pas sous `/v2/`.
 
 ## 02 Aisne
 
@@ -46,7 +55,12 @@ ark `11971`, IIIF `/iiif/FRAD012_6_M/...`).
 
 ## 14 Calvados
 
-Téléchargement direct sans blocage. Les formulaires imprimés de décès de 1810-1815
+Depuis décembre 2026, `curl` reçoit un refus (403) : passer par le navigateur piloté.
+Recherche par `fetch` depuis une page du site : formulaire
+`ecf01748-923d-463a-8d80-bd4142582bcd`, paramètre
+`controlledAccessGeographicName[]=<Commune> (Calvados, France)` (**accents
+obligatoires**, contrairement à l'Eure). Liste des vues par `/visualizer/api?arkName=&uuid=`,
+puis afficher `/images/<uuid>.jpg` et faire des captures zoomées. Les formulaires imprimés de décès de 1810-1815
 ne prévoient pas les parents. Aide : voir `outils/archives/LISEZ-MOI.md` (visualiseurs reconnus), sinon le navigateur piloté.
 
 ## 15 Cantal
@@ -78,6 +92,11 @@ ne prévoient pas les parents. Aide : voir `outils/archives/LISEZ-MOI.md` (visua
   naissance du défunt.
 - Images IIIF téléchargeables directement (vues numérotées à partir de 0) : plus
   rapide que la visionneuse, et lecture en pleine résolution pour recadrer.
+  Conditions de réutilisation gratuites à accepter une fois dans la visionneuse.
+  L'adresse de la visionneuse se termine par `/image/<B>` ; l'image se lit alors
+  avec un simple `curl` :
+  `/_recherche-images/show/<B+287318>/image/<B>/<vue depuis 0>/full/1400,/0/default.jpg`
+  (décalage constaté sur plusieurs registres ; le vérifier sur la vue 0).
 
 ## 27 Eure
 
@@ -87,6 +106,11 @@ ne prévoient pas les parents. Aide : voir `outils/archives/LISEZ-MOI.md` (visua
   le HTML.
 - Téléchargement direct sans blocage. Visualiseur Ligeo. Aide :
   `outils/archives/visualiseur.py`.
+- Les **tables décennales microfilmées** (cotes « 8 Mi ») réunissent plusieurs
+  communes et plusieurs décennies dans une seule unité de plusieurs centaines de
+  vues. Faire une planche des bandeaux de haut de page toutes les 40 vues pour
+  trouver la décennie, puis une planche de toutes les vues de la zone. Les années
+  s'y suivent (« Suite des mariages 1813 »), classées par initiale à l'intérieur.
 
 ## Registres paroissiaux imprimés de la fin de l'Ancien Régime
 
@@ -173,7 +197,7 @@ suggestion ; ensuite l'API `visionneuse-infos` donne les adresses des images.
 
 Site archives.meuse.fr. Recherche :
 `…/search/results?formUuid=32239fba-c3ac-416c-b0f7-889cfa87214a&mode=list&facet_media=image&0-controlledAccessGeographicName[]=<COMMUNE>`
-(nom en capitales). Pas de manifeste IIIF : passer par le navigateur piloté.
+(nom en capitales). Pas de manifeste IIIF, et `curl` reçoit un refus (403) : passer par le navigateur piloté.
 Conditions gratuites, pas d'anti-robot.
 Deux séries par paroisse : l'original resté à la commune (« E dépôt NNN ») et le
 double du greffe (« 2 E NNN ») ; une lacune de l'une est souvent couverte par
@@ -185,6 +209,13 @@ En téléchargement direct hors navigateur : erreur 403 ou page vide. Passer par
 navigateur piloté, sans déguiser un script en navigateur. En Moselle, les registres
 allemands de 1871-1918 ont un registre des publications (*Aufgebote*) qui nomme déjà
 les parents des futurs époux.
+
+- **Somme** : l'adresse d'un registre s'obtient en cliquant dans l'arborescence de gauche ;
+  les vues sont listées par `/iiif/ark:/58483/<ark>/manifest.json`. Les vignettes
+  `_thumbnail.jpg` servent à repérer les tables de fin d'année.
+- **Metz avant 1793** : commencer par les tables alphabétiques des archives municipales
+  (1566-1792, toutes paroisses, avec date et paroisse), puis ouvrir le registre. Le site
+  renvoie parfois une erreur 503 passagère : réessayer doucement.
 
 ## 58 Nièvre
 
@@ -220,6 +251,8 @@ Pas d'IIIF ; API `/visualizer/api?arkName=&uuid=` (15 images autour), images
 
 Visualiseur `ressources.archives.oise.fr/v2/ad60/visualiseur/registre.html?id=…` :
 la liste déroulante des années donne le numéro de la première vue de chaque année.
+Aller à une vue : un vrai triple-clic dans le champ du numéro de page, saisir le
+numéro, puis Entrée (le remplir par script ne fait pas changer de vue).
 Registres récents (cotes `3E…`) : image plein écran en remplaçant `_0001_` par le
 numéro de vue dans l'adresse de l'image en cache ; registres anciens (`EDT…`) :
 image produite à la demande, passer par la visionneuse. Registres où naissances,
@@ -253,6 +286,12 @@ avant de prévoir une recherche.
   2-12) et chaque année finit par une **table annuelle** : deux raccourcis avant de
   feuilleter. Le premier registre « 1792-1802 » peut commencer par le registre
   paroissial de 1792.
+- Registres paroissiaux : fonds `/archives/archives/fonds/FRAD070_Registresparoissiaux/view:56332`,
+  même principe (commune, puis arks des tranches d'années).
+- Pour repérer une année, survoler les vignettes `<iiif>/full/220,/0/default.jpg` :
+  chaque année a une page de titre par type d'acte. Au-delà de 2 400 px de large le
+  serveur ne renvoie rien : pour lire un détail, découper en pixels
+  (`<iiif>/x,y,l,h/full/0/default.jpg`).
 - Images IIIF : `/ark:/77977/<ark>/manifest` donne une image par vue ; une capture
   faite juste après l'ouverture d'une image montre souvent encore la précédente :
   attendre environ 3 secondes.
@@ -356,6 +395,9 @@ paroissial par an (greffe, série 4 E), visionneuse page par page.
 
 ## 91 Essonne
 
+- Depuis décembre 2026, `curl` reçoit un refus (403) : passer par le navigateur
+  piloté, `/visualizer/api` depuis la page, images `/images/<uuid>.jpg` (très
+  grandes : les afficher avec un décalage CSS pour lire une zone).
 - IIIF `full/max` seulement, une image à la fois (sinon page de captcha).
 - Recherche sans navigateur :
   `/search/results?formUuid=63a201cb-bad5-4257-83fc-6f844178c9d8&mode=list&3-referenceCode=<cote>`

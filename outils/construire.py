@@ -312,6 +312,19 @@ def main():
     # Ce qu'il manque à chaque piste pour passer la règle de validation automatique (diagnostic.py).
     from diagnostic import manques
     d["manques"] = manques(d)
+    # « Le jour de sa naissance » : événements de l'année (epoque.json) ; journaux et contemporains célèbres
+    # propres à la famille (epoque_famille.json, facultatif). Seules les dates de l'arbre partent dans la page.
+    ep = {"journaux": {}, "celebres": {}, "evenements": {}}
+    for nom in ("epoque.json", "epoque_famille.json"):
+        if (ICI / nom).is_file():
+            for cle, v in json.loads((ICI / nom).read_text(encoding="utf-8")).items():
+                if cle in ep:
+                    ep[cle].update(v)
+    dates = {str((x.get("naissance") or {}).get("date") or "") for x in d["personnes"] + [q.get("personne") or {} for q in d.get("propositions") or []]}
+    ans = {x[:4] for x in dates}
+    d["epoque"] = {"journaux": {k: v for k, v in ep["journaux"].items() if k in dates},
+                   "celebres": {k: v for k, v in ep["celebres"].items() if k in dates},
+                   "evenements": {k: v for k, v in ep["evenements"].items() if k in ans}}
     # Carte : fond des départements, pays d'Europe de l'Ouest (fond_europe.py) et coordonnées des lieux (geocoder.py).
     for cle, nom in (("carte", "fond_france.json"), ("europe", "fond_europe.json"), ("geo", "lieux_geo.json")):
         if (ICI / nom).is_file():

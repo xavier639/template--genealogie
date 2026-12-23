@@ -1,0 +1,1775 @@
+{
+ "_note": "Événements par année, chacun avec le titre de la page Wikipédia qui l'a confirmé (relevé du 22/12/2026). Les journaux et les contemporains nés le même jour dépendent des dates de chaque famille : ils vont dans epoque_famille.json, voir references/site.md.",
+ "evenements": {
+  "1633": [
+   [
+    "Galilée est condamné par l'Inquisition",
+    "Galilée (savant)"
+   ]
+  ],
+  "1635": [
+   [
+    "La France entre dans la guerre de Trente Ans",
+    "Guerre de Trente Ans"
+   ],
+   [
+    "Richelieu fonde officiellement l'Académie française",
+    "Académie française"
+   ]
+  ],
+  "1653": [
+   [
+    "Fin de la Fronde",
+    "Fronde (histoire)"
+   ]
+  ],
+  "1656": [
+   [
+    "Louis XIV crée l'Hôpital général de Paris",
+    "Hôpital général de Paris"
+   ]
+  ],
+  "1659": [
+   [
+    "Le traité des Pyrénées met fin à la guerre avec l'Espagne",
+    "Traité des Pyrénées"
+   ]
+  ],
+  "1667": [
+   [
+    "La Reynie devient le premier lieutenant général de police de Paris",
+    "Gabriel Nicolas de La Reynie"
+   ]
+  ],
+  "1672": [
+   [
+    "Louis XIV attaque les Provinces-Unies",
+    "Guerre de Hollande"
+   ]
+  ],
+  "1673": [
+   [
+    "Molière meurt après une représentation du Malade imaginaire",
+    "Molière"
+   ]
+  ],
+  "1675": [
+   [
+    "Turenne est tué à la bataille de Salzbach",
+    "Henri de La Tour d'Auvergne (1611-1675)"
+   ]
+  ],
+  "1677": [
+   [
+    "Racine fait jouer Phèdre",
+    "Phèdre (Racine)"
+   ]
+  ],
+  "1680": [
+   [
+    "Louis XIV fait fonder la Comédie-Française",
+    "Comédie-Française"
+   ]
+  ],
+  "1681": [
+   [
+    "Strasbourg devient française",
+    "Strasbourg"
+   ]
+  ],
+  "1682": [
+   [
+    "La cour de Louis XIV s'installe à Versailles",
+    "Château de Versailles"
+   ]
+  ],
+  "1683": [
+   [
+    "Vienne est assiégée par les Ottomans",
+    "Siège de Vienne (1683)"
+   ]
+  ],
+  "1686": [
+   [
+    "Saint-Cyr ouvre ses portes aux jeunes filles nobles et pauvres",
+    "Maison royale de Saint-Louis"
+   ]
+  ],
+  "1687": [
+   [
+    "Newton publie la loi de la gravitation",
+    "Philosophiæ naturalis principia mathematica"
+   ]
+  ],
+  "1689": [
+   [
+    "Les Anglais adoptent la Déclaration des droits",
+    "Glorieuse Révolution"
+   ]
+  ],
+  "1691": [
+   [
+    "Louis XIV prend Mons",
+    "Siège de Mons (1691)"
+   ]
+  ],
+  "1692": [
+   [
+    "La flotte française est battue à la Hougue",
+    "Bataille de la Hougue"
+   ]
+  ],
+  "1700": [
+   [
+    "Philippe V, petit-fils de Louis XIV, devient roi d'Espagne",
+    "Philippe V (roi d'Espagne)"
+   ]
+  ],
+  "1701": [
+   [
+    "Début de la guerre de Succession d'Espagne",
+    "Guerre de Succession d'Espagne"
+   ]
+  ],
+  "1703": [
+   [
+    "Pierre le Grand fonde Saint-Pétersbourg",
+    "Saint-Pétersbourg"
+   ]
+  ],
+  "1704": [
+   [
+    "Les Français sont battus à Blenheim",
+    "Bataille de Höchstädt (1704)"
+   ]
+  ],
+  "1705": [
+   [
+    "Edmond Halley annonce le retour de sa comète",
+    "Comète de Halley"
+   ]
+  ],
+  "1706": [
+   [
+    "Les Français perdent la bataille de Ramillies",
+    "Bataille de Ramillies"
+   ]
+  ],
+  "1707": [
+   [
+    "L'Angleterre et l'Écosse s'unissent",
+    "Actes d'Union (1707)"
+   ]
+  ],
+  "1708": [
+   [
+    "Les Français sont battus à Audenarde",
+    "Bataille d'Audenarde (1708)"
+   ]
+  ],
+  "1709": [
+   [
+    "Un hiver terrible gèle la France et provoque une famine",
+    "Grand hiver de 1709"
+   ]
+  ],
+  "1710": [
+   [
+    "Naissance du futur Louis XV",
+    "Louis XV"
+   ]
+  ],
+  "1711": [
+   [
+    "Mort du Grand Dauphin, fils de Louis XIV",
+    "Louis de France (1661-1711)"
+   ]
+  ],
+  "1712": [
+   [
+    "Victoire française à Denain",
+    "Bataille de Denain"
+   ]
+  ],
+  "1713": [
+   [
+    "Les traités d'Utrecht ramènent la paix",
+    "Traités d'Utrecht"
+   ]
+  ],
+  "1714": [
+   [
+    "Le traité de Rastatt achève la guerre de Succession d'Espagne",
+    "Traité de Rastatt"
+   ]
+  ],
+  "1716": [
+   [
+    "John Law fonde sa banque à Paris",
+    "John Law de Lauriston"
+   ]
+  ],
+  "1717": [
+   [
+    "Le tsar Pierre le Grand visite Paris",
+    "Pierre Ier le Grand"
+   ]
+  ],
+  "1718": [
+   [
+    "Fondation de La Nouvelle-Orléans",
+    "La Nouvelle-Orléans"
+   ]
+  ],
+  "1719": [
+   [
+    "Robinson Crusoé paraît à Londres",
+    "Robinson Crusoé"
+   ]
+  ],
+  "1720": [
+   [
+    "La peste ravage Marseille",
+    "Peste de Marseille (1720)"
+   ],
+   [
+    "Le système de Law fait faillite",
+    "Système de Law"
+   ]
+  ],
+  "1721": [
+   [
+    "Bach dédie les Concertos brandebourgeois",
+    "Concertos brandebourgeois"
+   ],
+   [
+    "Montesquieu publie les Lettres persanes",
+    "Lettres persanes"
+   ]
+  ],
+  "1722": [
+   [
+    "Louis XV est sacré à Reims",
+    "Louis XV"
+   ]
+  ],
+  "1723": [
+   [
+    "Louis XV devient majeur ; mort du Régent",
+    "Philippe d'Orléans (1674-1723)"
+   ]
+  ],
+  "1724": [
+   [
+    "Fondation de la Bourse de Paris",
+    "Bourse de Paris"
+   ]
+  ],
+  "1726": [
+   [
+    "Le cardinal de Fleury devient le principal ministre",
+    "André Hercule de Fleury"
+   ]
+  ],
+  "1727": [
+   [
+    "Mort d'Isaac Newton",
+    "Isaac Newton"
+   ]
+  ],
+  "1729": [
+   [
+    "Naissance du Dauphin, père de Louis XVI",
+    "Louis de France (1729-1765)"
+   ]
+  ],
+  "1730": [
+   [
+    "Marivaux fait jouer Le Jeu de l'amour et du hasard",
+    "Le Jeu de l'amour et du hasard"
+   ]
+  ],
+  "1731": [
+   [
+    "L'abbé Prévost publie Manon Lescaut",
+    "Manon Lescaut"
+   ]
+  ],
+  "1732": [
+   [
+    "Naissance de George Washington",
+    "George Washington"
+   ]
+  ],
+  "1734": [
+   [
+    "Voltaire publie les Lettres philosophiques",
+    "Lettres philosophiques"
+   ]
+  ],
+  "1735": [
+   [
+    "La Condamine part mesurer la Terre au Pérou",
+    "Charles Marie de La Condamine"
+   ]
+  ],
+  "1736": [
+   [
+    "Maupertuis part mesurer la Terre en Laponie",
+    "Pierre Louis Moreau de Maupertuis"
+   ]
+  ],
+  "1737": [
+   [
+    "Rameau crée Castor et Pollux",
+    "Castor et Pollux (tragédie lyrique)"
+   ]
+  ],
+  "1738": [
+   [
+    "Le traité de Vienne promet la Lorraine à la France",
+    "Traité de Vienne (1738)"
+   ]
+  ],
+  "1740": [
+   [
+    "Frédéric II devient roi de Prusse",
+    "Frédéric II (roi de Prusse)"
+   ]
+  ],
+  "1741": [
+   [
+    "Celsius met au point son échelle de température",
+    "Anders Celsius"
+   ]
+  ],
+  "1742": [
+   [
+    "Le Messie de Haendel est joué pour la première fois",
+    "Messiah"
+   ]
+  ],
+  "1743": [
+   [
+    "Mort du cardinal de Fleury : Louis XV gouverne seul",
+    "André Hercule de Fleury"
+   ]
+  ],
+  "1744": [
+   [
+    "Louis XV tombe gravement malade à Metz",
+    "Louis XV"
+   ]
+  ],
+  "1745": [
+   [
+    "Victoire de Fontenoy",
+    "Bataille de Fontenoy"
+   ]
+  ],
+  "1746": [
+   [
+    "Diderot publie les Pensées philosophiques",
+    "Pensées philosophiques"
+   ]
+  ],
+  "1747": [
+   [
+    "Fondation de l'École des ponts et chaussées",
+    "École nationale des ponts et chaussées"
+   ]
+  ],
+  "1748": [
+   [
+    "Le traité d'Aix-la-Chapelle met fin à la guerre de Succession d'Autriche",
+    "Traité d'Aix-la-Chapelle (1748)"
+   ]
+  ],
+  "1749": [
+   [
+    "Buffon commence à publier son Histoire naturelle",
+    "Georges-Louis Leclerc de Buffon"
+   ]
+  ],
+  "1750": [
+   [
+    "Mort de Jean-Sébastien Bach",
+    "Jean-Sébastien Bach"
+   ]
+  ],
+  "1751": [
+   [
+    "Premier tome de l'Encyclopédie",
+    "Encyclopédie ou Dictionnaire raisonné des sciences, des arts et des métiers"
+   ]
+  ],
+  "1752": [
+   [
+    "Benjamin Franklin étudie la foudre et invente le paratonnerre",
+    "Paratonnerre"
+   ]
+  ],
+  "1753": [
+   [
+    "Linné donne leur nom scientifique aux plantes",
+    "Species plantarum"
+   ]
+  ],
+  "1754": [
+   [
+    "Naissance du futur Louis XVI",
+    "Louis XVI"
+   ]
+  ],
+  "1755": [
+   [
+    "Un séisme détruit Lisbonne",
+    "Séisme de 1755 à Lisbonne"
+   ]
+  ],
+  "1756": [
+   [
+    "Début de la guerre de Sept Ans",
+    "Guerre de Sept Ans"
+   ],
+   [
+    "Naissance de Mozart",
+    "Wolfgang Amadeus Mozart"
+   ]
+  ],
+  "1757": [
+   [
+    "Damiens tente d'assassiner Louis XV",
+    "Robert-François Damiens"
+   ]
+  ],
+  "1758": [
+   [
+    "Retour de la comète de Halley, comme prévu",
+    "Comète de Halley"
+   ]
+  ],
+  "1759": [
+   [
+    "La France perd Québec",
+    "Bataille des Plaines d'Abraham"
+   ],
+   [
+    "Voltaire publie Candide",
+    "Candide"
+   ]
+  ],
+  "1760": [
+   [
+    "Montréal se rend aux Britanniques",
+    "Guerre de la Conquête"
+   ]
+  ],
+  "1761": [
+   [
+    "Rousseau publie Julie ou la Nouvelle Héloïse",
+    "Julie ou la Nouvelle Héloïse"
+   ]
+  ],
+  "1762": [
+   [
+    "Rousseau publie l'Émile et Du contrat social",
+    "Du contrat social"
+   ]
+  ],
+  "1764": [
+   [
+    "Louis XV supprime les jésuites en France",
+    "Suppression de la Compagnie de Jésus"
+   ],
+   [
+    "Mort de la marquise de Pompadour",
+    "Madame de Pompadour"
+   ]
+  ],
+  "1765": [
+   [
+    "Réhabilitation de Jean Calas, défendu par Voltaire",
+    "Affaire Calas"
+   ]
+  ],
+  "1766": [
+   [
+    "Bougainville part pour son tour du monde",
+    "Louis-Antoine de Bougainville"
+   ],
+   [
+    "La Lorraine devient française",
+    "Duché de Lorraine"
+   ]
+  ],
+  "1767": [
+   [
+    "Voltaire publie L'Ingénu",
+    "L'Ingénu"
+   ]
+  ],
+  "1768": [
+   [
+    "James Cook part pour son premier grand voyage",
+    "James Cook"
+   ],
+   [
+    "La Corse passe à la France",
+    "Traité de Versailles (1768)"
+   ]
+  ],
+  "1770": [
+   [
+    "Le futur Louis XVI épouse Marie-Antoinette",
+    "Marie-Antoinette d'Autriche"
+   ],
+   [
+    "Naissance de Beethoven",
+    "Ludwig van Beethoven"
+   ]
+  ],
+  "1772": [
+   [
+    "Achèvement de l'Encyclopédie de Diderot et d'Alembert",
+    "Encyclopédie ou Dictionnaire raisonné des sciences, des arts et des métiers"
+   ]
+  ],
+  "1773": [
+   [
+    "Partie de thé de Boston",
+    "Boston Tea Party"
+   ]
+  ],
+  "1774": [
+   [
+    "Louis XVI devient roi",
+    "Louis XVI"
+   ]
+  ],
+  "1775": [
+   [
+    "Beaumarchais crée Le Barbier de Séville",
+    "Le Barbier de Séville"
+   ],
+   [
+    "Début de la guerre d'indépendance des États-Unis",
+    "Guerre d'indépendance des États-Unis"
+   ]
+  ],
+  "1776": [
+   [
+    "Les États-Unis déclarent leur indépendance",
+    "Déclaration d'indépendance des États-Unis"
+   ]
+  ],
+  "1777": [
+   [
+    "La Fayette part combattre en Amérique",
+    "Gilbert du Motier de La Fayette"
+   ]
+  ],
+  "1778": [
+   [
+    "La France s'allie aux Américains",
+    "Traité d'alliance (1778)"
+   ],
+   [
+    "Mort de Voltaire et de Rousseau",
+    "Voltaire"
+   ]
+  ],
+  "1779": [
+   [
+    "Louis XVI abolit le servage dans ses domaines",
+    "Servage"
+   ]
+  ],
+  "1780": [
+   [
+    "Rochambeau débarque en Amérique",
+    "Jean-Baptiste-Donatien de Vimeur de Rochambeau"
+   ]
+  ],
+  "1781": [
+   [
+    "Victoire de Yorktown : l'indépendance américaine est gagnée",
+    "Bataille de Yorktown"
+   ],
+   [
+    "William Herschel découvre Uranus",
+    "Uranus (planète)"
+   ]
+  ],
+  "1782": [
+   [
+    "Laclos publie Les Liaisons dangereuses",
+    "Les Liaisons dangereuses"
+   ]
+  ],
+  "1783": [
+   [
+    "Le traité de Paris reconnaît les États-Unis",
+    "Traité de Paris (1783)"
+   ]
+  ],
+  "1784": [
+   [
+    "Beaumarchais fait jouer Le Mariage de Figaro",
+    "Le Mariage de Figaro"
+   ]
+  ],
+  "1785": [
+   [
+    "Blanchard traverse la Manche en ballon",
+    "Jean-Pierre Blanchard"
+   ],
+   [
+    "L'affaire du collier éclabousse Marie-Antoinette",
+    "Affaire du collier de la reine"
+   ]
+  ],
+  "1786": [
+   [
+    "Première ascension du mont Blanc",
+    "Mont Blanc"
+   ]
+  ],
+  "1787": [
+   [
+    "Assemblée des notables ; un édit rend un état civil aux protestants",
+    "Édit de tolérance (1787)"
+   ]
+  ],
+  "1788": [
+   [
+    "Journée des Tuiles à Grenoble ; un orage de grêle ruine les récoltes",
+    "Journée des Tuiles"
+   ]
+  ],
+  "1789": [
+   [
+    "Abolition des privilèges dans la nuit du 4 août",
+    "Nuit du 4 août 1789"
+   ],
+   [
+    "Prise de la Bastille ; Déclaration des droits de l'homme",
+    "Prise de la Bastille"
+   ]
+  ],
+  "1790": [
+   [
+    "Fête de la Fédération ; création des départements",
+    "Fête de la Fédération"
+   ]
+  ],
+  "1791": [
+   [
+    "Fuite du roi à Varennes",
+    "Fuite de Varennes"
+   ]
+  ],
+  "1792": [
+   [
+    "L'état civil passe des curés aux mairies",
+    "Histoire de l'état civil en France"
+   ],
+   [
+    "Naissance de la République ; victoire de Valmy",
+    "Bataille de Valmy"
+   ]
+  ],
+  "1793": [
+   [
+    "Louis XVI et Marie-Antoinette sont guillotinés",
+    "Exécution de Louis XVI"
+   ]
+  ],
+  "1795": [
+   [
+    "Début du Directoire",
+    "Directoire"
+   ],
+   [
+    "La France adopte le mètre et le gramme",
+    "Système métrique"
+   ]
+  ],
+  "1796": [
+   [
+    "Bonaparte mène la campagne d'Italie",
+    "Campagne d'Italie (1796-1797)"
+   ],
+   [
+    "Edward Jenner réalise la première vaccination",
+    "Edward Jenner"
+   ]
+  ],
+  "1797": [
+   [
+    "Le traité de Campo-Formio donne la Belgique à la France",
+    "Traité de Campo-Formio"
+   ]
+  ],
+  "1798": [
+   [
+    "Bonaparte débarque en Égypte",
+    "Campagne d'Égypte"
+   ]
+  ],
+  "1799": [
+   [
+    "Bonaparte prend le pouvoir le 18 Brumaire",
+    "Coup d'État du 18 Brumaire"
+   ],
+   [
+    "Découverte de la pierre de Rosette",
+    "Pierre de Rosette"
+   ]
+  ],
+  "1800": [
+   [
+    "Fondation de la Banque de France ; victoire de Marengo",
+    "Bataille de Marengo"
+   ]
+  ],
+  "1801": [
+   [
+    "Signature du Concordat avec le pape",
+    "Concordat de 1801"
+   ]
+  ],
+  "1803": [
+   [
+    "La France vend la Louisiane aux États-Unis",
+    "Vente de la Louisiane"
+   ]
+  ],
+  "1804": [
+   [
+    "Napoléon est sacré empereur ; le Code civil est promulgué",
+    "Code civil (France)"
+   ]
+  ],
+  "1805": [
+   [
+    "Victoire d'Austerlitz, défaite navale de Trafalgar",
+    "Bataille d'Austerlitz"
+   ]
+  ],
+  "1806": [
+   [
+    "Fin du calendrier républicain ; victoire d'Iéna",
+    "Bataille d'Iéna"
+   ]
+  ],
+  "1807": [
+   [
+    "Batailles d'Eylau et de Friedland, paix de Tilsit",
+    "Traités de Tilsit"
+   ]
+  ],
+  "1808": [
+   [
+    "Soulèvement de Madrid contre les Français",
+    "Soulèvement du Dos de Mayo"
+   ]
+  ],
+  "1809": [
+   [
+    "Victoire de Wagram ; Napoléon et Joséphine se séparent",
+    "Bataille de Wagram"
+   ]
+  ],
+  "1810": [
+   [
+    "Napoléon épouse Marie-Louise d'Autriche",
+    "Marie-Louise d'Autriche"
+   ]
+  ],
+  "1811": [
+   [
+    "Naissance du roi de Rome ; une grande comète passe dans le ciel",
+    "C/1811 F1"
+   ]
+  ],
+  "1812": [
+   [
+    "Campagne et retraite de Russie",
+    "Campagne de Russie"
+   ]
+  ],
+  "1813": [
+   [
+    "Napoléon est battu à Leipzig",
+    "Bataille de Leipzig (1813)"
+   ]
+  ],
+  "1814": [
+   [
+    "Napoléon abdique et part à l'île d'Elbe",
+    "Campagne de France (1814)"
+   ]
+  ],
+  "1815": [
+   [
+    "Les Cent-Jours et la défaite de Waterloo",
+    "Bataille de Waterloo"
+   ]
+  ],
+  "1816": [
+   [
+    "L'« année sans été » ; naufrage de la Méduse",
+    "Année sans été"
+   ]
+  ],
+  "1817": [
+   [
+    "Laennec publie bientôt ses travaux : il vient d'inventer le stéthoscope",
+    "Stéthoscope"
+   ],
+   [
+    "Mort de Jane Austen",
+    "Jane Austen"
+   ]
+  ],
+  "1818": [
+   [
+    "Mary Shelley publie Frankenstein",
+    "Frankenstein ou le Prométhée moderne"
+   ]
+  ],
+  "1819": [
+   [
+    "Géricault expose Le Radeau de la Méduse",
+    "Le Radeau de la Méduse"
+   ]
+  ],
+  "1820": [
+   [
+    "Assassinat du duc de Berry ; découverte de la Vénus de Milo",
+    "Vénus de Milo"
+   ]
+  ],
+  "1821": [
+   [
+    "Mort de Napoléon à Sainte-Hélène",
+    "Napoléon Ier"
+   ]
+  ],
+  "1822": [
+   [
+    "Champollion déchiffre les hiéroglyphes",
+    "Jean-François Champollion"
+   ]
+  ],
+  "1823": [
+   [
+    "Expédition française en Espagne",
+    "Expédition d'Espagne"
+   ]
+  ],
+  "1824": [
+   [
+    "Charles X devient roi ; mort de Louis XVIII",
+    "Charles X"
+   ],
+   [
+    "Première de la Neuvième Symphonie de Beethoven",
+    "Symphonie no 9 de Beethoven"
+   ]
+  ],
+  "1825": [
+   [
+    "Charles X est sacré à Reims",
+    "Sacre de Charles X"
+   ],
+   [
+    "Premier train de voyageurs en Angleterre",
+    "Chemin de fer de Stockton et Darlington"
+   ]
+  ],
+  "1826": [
+   [
+    "Mort de Laennec, inventeur du stéthoscope",
+    "René Laennec"
+   ]
+  ],
+  "1827": [
+   [
+    "La première girafe de France traverse le pays à pied",
+    "Girafe de Charles X"
+   ],
+   [
+    "Première ligne de chemin de fer française, à Saint-Étienne",
+    "Ligne de Saint-Étienne à Andrézieux"
+   ]
+  ],
+  "1828": [
+   [
+    "René Caillié entre à Tombouctou",
+    "René Caillié"
+   ]
+  ],
+  "1829": [
+   [
+    "Louis Braille publie son alphabet pour aveugles",
+    "Braille"
+   ]
+  ],
+  "1830": [
+   [
+    "Les Trois Glorieuses portent Louis-Philippe au pouvoir",
+    "Trois Glorieuses"
+   ],
+   [
+    "Prise d'Alger",
+    "Expédition d'Alger (1830)"
+   ]
+  ],
+  "1831": [
+   [
+    "Révolte des canuts à Lyon",
+    "Révolte des canuts"
+   ],
+   [
+    "Victor Hugo publie Notre-Dame de Paris",
+    "Notre-Dame de Paris (roman)"
+   ]
+  ],
+  "1832": [
+   [
+    "Le choléra tue des dizaines de milliers de Français",
+    "Choléra"
+   ]
+  ],
+  "1833": [
+   [
+    "La loi Guizot impose une école par commune",
+    "Loi Guizot"
+   ]
+  ],
+  "1834": [
+   [
+    "Massacre de la rue Transnonain",
+    "Massacre de la rue Transnonain"
+   ]
+  ],
+  "1836": [
+   [
+    "Inauguration de l'Arc de triomphe ; obélisque dressé à la Concorde",
+    "Arc de triomphe de l'Étoile"
+   ]
+  ],
+  "1837": [
+   [
+    "Ouverture du train Paris-Saint-Germain",
+    "Ligne de Paris-Saint-Lazare à Saint-Germain-en-Laye"
+   ],
+   [
+    "Victoria devient reine du Royaume-Uni",
+    "Victoria (reine)"
+   ]
+  ],
+  "1839": [
+   [
+    "Présentation du daguerréotype",
+    "Daguerréotype"
+   ]
+  ],
+  "1840": [
+   [
+    "Retour des cendres de Napoléon à Paris",
+    "Retour des cendres"
+   ]
+  ],
+  "1842": [
+   [
+    "Catastrophe ferroviaire de Meudon",
+    "Catastrophe ferroviaire de Meudon"
+   ]
+  ],
+  "1843": [
+   [
+    "La fille de Victor Hugo, Léopoldine, se noie à Villequier",
+    "Léopoldine Hugo"
+   ],
+   [
+    "Ouverture des lignes de train Paris-Rouen et Paris-Orléans",
+    "Ligne de Paris-Austerlitz à Bordeaux-Saint-Jean"
+   ]
+  ],
+  "1844": [
+   [
+    "Alexandre Dumas publie Les Trois Mousquetaires",
+    "Les Trois Mousquetaires"
+   ]
+  ],
+  "1845": [
+   [
+    "Début de la grande famine en Irlande",
+    "Grande famine irlandaise"
+   ]
+  ],
+  "1846": [
+   [
+    "Découverte de Neptune grâce aux calculs de Le Verrier",
+    "Neptune (planète)"
+   ]
+  ],
+  "1847": [
+   [
+    "Emily Brontë publie Les Hauts de Hurlevent",
+    "Les Hauts de Hurlevent"
+   ]
+  ],
+  "1848": [
+   [
+    "Abolition de l'esclavage dans les colonies françaises",
+    "Décret d'abolition de l'esclavage du 27 avril 1848"
+   ],
+   [
+    "Naissance de la IIe République",
+    "Révolution française de 1848"
+   ]
+  ],
+  "1849": [
+   [
+    "Mort de Frédéric Chopin à Paris",
+    "Frédéric Chopin"
+   ]
+  ],
+  "1850": [
+   [
+    "La loi Falloux réorganise l'enseignement",
+    "Loi Falloux"
+   ]
+  ],
+  "1851": [
+   [
+    "Coup d'État de Louis-Napoléon Bonaparte",
+    "Coup d'État du 2 décembre 1851"
+   ]
+  ],
+  "1852": [
+   [
+    "Napoléon III proclame le Second Empire",
+    "Second Empire"
+   ],
+   [
+    "Ouverture du Bon Marché de Boucicaut",
+    "Le Bon Marché"
+   ]
+  ],
+  "1853": [
+   [
+    "Haussmann commence à transformer Paris",
+    "Transformations de Paris sous le Second Empire"
+   ]
+  ],
+  "1854": [
+   [
+    "La France entre dans la guerre de Crimée",
+    "Guerre de Crimée"
+   ]
+  ],
+  "1855": [
+   [
+    "Exposition universelle à Paris",
+    "Exposition universelle de 1855"
+   ]
+  ],
+  "1856": [
+   [
+    "Le traité de Paris clôt la guerre de Crimée",
+    "Traité de Paris (1856)"
+   ]
+  ],
+  "1857": [
+   [
+    "Procès de Madame Bovary et des Fleurs du mal",
+    "Madame Bovary"
+   ]
+  ],
+  "1858": [
+   [
+    "Apparitions de Lourdes",
+    "Apparitions mariales de Lourdes"
+   ]
+  ],
+  "1859": [
+   [
+    "Batailles de Magenta et de Solférino",
+    "Bataille de Solférino"
+   ],
+   [
+    "Darwin publie L'Origine des espèces",
+    "L'Origine des espèces"
+   ]
+  ],
+  "1860": [
+   [
+    "Nice et la Savoie deviennent françaises",
+    "Annexion de la Savoie à la France"
+   ]
+  ],
+  "1861": [
+   [
+    "Début de la guerre de Sécession",
+    "Guerre de Sécession"
+   ]
+  ],
+  "1862": [
+   [
+    "Victor Hugo publie Les Misérables",
+    "Les Misérables"
+   ]
+  ],
+  "1863": [
+   [
+    "Bataille de Camerone",
+    "Bataille de Camerone"
+   ],
+   [
+    "Napoléon III lance le Salon des refusés",
+    "Salon des refusés"
+   ]
+  ],
+  "1864": [
+   [
+    "Fondation de la Croix-Rouge et première convention de Genève",
+    "Première convention de Genève"
+   ],
+   [
+    "La loi Ollivier reconnaît le droit de grève",
+    "Loi Ollivier"
+   ]
+  ],
+  "1865": [
+   [
+    "Abraham Lincoln est assassiné",
+    "Assassinat d'Abraham Lincoln"
+   ],
+   [
+    "Jules Verne envoie ses héros vers la Lune",
+    "De la Terre à la Lune"
+   ]
+  ],
+  "1866": [
+   [
+    "La Prusse bat l'Autriche à Sadowa",
+    "Bataille de Sadowa"
+   ],
+   [
+    "Nobel met au point la dynamite",
+    "Dynamite"
+   ]
+  ],
+  "1867": [
+   [
+    "Exposition universelle de Paris",
+    "Exposition universelle de 1867"
+   ]
+  ],
+  "1868": [
+   [
+    "Découverte de l'homme de Cro-Magnon",
+    "Homme de Cro-Magnon"
+   ],
+   [
+    "Première course cycliste au parc de Saint-Cloud",
+    "Domaine national de Saint-Cloud"
+   ]
+  ],
+  "1869": [
+   [
+    "Inauguration du canal de Suez",
+    "Canal de Suez"
+   ]
+  ],
+  "1870": [
+   [
+    "Guerre contre la Prusse ; naissance de la IIIe République",
+    "Guerre franco-allemande de 1870"
+   ]
+  ],
+  "1871": [
+   [
+    "Commune de Paris ; perte de l'Alsace-Moselle",
+    "Commune de Paris"
+   ]
+  ],
+  "1873": [
+   [
+    "Mac Mahon devient président ; Le Tour du monde en 80 jours paraît",
+    "Patrice de Mac Mahon"
+   ]
+  ],
+  "1874": [
+   [
+    "Première exposition des impressionnistes",
+    "Première exposition des peintres impressionnistes"
+   ]
+  ],
+  "1875": [
+   [
+    "Bizet crée Carmen",
+    "Carmen (opéra)"
+   ],
+   [
+    "Inauguration de l'Opéra Garnier",
+    "Opéra Garnier"
+   ]
+  ],
+  "1876": [
+   [
+    "Graham Bell dépose le brevet du téléphone",
+    "Alexander Graham Bell"
+   ]
+  ],
+  "1877": [
+   [
+    "Edison invente le phonographe",
+    "Phonographe"
+   ]
+  ],
+  "1878": [
+   [
+    "Exposition universelle et inauguration du Trocadéro",
+    "Exposition universelle de 1878"
+   ]
+  ],
+  "1879": [
+   [
+    "La Marseillaise redevient l'hymne national",
+    "La Marseillaise"
+   ]
+  ],
+  "1880": [
+   [
+    "Premier 14 Juillet fête nationale",
+    "Fête nationale française"
+   ]
+  ],
+  "1881": [
+   [
+    "L'école publique devient gratuite",
+    "Lois Jules Ferry"
+   ],
+   [
+    "La loi sur la liberté de la presse est votée",
+    "Loi du 29 juillet 1881 sur la liberté de la presse"
+   ]
+  ],
+  "1882": [
+   [
+    "L'école devient obligatoire et laïque",
+    "Lois Jules Ferry"
+   ]
+  ],
+  "1883": [
+   [
+    "Premier trajet de l'Orient-Express",
+    "Orient-Express"
+   ],
+   [
+    "Éruption du Krakatoa",
+    "Éruption du Krakatoa en 1883"
+   ]
+  ],
+  "1884": [
+   [
+    "Le divorce est rétabli",
+    "Loi autorisant le divorce en France"
+   ]
+  ],
+  "1885": [
+   [
+    "Funérailles nationales de Victor Hugo",
+    "Victor Hugo"
+   ],
+   [
+    "Pasteur vaccine Joseph Meister contre la rage",
+    "Joseph Meister"
+   ]
+  ],
+  "1886": [
+   [
+    "Inauguration de la statue de la Liberté",
+    "Statue de la Liberté"
+   ]
+  ],
+  "1887": [
+   [
+    "Début du chantier de la tour Eiffel",
+    "Tour Eiffel"
+   ]
+  ],
+  "1888": [
+   [
+    "Jack l'Éventreur terrorise Londres",
+    "Jack l'Éventreur"
+   ],
+   [
+    "Van Gogh s'installe à Arles",
+    "Vincent van Gogh"
+   ]
+  ],
+  "1889": [
+   [
+    "Inauguration de la tour Eiffel",
+    "Tour Eiffel"
+   ]
+  ],
+  "1890": [
+   [
+    "Clément Ader fait décoller l'Éole",
+    "Éole (avion)"
+   ],
+   [
+    "Mort de Vincent van Gogh",
+    "Vincent van Gogh"
+   ]
+  ],
+  "1891": [
+   [
+    "Fusillade de Fourmies, le 1er mai",
+    "Fusillade de Fourmies"
+   ]
+  ],
+  "1892": [
+   [
+    "Scandale de Panama",
+    "Scandale de Panama"
+   ]
+  ],
+  "1893": [
+   [
+    "La Nouvelle-Zélande donne le droit de vote aux femmes",
+    "Droit de vote des femmes"
+   ]
+  ],
+  "1894": [
+   [
+    "Début de l'affaire Dreyfus",
+    "Affaire Dreyfus"
+   ],
+   [
+    "Le président Sadi Carnot est assassiné à Lyon",
+    "Sadi Carnot (homme d'État)"
+   ]
+  ],
+  "1895": [
+   [
+    "Première séance publique du cinématographe Lumière",
+    "Caméra Cinématographe"
+   ]
+  ],
+  "1896": [
+   [
+    "Premiers Jeux olympiques modernes, à Athènes",
+    "Jeux olympiques de 1896"
+   ]
+  ],
+  "1897": [
+   [
+    "Incendie du Bazar de la Charité",
+    "Bazar de la Charité"
+   ]
+  ],
+  "1898": [
+   [
+    "Pierre et Marie Curie découvrent le radium",
+    "Radium"
+   ],
+   [
+    "Zola publie « J'accuse…! »",
+    "J'accuse…!"
+   ]
+  ],
+  "1899": [
+   [
+    "Mort du président Félix Faure",
+    "Félix Faure"
+   ]
+  ],
+  "1900": [
+   [
+    "Exposition universelle ; ouverture du métro de Paris",
+    "Exposition universelle de 1900"
+   ]
+  ],
+  "1901": [
+   [
+    "Loi sur la liberté d'association",
+    "Association loi 1901"
+   ]
+  ],
+  "1902": [
+   [
+    "La montagne Pelée détruit Saint-Pierre de la Martinique",
+    "Éruption de la montagne Pelée en 1902"
+   ]
+  ],
+  "1903": [
+   [
+    "Les frères Wright font voler un avion",
+    "Orville et Wilbur Wright"
+   ],
+   [
+    "Premier Tour de France",
+    "Tour de France 1903"
+   ]
+  ],
+  "1905": [
+   [
+    "Séparation des Églises et de l'État",
+    "Loi du 9 décembre 1905 concernant la séparation des Églises et de l'État"
+   ]
+  ],
+  "1906": [
+   [
+    "Catastrophe minière de Courrières",
+    "Catastrophe de Courrières"
+   ],
+   [
+    "Réhabilitation d'Alfred Dreyfus",
+    "Affaire Dreyfus"
+   ]
+  ],
+  "1907": [
+   [
+    "Révolte des vignerons du Languedoc",
+    "Révolte des vignerons de 1907"
+   ]
+  ],
+  "1909": [
+   [
+    "Blériot traverse la Manche en avion",
+    "Louis Blériot"
+   ]
+  ],
+  "1910": [
+   [
+    "Grande crue de la Seine à Paris",
+    "Crue de la Seine de 1910"
+   ]
+  ],
+  "1911": [
+   [
+    "Vol de la Joconde au Louvre",
+    "La Joconde"
+   ]
+  ],
+  "1912": [
+   [
+    "Naufrage du Titanic",
+    "Naufrage du Titanic"
+   ]
+  ],
+  "1914": [
+   [
+    "Début de la Première Guerre mondiale",
+    "Première Guerre mondiale"
+   ]
+  ],
+  "1915": [
+   [
+    "Les femmes remplacent les hommes à l'usine ; premiers gaz de combat à Ypres",
+    "Bataille d'Ypres (1915)"
+   ]
+  ],
+  "1916": [
+   [
+    "Bataille de Verdun",
+    "Bataille de Verdun"
+   ]
+  ],
+  "1918": [
+   [
+    "Armistice du 11 novembre",
+    "Armistice du 11 novembre 1918"
+   ],
+   [
+    "La grippe espagnole tue des millions de personnes",
+    "Grippe espagnole"
+   ]
+  ],
+  "1919": [
+   [
+    "Traité de Versailles ; journée de huit heures",
+    "Traité de Versailles"
+   ]
+  ],
+  "1921": [
+   [
+    "Premier essai du BCG sur un nourrisson",
+    "Vaccin bilié de Calmette et Guérin"
+   ]
+  ],
+  "1922": [
+   [
+    "Découverte du tombeau de Toutânkhamon",
+    "Tombeau de Toutânkhamon"
+   ]
+  ],
+  "1923": [
+   [
+    "Premières 24 Heures du Mans",
+    "24 Heures du Mans 1923"
+   ]
+  ],
+  "1924": [
+   [
+    "Jeux olympiques de Paris",
+    "Jeux olympiques d'été de 1924"
+   ]
+  ],
+  "1925": [
+   [
+    "Exposition des arts décoratifs à Paris",
+    "Exposition internationale des arts décoratifs et industriels modernes"
+   ],
+   [
+    "Joséphine Baker triomphe dans la Revue nègre",
+    "Revue nègre"
+   ]
+  ],
+  "1926": [
+   [
+    "Mort de Claude Monet",
+    "Claude Monet"
+   ]
+  ],
+  "1927": [
+   [
+    "Lindbergh traverse l'Atlantique en avion",
+    "Charles Lindbergh"
+   ]
+  ],
+  "1928": [
+   [
+    "Fleming découvre la pénicilline",
+    "Pénicilline"
+   ],
+   [
+    "Naissance de Mickey",
+    "Mickey Mouse"
+   ]
+  ],
+  "1930": [
+   [
+    "Mermoz franchit l'Atlantique sud",
+    "Jean Mermoz"
+   ],
+   [
+    "Première Coupe du monde de football",
+    "Coupe du monde de football 1930"
+   ]
+  ],
+  "1931": [
+   [
+    "Exposition coloniale à Paris",
+    "Exposition coloniale internationale"
+   ]
+  ],
+  "1932": [
+   [
+    "Le président Paul Doumer est assassiné",
+    "Paul Doumer"
+   ]
+  ],
+  "1933": [
+   [
+    "Hitler devient chancelier d'Allemagne",
+    "Adolf Hitler"
+   ],
+   [
+    "Naissance d'Air France",
+    "Air France"
+   ]
+  ],
+  "1934": [
+   [
+    "Citroën présente la Traction Avant",
+    "Citroën Traction Avant"
+   ],
+   [
+    "Émeutes du 6 février à Paris",
+    "Crise du 6 février 1934"
+   ]
+  ],
+  "1936": [
+   [
+    "Front populaire et premiers congés payés",
+    "Front populaire (France)"
+   ]
+  ],
+  "1937": [
+   [
+    "Picasso peint Guernica",
+    "Guernica (Picasso)"
+   ]
+  ],
+  "1938": [
+   [
+    "Accords de Munich",
+    "Accords de Munich"
+   ]
+  ],
+  "1939": [
+   [
+    "Début de la Seconde Guerre mondiale",
+    "Seconde Guerre mondiale"
+   ]
+  ],
+  "1941": [
+   [
+    "Pearl Harbor : les États-Unis entrent en guerre",
+    "Attaque de Pearl Harbor"
+   ]
+  ],
+  "1942": [
+   [
+    "Rafle du Vélodrome d'Hiver",
+    "Rafle du Vélodrome d'Hiver"
+   ]
+  ],
+  "1943": [
+   [
+    "Jean Moulin crée le Conseil national de la Résistance",
+    "Conseil national de la Résistance"
+   ],
+   [
+    "Saint-Exupéry publie Le Petit Prince",
+    "Le Petit Prince"
+   ]
+  ],
+  "1944": [
+   [
+    "Débarquement de Normandie et libération de Paris",
+    "Débarquement de Normandie"
+   ],
+   [
+    "Les Françaises obtiennent le droit de vote",
+    "Droit de vote des femmes"
+   ]
+  ],
+  "1947": [
+   [
+    "Christian Dior lance le « New Look »",
+    "Christian Dior"
+   ],
+   [
+    "Premier Festival d'Avignon",
+    "Festival d'Avignon"
+   ]
+  ],
+  "1959": [
+   [
+    "Astérix apparaît dans le premier numéro de Pilote",
+    "Astérix"
+   ],
+   [
+    "De Gaulle devient président de la République",
+    "Charles de Gaulle"
+   ]
+  ],
+  "1962": [
+   [
+    "Accords d'Évian : fin de la guerre d'Algérie",
+    "Accords d'Évian"
+   ],
+   [
+    "Inauguration du paquebot France",
+    "France (paquebot)"
+   ]
+  ],
+  "1971": [
+   [
+    "Manifeste des 343 pour le droit à l'avortement",
+    "Manifeste des 343"
+   ]
+  ],
+  "1972": [
+   [
+    "Dernier voyage humain sur la Lune, avec Apollo 17",
+    "Apollo 17"
+   ]
+  ],
+  "1977": [
+   [
+    "Ouverture du Centre Pompidou",
+    "Centre national d'art et de culture Georges-Pompidou"
+   ],
+   [
+    "Sortie du premier Star Wars",
+    "Star Wars, épisode IV : Un nouvel espoir"
+   ]
+  ],
+  "1979": [
+   [
+    "Premier vol de la fusée Ariane",
+    "Ariane 1"
+   ]
+  ],
+  "1988": [
+   [
+    "François Mitterrand est réélu ; création du RMI",
+    "Élection présidentielle française de 1988"
+   ],
+   [
+    "Le Grand Bleu sort au cinéma",
+    "Le Grand Bleu"
+   ]
+  ],
+  "1989": [
+   [
+    "Chute du mur de Berlin ; bicentenaire de la Révolution",
+    "Chute du mur de Berlin"
+   ]
+  ],
+  "1990": [
+   [
+    "Nelson Mandela est libéré",
+    "Nelson Mandela"
+   ],
+   [
+    "Réunification de l'Allemagne",
+    "Réunification allemande"
+   ]
+  ],
+  "1993": [
+   [
+    "Naissance de l'Union européenne",
+    "Traité sur l'Union européenne"
+   ]
+  ],
+  "1998": [
+   [
+    "La France gagne la Coupe du monde de football",
+    "Coupe du monde de football 1998"
+   ]
+  ],
+  "2000": [
+   [
+    "Accident du Concorde à Gonesse",
+    "Accident du Concorde"
+   ],
+   [
+    "La France gagne l'Euro de football",
+    "Championnat d'Europe de football 2000"
+   ]
+  ],
+  "2021": [
+   [
+    "Thomas Pesquet repart vers la Station spatiale",
+    "Thomas Pesquet"
+   ],
+   [
+    "Troisième confinement pendant le Covid-19",
+    "Confinements liés à la pandémie de Covid-19 en France"
+   ]
+  ]
+ }
+}

@@ -23,7 +23,7 @@
 
 // « brouillons-par » : brouillons privés (lus par leur seul auteur) ; « transcriptions » : textes des voix,
 // écrits par Claude avec wrangler (lecture seule ici).
-const COLLECTIONS = new Set(["avis", "avis-par", "reponses", "reponses-par", "recits-par", "demarches-par", "pieces", "brouillons-par", "transcriptions"]);
+const COLLECTIONS = new Set(["avis", "avis-par", "reponses", "reponses-par", "recits-par", "demarches-par", "photos-par", "pieces", "brouillons-par", "transcriptions"]);
 const PRIVEES = new Set(["brouillons-par", "pieces"]); // « pieces » : fiches des fichiers, y compris ceux d'un brouillon
 const MORCEAU = 1000000; // octets par morceau (une valeur D1 est limitée à 2 Mo)
 const PIECE_MAX = 25 * MORCEAU; // 25 Mo par fichier
@@ -179,7 +179,7 @@ export async function onRequest({ request, env }) {
   if (route.length === 1 && route[0] === "qui" && methode === "GET") {
     const { results } = await env.DB.prepare(
       "SELECT email AS e, fiche AS f FROM proches WHERE email IN (SELECT DISTINCT lower(substr(id, instr(id, '~') + 1)) FROM docs " +
-        "WHERE collection IN ('avis-par', 'recits-par', 'demarches-par', 'reponses-par') AND instr(id, '~') > 0)"
+        "WHERE collection IN ('avis-par', 'recits-par', 'demarches-par', 'reponses-par', 'photos-par') AND instr(id, '~') > 0)"
     ).all();
     const r = {};
     for (const { e, f } of results) r[e] = f;

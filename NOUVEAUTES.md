@@ -8,6 +8,46 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Page de l'arbre à jour (23/12)** — reprise de l'atelier d'origine :
+  onglet **Photos** par lignée, où la famille dépose des photos et dit qui est dessus
+  (« À identifier ») ; statistiques plus riches (durée de vie par siècle, plus longues
+  vies avec les vivants, prénoms les plus donnés et leur sens, prénoms peu classiques,
+  signes astrologiques) ; sur chaque fiche, **Le jour de sa naissance** : les ancêtres
+  encore en vie ce jour-là et les événements de l'année ; page qui ne déborde plus sur
+  téléphone. Pour l'onglet Photos en ligne, mettre aussi à jour le dossier `site/`. Pour
+  revenir en arrière : reprendre l'ancien `outils/modele.html` dans l'historique.
+- **[méthode] Croisements entre familles : possibles ou prouvés seulement** — « Quand nos
+  familles se croisent » ne raconte plus deux vies parallèles : il faut le même endroit au
+  même moment, ou un acte commun. Le titre dit ce qui est prouvé et ce qui est possible.
+- **[méthode] Pas d'acte, pas de clic** — Claude ne confirme ni ne rejette une
+  correspondance sans pouvoir nommer l'acte lu ; sinon elle reste en attente.
+- **[méthode] Leçons de décembre** — comparer les signatures avant de relier deux branches
+  du même nom ; chercher dans un index sans l'article et sous l'autre époux ; lire les
+  tables de tout le canton quand la commune du mariage est inconnue ; calculer le sosa
+  avant d'ouvrir une lignée ; un registre détruit devient une anecdote ; journal de marche
+  de la compagnie ou de la batterie ; dossiers de naturalisation ; accès aux archives de la
+  Somme et de Metz.
+- **[méthode] Mariages de 1793 qui citent l'acte de naissance** — Claude lit en
+  entier la ligne « vu l'acte de naissance de … » d'un mariage révolutionnaire
+  avant de chercher le baptême : elle donne le jour, la paroisse et la graphie du
+  nom de la mère (`lire-un-acte.md` §2).
+- **[méthode] Promotion des frères, sœurs et enfants** — `outils/promouvoir.py`
+  ne savait rendre « prouvée » qu'une piste père ou mère. Il accepte maintenant
+  un frère ou une sœur (rattaché aux mêmes parents que la personne de référence,
+  qui doivent déjà être des fiches) et un enfant. Toujours avec deux actes lus
+  qui énoncent le lien.
+
+- **[méthode] Visionneuse d'archives : images d'un seul registre** — `outils/archives/visualiseur.py`
+  ne garde plus que les images de l'ark demandé. L'API de certaines visionneuses
+  (archives de l'Eure) renvoie aussi des images du registre voisin, et la liste
+  pouvait mélanger deux registres : la vue 340 tombait en 1717 dans un registre
+  annoncé 1738-1763. Rien à faire : les listes déjà enregistrées (`liste.json`)
+  peuvent être supprimées pour être refaites.
+- **[méthode] Rejeter une correspondance : lire la page, pas la liste** — le résumé de la liste peut
+  montrer l'âge d'un autre témoin ; on ouvre la page avant de rejeter, et « Annuler le rejet »
+  répare une erreur. Avec trois autres leçons : séries contrôlées page par page, homonyme
+  tranché par un acte de la même année, piste débloquée par sa naissance.
+
 - **[méthode] Un autre agent en parallèle** — Claude demande une fois si un autre
   agent (autre fenêtre Claude, Codex, Cursor, agent en ligne) travaille sur le même
   arbre en même temps, et note la réponse dans `moi.json` (`agents_paralleles`).

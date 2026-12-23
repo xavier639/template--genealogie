@@ -88,6 +88,12 @@ recherches réelles. Les exemples à noms sont inventés et signalés comme tels
   parenté n'est pas dite.
 - Époque révolutionnaire : de l'an VI à l'an VIII, les mariages se célèbrent au
   chef-lieu de canton (« décadaires »).
+- **Commune du mariage inconnue** : lire les tables décennales de tout le canton (une
+  centaine de vues, en planches) avant de chercher commune par commune.
+- **Lieu et date de naissance cités dans un mariage = indice, pas preuve.** Si le
+  baptême manque là où l'acte l'annonce, lire la paroisse où vivaient alors les
+  parents. Pour un veuf ou une veuve, le premier mariage donne souvent la bonne
+  paroisse, et un second acte de filiation.
 
 ## 4. Personne introuvable
 
@@ -172,6 +178,18 @@ recherches réelles. Les exemples à noms sont inventés et signalés comme tels
   décennale. La copie reprend l'acte entier, parents compris.
 - **« Acte de notoriété » à un mariage = acte de naissance introuvable** : la
   famille l'a déjà cherché sans succès ; ne pas y passer des heures.
+- **Index : chercher aussi sans l'article et du côté de l'autre époux.** « Van der … »,
+  « De … », « Le … » sont rangés tantôt avec, tantôt sans l'article. Avant d'écrire
+  qu'un acte manque, essayer le nom avec et sans l'article, puis le nom de l'autre
+  époux.
+- **Une piste peut ne citer qu'un index alors qu'un acte déjà lu la nomme.** Avant de
+  chercher un second acte, croiser chaque piste de parent avec les transcriptions des
+  sources de l'enfant, puis relire l'image (parrains et témoins donnent beaucoup de
+  faux positifs). Relire aussi les `notes` de la fiche et le dossier `actes/` : l'acte
+  y est parfois déjà.
+- **Registre détruit = anecdote.** Quand l'acte est introuvable parce que le registre a
+  disparu (mention du curé, de la table ou de l'inventaire), recopier la mention entre
+  guillemets dans les `anecdotes` de la fiche, en plus du négatif au journal.
 
 ## 5. Homonymes, fratries, fusions
 
@@ -237,6 +255,16 @@ recherches réelles. Les exemples à noms sont inventés et signalés comme tels
   avoir été « fille mineure » (moins de 25 ans) à un mariage cinquante ans plus tôt.
   Quand un âge rend une naissance ou une maternité invraisemblable, chercher le
   mariage : « mineur(e) » ou « majeur(e) » borne la naissance.
+- **Calculer le numéro sosa avant d'ouvrir une lignée.** Une personne remariée donne deux
+  lignées, dont une seule est celle de la personne de départ. Pas de sosa : c'est une
+  alliance, on ne la cherche pas exprès.
+- **Un baptême qui colle à l'âge ne suffit pas** : deux enfants du même nom peuvent naître
+  à quelques mois d'écart dans le même village. Un acte qui cite la date de naissance ou
+  les parents tranche.
+- **Même nom dans deux branches : comparer les signatures** avant d'annoncer une parenté.
+  Ouvrir deux images de dates proches, regarder l'orthographe, les majuscules et la main.
+  Une écriture différente fait deux hommes très probablement différents ; une écriture
+  semblable reste un indice, à confirmer par un acte.
 
 ## 6. Le père n'est pas toujours le père
 

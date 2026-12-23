@@ -225,7 +225,7 @@ svg path.lien-frat { stroke-dasharray: 3 3; }
 #toile.mode-heros [data-id]:not(.hero) { opacity: .22; filter: grayscale(1); transition: opacity .2s; }
 #toile.mode-heros .hero { box-shadow: 0 0 0 3px #c9a227, 0 4px 14px rgba(201,162,39,.35); }
 #toile.mode-heros g.hero path { stroke: #c9a227; stroke-width: 3px; }
-.motifs { max-width: 980px; padding-block: 8px 64px; display: grid; gap: 22px; }
+.motifs { max-width: 980px; padding-block: 8px 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
 .motifs-tete p { color: var(--encre-2); margin: 6px 0 12px; max-width: 70ch; }
 .m-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
 .m-kpi { background: var(--carte); border: 1px solid var(--filet); border-radius: 16px; padding: 12px 14px; min-width: 0; }
@@ -239,20 +239,29 @@ svg path.lien-frat { stroke-dasharray: 3 3; }
 .m-barres li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; font-size: 14.5px; }
 .m-barres .m-piste { grid-column: 1 / -1; height: 8px; border-radius: 999px; background: var(--filet); overflow: hidden; }
 .m-barres .m-piste i { display: block; height: 100%; background: var(--tampon); border-radius: 999px; }
+.hd { margin: 10px 0; border: 1px solid var(--filet); border-radius: 12px; padding: 8px 12px; }
+.hd summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+.epoque ul { margin: 8px 0 2px; padding-left: 18px; display: grid; gap: 6px; font-size: 14.5px; overflow-wrap: anywhere; }
+.hd dl { display: grid; grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr); gap: 4px 10px; margin: 10px 0; font-size: 14.5px; }
+.hd dt { color: var(--encre-2); } .hd dd { margin: 0; overflow-wrap: anywhere; }
+.m-sens { color: var(--encre-2); font-size: 13px; }
 .m-barres .n { font-variant-numeric: tabular-nums; color: var(--encre-2); font-size: 13.5px; }
 .m-opt { display: flex; gap: 8px; align-items: center; font-size: 15px; color: var(--encre-2); margin: 10px 0; }
+.segment button .m-n { font-size: 12px; opacity: .75; }
+.segment sup { font-size: .7em; line-height: 0; }
+#motif-vie .segment { justify-self: start; flex-wrap: wrap; border-radius: 16px; }
 .m-sommaire { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 15px; margin-top: 8px; }
 .m-sommaire a { color: var(--tampon); }
-.motif { border: 1px solid var(--filet); border-radius: 12px; padding: 14px 16px; display: grid; gap: 8px; scroll-margin-top: 16px; }
+.motif { border: 1px solid var(--filet); border-radius: 12px; padding: 14px 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; scroll-margin-top: 16px; overflow-wrap: anywhere; }
 .motif h3 { font-size: 19px; margin: 0; }
 .motif h4 { font-size: 16px; margin: 8px 0 2px; }
 .m-res { margin: 0; }
 .m-aide, .m-base, .m-vide { margin: 0; font-size: 14px; color: var(--encre-2); }
-.m-tab { border-collapse: collapse; width: 100%; font-size: 15px; }
+.m-tab { border-collapse: collapse; width: 100%; min-width: 0; font-size: 15px; overflow-wrap: normal; }   /* min-width : annule les 760 px de la règle « table » générale */
 .m-tab th, .m-tab td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--filet); vertical-align: top; }
 .m-tab thead th { font-size: 13px; color: var(--encre-2); font-weight: 600; }
 .m-tab td { position: relative; min-width: 90px; }
-.m-tab .m-n { font-size: 12px; color: var(--encre-2); margin-left: 6px; }
+.m-tab .m-n, .m-bloc h3 .m-n { font-weight: 400; font-size: 12px; color: var(--encre-2); margin-left: 6px; }
 .m-tab .m-barre { display: block; height: 4px; border-radius: 2px; background: var(--tampon); opacity: .55; margin-top: 4px; max-width: 100%; }
 .m-tab tr.m-sel th { color: var(--tampon); }
 .m-cas { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 15px; }
@@ -425,6 +434,45 @@ svg path.lien-frat { stroke-dasharray: 3 3; }
 }
 .fiche h2 { font-family: var(--f-titre); font-weight: 600; font-size: 24px; line-height: 1.15; margin: 0 0 6px; text-wrap: balance; }
 .fiche h2 b, .carte-v h3 b { font-variant: small-caps; letter-spacing: 0.02em; }
+/* ---- Photos de famille, par lignée ---- */
+.photos { padding-block: 8px 48px; display: grid; gap: 22px; }
+.photos h2 { font-family: var(--f-titre); font-weight: 600; font-size: 24px; margin: 0; }
+.photos h3 { font-family: var(--f-titre); font-weight: 600; font-size: 20px; margin: 0; color: var(--c, var(--encre)); }
+.photos .intro { margin: 6px 0 0; color: var(--encre-2); max-width: 68ch; }
+.ph-filtres { display: flex; flex-wrap: wrap; gap: 8px; }
+.ph-filtres .bouton[aria-pressed="true"] { background: var(--encre); color: var(--papier); border-color: var(--encre); }
+.ph-sec { display: grid; gap: 12px; border-top: 3px solid var(--c, var(--filet)); padding-top: 12px; }
+.ph-sec .info { margin: 0; color: var(--encre-2); font-size: 15px; }
+.ph-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; align-items: start; }
+.ph-carte { margin: 0; background: var(--carte); border: 1px solid var(--filet); border-radius: 14px; overflow: hidden; display: grid; }
+.ph-carte.choisie { outline: 3px solid var(--tampon); outline-offset: 1px; }
+.ph-carte > a img { display: block; width: 100%; height: 230px; object-fit: contain; background: color-mix(in oklch, var(--encre) 8%, var(--papier)); }
+.ph-carte figcaption { padding: 10px 12px 12px; display: grid; gap: 8px; font-size: 14px; line-height: 1.4; }
+.ph-carte figcaption p { margin: 0; }
+.ph-lies { color: var(--encre-2); }
+.ph-vues { display: flex; gap: 6px; flex-wrap: wrap; }
+.ph-vues img { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; border: 1px solid var(--filet); display: block; }
+.ph-reponse { border-left: 3px solid var(--ok); padding-left: 8px; }
+.ph-choix { display: flex; gap: 8px; align-items: center; font-weight: 500; min-height: 28px; }
+.ph-choix input { width: 20px; height: 20px; }
+.ph-barre { position: sticky; bottom: 12px; z-index: 5; background: var(--carte); border: 1px solid var(--filet); border-radius: 14px; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; box-shadow: 0 6px 24px rgb(0 0 0 / 0.16); }
+.ph-barre[hidden] { display: none; }
+.ph-depot { border: 1px solid var(--filet); border-radius: 14px; padding: 12px 16px; background: var(--carte); }
+.ph-depot summary { cursor: pointer; font-weight: 600; font-size: 17px; }
+.ph-depot form, .dlg-photos form { display: grid; gap: 14px; margin-top: 12px; }
+.ph-depot fieldset, .dlg-photos fieldset { border: 1px solid var(--filet); border-radius: 10px; padding: 8px 12px 12px; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.ph-depot legend, .dlg-photos legend { font-weight: 600; padding: 0 4px; }
+.ph-depot fieldset label, .dlg-photos fieldset label { display: flex; gap: 8px; align-items: center; min-height: 32px; }
+.dlg-photos { border: 1px solid var(--filet); border-radius: 18px; background: var(--carte); color: var(--encre); padding: 20px 22px; width: calc(100% - 32px); max-width: 620px; max-height: 92vh; overflow: auto; }
+.dlg-photos::backdrop { background: rgb(0 0 0 / 0.4); }
+.dlg-photos h2 { margin: 0 0 8px; font-family: var(--f-titre); font-size: 22px; }
+.dlg-photos .champ { display: grid; gap: 4px; }
+.dlg-photos textarea, .dlg-photos input[type="text"], .ph-depot input[type="text"] { font: inherit; width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--filet); border-radius: 8px; background: var(--papier); color: var(--encre); }
+.dlg-photos textarea { min-height: 84px; }
+.dlg-photos .ph-vues img { width: 92px; height: 92px; }
+.ph-sugg { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.ph-sugg button { text-align: left; width: 100%; }
+
 .portraits { display: flex; gap: 10px; margin: 4px 0 12px; flex-wrap: wrap; }
 .portraits figure { margin: 0; width: 132px; }
 .portraits img { width: 132px; height: 150px; object-fit: cover; border-radius: 6px; border: 1px solid var(--filet); display: block; filter: grayscale(0.15); }
@@ -1260,6 +1308,37 @@ body { font-size: 16px; letter-spacing: 0; -webkit-font-smoothing: antialiased; 
 .visu .vtxt { overflow: auto; padding: 10px 12px 14px; border-left: 1px solid var(--filet); background: var(--carte); font-size: 14.5px; }
 .visu .vtxt pre { white-space: pre-wrap; font: inherit; margin: 8px 0 0; }
 .visu .vtxt-bascule { display: none; }
+/* Patterns et statistiques sur téléphone */
+@media (max-width: 700px) {
+  .carte-v p, .carte-v li { overflow-wrap: anywhere; }
+  .fiche .puce { white-space: normal; max-width: 100%; }
+  .fiche .outils-fiche { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fiche .outils-fiche > * { flex: 0 1 auto; white-space: nowrap; }
+  .motif { padding: 12px; }
+  .motifs .segment { display: flex; flex-wrap: wrap; border-radius: 16px; }
+  .motifs .segment .lbl { flex-basis: 100%; padding: 4px 8px 0; }
+  .motifs .segment button { flex: 1 1 auto; white-space: nowrap; min-height: 40px; }
+  .motifs .m-opt { align-items: flex-start; }
+  .m-sommaire { gap: 0 14px; }
+  .m-sommaire a { padding: 7px 0; }
+  .m-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .m-kpi { padding: 10px 12px; }
+  .m-visuels { grid-template-columns: minmax(0, 1fr); }
+  .m-tab { font-size: 14px; }
+  .m-tab th, .m-tab td { padding: 6px 4px; }
+  .m-tab th, .m-tab thead th { font-size: 11.5px; letter-spacing: 0; text-transform: none; }
+  .m-tab td { min-width: 0; }
+  .m-tab .m-n { display: block; margin-left: 0; }
+  .m-tab td b { white-space: nowrap; }
+  .m-cas .lien-p { vertical-align: top; }   /* bouton sur plusieurs lignes : la puce reste sur la première */
+}
+@media (max-width: 360px) {
+  .motif { padding: 10px 8px; }
+  .carte-barre .segment { max-width: 100%; flex-wrap: wrap; border-radius: 16px; }
+  .m-tab { font-size: 12.5px; }
+  .m-tab th, .m-tab td { padding: 6px 2px; }
+  .m-tab th, .m-tab thead th { font-size: 10.5px; }
+}
 @media (max-width: 800px) {
   .visu .vcorps { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
   .visu .vtxt { border-left: 0; border-top: 1px solid var(--filet); max-height: 38vh; }
@@ -1406,6 +1485,7 @@ p, li { text-wrap: pretty; }
   <button role="tab" id="tab-carte" aria-selected="false" data-vue="carte" data-pour-famille="1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/> <path d="M15 5.764v15"/> <path d="M9 3.236v15"/></svg>Carte</button>
   <button role="tab" id="tab-heros" aria-selected="false" data-vue="heros" data-pour-famille="1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/> <path d="M11 12 5.12 2.2"/> <path d="m13 12 5.88-9.8"/> <path d="M8 7h8"/> <circle cx="12" cy="17" r="5"/> <path d="M12 18v-2h-.5"/></svg>Héros</button>
   <button role="tab" id="tab-motifs" aria-selected="false" data-vue="motifs" data-pour-famille="1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/> <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></svg>Patterns de famille</button>
+  <button role="tab" id="tab-photos" aria-selected="false" data-vue="photos" data-pour-famille="1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 22H4a2 2 0 0 1-2-2V6"/> <path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18"/> <circle cx="12" cy="8" r="2"/> <rect width="16" height="16" x="6" y="2" rx="2"/></svg>Photos<span class="nb" id="nb-ph"></span></button>
   <button role="tab" id="tab-raconter" aria-selected="false" data-vue="raconter" data-pour-famille="1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/> <path d="M7.5 9.5c0 .687.265 1.383.697 1.844l3.009 3.264a1.14 1.14 0 0 0 .407.314 1 1 0 0 0 .783-.004 1.14 1.14 0 0 0 .398-.31l3.008-3.264A2.77 2.77 0 0 0 16.5 9.5 2.5 2.5 0 0 0 12 8a2.5 2.5 0 0 0-4.5 1.5"/></svg>Partager un souvenir<span class="nb" id="nb-r"></span></button>
   <button role="tab" id="tab-questions" aria-selected="false" data-vue="questions" data-chercheur="1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/> <path d="M12 17h.01"/></svg>Questions à répondre<span class="nb" id="nb-q"></span></button>
   <button role="tab" id="tab-valider" aria-selected="false" data-vue="valider" data-chercheur="1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h8"/> <path d="M13 12h8"/> <path d="M13 19h8"/> <path d="m3 17 2 2 4-4"/> <path d="m3 7 2 2 4-4"/></svg>À valider<span class="nb" id="nb-v"></span></button>
@@ -1600,6 +1680,10 @@ p, li { text-wrap: pretty; }
     <div class="fil-activite" id="fil-activite" hidden></div>
   </section>
 
+  <section class="vue" id="vue-photos" hidden>
+    <div class="photos" id="photos"></div>
+  </section>
+
   <section class="vue" id="vue-raconter" hidden>
     <div class="raconter" id="raconter"></div>
   </section>
@@ -1659,6 +1743,7 @@ p, li { text-wrap: pretty; }
   </form>
 </dialog>
 <!-- Visionneuse hors des vues : dans une section masquée, elle ne s'ouvrirait pas. -->
+<dialog class="dlg-photos" id="dlg-photos" aria-labelledby="dlg-photos-titre"></dialog>
 <dialog class="visu" id="visu" aria-labelledby="visu-titre">
   <div class="vz">
     <div class="vh">
@@ -3262,8 +3347,8 @@ p, li { text-wrap: pretty; }
     return '<div class="pieces">' + htmlPieces(PIECES[cle] || [], cle) + "</div>"
       + (vx ? '<div class="voix-apercu"><audio controls src="' + vx.url + '"></audio> <button type="button" class="bouton oui" data-voix-garder>✓ Garder cet enregistrement</button> '
         + '<button type="button" class="bouton" data-voix-refaire>↺ Recommencer</button> <button type="button" class="lien-p" data-voix-jeter>Jeter</button></div>' : "")
-      + '<div class="boutons"' + (vx ? " hidden" : "") + '><label class="bouton"><input type="file" multiple hidden accept="image/*,audio/*,video/mp4,video/quicktime,application/pdf' + (cle === "recit" ? ",.ged,.gedcom,.zip" : "") + '">' + ico("camera") + (cle === "recit" ? "Ajouter une photo, un document ou un arbre" : "Ajouter une photo ou un document") + '</label> '
-      + (window.MediaRecorder && navigator.mediaDevices ? '<button type="button" class="bouton" data-piece-micro>' + ico("mic") + 'Enregistrer ma voix</button> ' : "")
+      + '<div class="boutons"' + (vx ? " hidden" : "") + '><label class="bouton"><input type="file" multiple hidden accept="' + (cle === "photos" ? "image/*" : "image/*,audio/*,video/mp4,video/quicktime,application/pdf" + (cle === "recit" ? ",.ged,.gedcom,.zip" : "")) + '">' + ico("camera") + (cle === "photos" ? "Choisir des photos" : cle === "recit" ? "Ajouter une photo, un document ou un arbre" : "Ajouter une photo ou un document") + '</label> '
+      + (cle !== "photos" && window.MediaRecorder && navigator.mediaDevices ? '<button type="button" class="bouton" data-piece-micro>' + ico("mic") + 'Enregistrer ma voix</button> ' : "")
       + '<span class="info" data-piece-etat></span></div>'
       + '<p class="info">Rien n\'est transmis avant ton clic sur le bouton vert « Envoyer ».</p>';
   }
@@ -3422,10 +3507,10 @@ p, li { text-wrap: pretty; }
   function bandeau(cle) {
     if (!AENV[cle]) return;
     cacherBandeau();
-    var m = /^avis:(.+)$/.exec(cle), p = m && (P.get(m[1]) || (PR.get(m[1]) || {}).personne), nomB = m ? "« Envoyer mon commentaire »" : "« Envoyer mon souvenir »";
+    var m = /^avis:(.+)$/.exec(cle), p = m && (P.get(m[1]) || (PR.get(m[1]) || {}).personne), nomB = m ? "« Envoyer mon commentaire »" : cle === "photos" ? "« Envoyer mes photos »" : "« Envoyer mon souvenir »";
     var x = document.createElement("div"); x.id = "bandeau-envoi"; x.className = "bandeau-envoi"; x.setAttribute("role", "alert"); x.setAttribute("data-cle", cle);
     x.innerHTML = "<b>Attention, tu n'as pas envoyé ce que tu étais en train de transmettre" + (p ? " sur la fiche de " + esc(nomTexte(p)) : "") + ".</b> "
-      + "Si tu as fini, clique sur le bouton " + nomB + ". " + (SUR_SITE ? "Sinon, il reste en brouillon : tu le retrouveras là où tu l'as laissé." : "Sinon, il sera perdu.")
+      + "Si tu as fini, clique sur le bouton " + nomB + ". " + (SUR_SITE && cle !== "photos" ? "Sinon, il reste en brouillon : tu le retrouveras là où tu l'as laissé." : "Sinon, il sera perdu.")
       + '<div class="boutons"><button type="button" class="bouton envoyer" data-bandeau-revenir>Revenir à mon message</button> <button type="button" class="bouton" data-bandeau-fermer>Fermer</button></div>';
     document.body.appendChild(x);
   }
@@ -3435,6 +3520,7 @@ p, li { text-wrap: pretty; }
     var x = document.getElementById("bandeau-envoi"), cle = x && x.getAttribute("data-cle"), m = cle && /^avis:(.+)$/.exec(cle);
     cacherBandeau();
     if (m) { montrer("arbre"); choisir(m[1], true); setTimeout(function () { var t = document.getElementById("com-" + m[1]); if (t) t.focus(); }, 300); }
+    else if (cle === "photos") { montrer("photos"); document.getElementById("ph-depot").open = true; }
     else if (cle === "recit") { montrer("raconter"); setTimeout(function () { var t = document.getElementById("r-texte"); if (t) t.focus(); }, 100); }
   });
   // Transcriptions automatiques des voix.
@@ -4230,7 +4316,7 @@ p, li { text-wrap: pretty; }
     h += '<div class="outils-fiche">' + boutonImprimer() + "</div>";
     h += '<h2>' + nomHtml(pe, true) + etoileFiche(pe) + "</h2>" + badgeStatut(id, pe, x) + blocPortraits(pe) + blocParente(id) + blocAlertes(id);
     h += resumeFiche(pe, true) + blocHeros(pe);
-    h += '<div class="puces"><span class="puce">' + esc(x.lien + " " + de(nomTexte(P.get(x.pour) || (PR.get(x.pour) || {}).personne || {}))) + "</span>" + puceNouveau(id) + "</div>";
+    h += '<div class="puces"><span class="puce">' + esc(x.lien + " " + de(nomTexte(P.get(x.pour) || (PR.get(x.pour) || {}).personne || {}))) + "</span>" + pucesSignes(x.personne) + puceNouveau(id) + "</div>" + blocEpoque(pe, id);
     var man = (D.manques || {})[id] || [];
     h += '<div class="encart piste-e"><b>Piste à ' + esc(x.certitude) + " % : je pense avoir trouvé cette personne, sans preuve suffisante.</b>" + (man.length ? "<p>Pour la confirmer : " + esc(man.map(manqueLisible).join(" ; ")) + ".</p>" : "<p>" + esc(x.pourquoi || "") + "</p>") + "</div>";
     h += '<h3 class="sec">Ton avis</h3>' + zoneAvis(id);
@@ -4265,7 +4351,7 @@ p, li { text-wrap: pretty; }
     h += '<div class="puces">'
       + (BRANCHE[p.branche] ? '<span class="puce">Branche ' + BRANCHE[p.branche].toLowerCase() + "</span>" : "")
       + (so && so > 1 ? '<span class="puce sosa" title="Numéro d\'ancêtre (numérotation Sosa) à partir de ' + esc(prenom(P.get(racine))) + '">Sosa ' + so + "</span>" : "")
-      + (p.vivant ? '<span class="puce">Vivant' + (p.sexe === "F" ? "e" : "") + "</span>" : "") + puceNouveau(id) + "</div>";
+      + (p.vivant ? '<span class="puce">Vivant' + (p.sexe === "F" ? "e" : "") + "</span>" : "") + pucesSignes(p) + puceNouveau(id) + "</div>" + blocEpoque(p, id);
     h += '<h3 class="sec">Ton avis</h3>' + zoneAvis(id);
     h += blocVie(id, p, false) + blocHistoires(p) + blocFamille(id, p);
     h += blocPreuves(p.certitude, p.pourquoi, p.grille, sourcesFiche(p), puceVal);
@@ -4776,10 +4862,11 @@ p, li { text-wrap: pretty; }
 
   var arbreCadre = false;
   function montrer(v) {
+    if (v !== "photos" && AENV.photos && !document.getElementById("vue-photos").hidden) bandeau("photos");
     if (v !== "raconter" && AENV.recit && !document.getElementById("vue-raconter").hidden) bandeau("recit");
     if (v !== "arbre" && choisi && AENV["avis:" + choisi] && !document.getElementById("vue-arbre").hidden) bandeau("avis:" + choisi);
     document.body.classList.toggle("sur-arbre", v === "arbre");
-    ["histoires", "arbre", "raconter", "demarches", "valider", "questions", "liste", "carte", "heros", "motifs"].forEach(function (x) {
+    ["histoires", "arbre", "raconter", "demarches", "valider", "questions", "liste", "carte", "heros", "motifs", "photos"].forEach(function (x) {
       var vue = document.getElementById("vue-" + x), tab = document.getElementById("tab-" + x);
       if (vue) vue.hidden = x !== v;
       if (tab) tab.setAttribute("aria-selected", String(x === v));
@@ -4793,6 +4880,7 @@ p, li { text-wrap: pretty; }
     if (v === "histoires") { dessinerHistoires(); dessinerActivite(); }
     if (v === "heros") dessinerHeros();
     if (v === "motifs") dessinerMotifs();
+    if (v === "photos") dessinerPhotos();
     if (v === "raconter") dessinerRaconter();
     if (v === "demarches") dessinerDemarches();
     if (v === "valider") dessinerValider();
@@ -4804,10 +4892,199 @@ p, li { text-wrap: pretty; }
     var b = e.target.closest("button[data-vue]"); if (b) montrer(b.getAttribute("data-vue"));
   });
 
+  // ---------- Photos de famille, par lignée ----------
+  // Trois origines : les photos rangées sur les fiches, celles d'arbre.json « photos_a_identifier », et celles que la
+  // famille vient de déposer (« photos-par/<clé>~<e-mail> » : pieces, ou fichiers + noms quand on dit qui est dessus).
+  var PHOTOS_PAR = new Map(), PH = { fam: "", sel: new Set(), sig: "", fait: false, cibles: [], pers: [], doc: null };
+  var PH_IMG = /\.(jpe?g|png|webp|gif)$/i;
+  function phFamilles() { return motGroupes().slice(1); }
+  // Lignée d'une personne ; vide pour un enfant commun à deux lignées (sa photo suit alors les autres personnes dessus).
+  function phLignee(id) {
+    var b = P.has(id) ? id : basePiste(id), p = P.get(b), a = p && p.pere && familleDe(p.pere), c = p && p.mere && familleDe(p.mere);
+    return a && c && a !== c ? "" : familleDe(b) || "";
+  }
+  function phListe() {
+    var m = new Map();
+    var pose = function (o, id) {
+      if (!o || !o.src || !PH_IMG.test(o.src)) return;
+      var x = m.get(o.src); if (!x) { x = { src: o.src, leg: o.legende || "", ids: [], fams: [], vues: [] }; m.set(o.src, x); }
+      if (id && x.ids.indexOf(id) < 0) x.ids.push(id);
+      var f = id && phLignee(id); if (f && x.fams.indexOf(f) < 0) x.fams.push(f);
+    };
+    var fiche = function (p, id) { if (p && p.photo) [p.photo].concat(p.photo.autres || []).forEach(function (o) { pose(o, id); }); };
+    D.personnes.forEach(function (p) { fiche(p, p.id); });
+    PROPS.forEach(function (x) { fiche(x.personne, x.id); });
+    (D.photos_a_identifier || []).forEach(function (o) { if (m.has(o.src)) return; pose(o); var x = m.get(o.src); if (x) { x.inconnu = true; x.fams = o.lignee ? [o.lignee] : []; } });
+    // Un gros plan (« … (détail) ») et sa page d'album ne font qu'une carte.
+    var l = [], par = new Map();
+    m.forEach(function (x) {
+      var base = x.leg.replace(/\s*\(détail[^)]*\)\s*$/, ""), det = base !== x.leg, cle = x.inconnu || !base ? x.src : base, y = par.get(cle);
+      x.titre = base;
+      if (!y) { par.set(cle, x); l.push(x); x.det = det; return; }
+      x.ids.forEach(function (i) { if (y.ids.indexOf(i) < 0) y.ids.push(i); });
+      x.fams.forEach(function (f) { if (y.fams.indexOf(f) < 0) y.fams.push(f); });
+      if (det && !y.det) { y.vues.push(y.src); y.src = x.src; y.det = true; } else y.vues.push(x.src);
+    });
+    l.sort(function (a, b) { return a.src.localeCompare(b.src, "fr", { numeric: true }); });
+    var depot = function (doc, cle, pc, noms, fam) {
+      if (!/^image\//.test(pc.type || "") || doc.integre) return;
+      l.push({ src: pc.id, piece: true, titre: pc.description || noms || "", ids: [], fams: fam && fam !== "autre" ? [fam] : [], vues: [], inconnu: !(pc.description || noms), par: doc.par, doc: cle, nom: pc.nom });
+    };
+    PHOTOS_PAR.forEach(function (d, k) { (d.pieces || []).forEach(function (pc) { depot(d, k, pc, "", d.lignee); }); });
+    RECITS.forEach(function (d) { (d.pieces || []).forEach(function (pc) { depot(d, "", pc, "", ""); }); });
+    return l;
+  }
+  function phReponses(o) {
+    var r = [], v = [o.src].concat(o.vues);
+    PHOTOS_PAR.forEach(function (d, k) { if (!d.integre && (d.fichiers || []).some(function (f) { return v.indexOf(f) >= 0; })) r.push([k, d]); });
+    return r;
+  }
+  function phUrl(o, src) { return o.piece ? urlPiece(src) : src; }
+  function phMini(o, src) { return o.piece ? urlPiece(src) : MINI && /^actes\//.test(src) ? vignette(src) : src; }
+  function phNoms(d) {
+    var l = (d.personnes || []).map(function (i) { var p = P.get(i) || (PR.get(i) || {}).personne; return p ? nomTexte(p) : ""; }).filter(Boolean);
+    return [l.join(", "), d.noms || ""].filter(Boolean).join(" ; ") + (d.quand ? " (" + d.quand + ")" : "");
+  }
+  function phCarte(o) {
+    var alt = o.titre || "Photo à identifier", u = esc(phUrl(o, o.src)), rep = phReponses(o), src = esc(o.src);
+    var h = '<figure class="ph-carte' + (PH.sel.has(o.src) ? " choisie" : "") + '" data-ph="' + src + '"><a href="' + u + '" data-visu-img="' + u + '" data-visu-t="' + esc(alt) + '"><img src="' + esc(phMini(o, o.src)) + '" data-plein="' + u + '" alt="' + esc(alt) + '"' + attrImg() + "></a><figcaption>";
+    h += "<p>" + (o.titre ? esc(o.titre) : "<b>On ne sait pas qui est sur cette photo.</b>") + "</p>";
+    if (o.ids.length) h += '<p class="ph-lies">Relié à ' + o.ids.map(lienSeul).filter(Boolean).join(", ") + "</p>";
+    if (o.piece) h += '<p class="ph-lies">Déposée par ' + esc(nomDe(o.par) || "un proche") + ", à ranger dans l'arbre</p>";
+    if (o.vues.length) h += '<div class="ph-vues">' + o.vues.map(function (v, i) { return '<a href="' + esc(phUrl(o, v)) + '" data-visu-img="' + esc(phUrl(o, v)) + '" data-visu-t="' + esc(alt) + '"><img src="' + esc(phMini(o, v)) + '" alt="' + (i ? "Autre vue" : "Page de l'album") + '"' + attrImg() + "></a>"; }).join("") + "</div>";
+    rep.forEach(function (e) { h += '<p class="ph-reponse"><b>' + esc(nomDe(e[1].par) || "Un proche") + "</b> : " + esc(phNoms(e[1])) + "</p>"; });
+    if (o.inconnu) h += '<label class="ph-choix"><input type="checkbox" data-ph-choix="' + src + '"' + (PH.sel.has(o.src) ? " checked" : "") + "> Choisir cette photo</label>";
+    h += '<div class="boutons"><button type="button" class="bouton" data-ph-dire="' + src + '">' + (o.inconnu ? "Dire qui est dessus" : "Compléter ou corriger") + "</button>";
+    if (o.piece && o.doc && o.par === UID) h += ' <button type="button" class="lien-p" data-ph-retirer="' + src + '" data-ph-doc="' + esc(o.doc) + '">Retirer ma photo</button>';
+    return h + "</div></figcaption></figure>";
+  }
+  function phRadios(nom, l) { return l.map(function (x) { return '<label><input type="radio" name="' + nom + '" value="' + esc(x[0]) + '"> ' + esc(x[1]) + "</label>"; }).join(""); }
+  function dessinerPhotos(force) {
+    var zone = document.getElementById("photos"), F = phFamilles();
+    if (!PH.fait) {
+      PH.fait = true;
+      zone.innerHTML = "<div><h2>Photos de famille</h2><p class=\"intro\">Les photos sont rangées par lignée. Sous chacune : qui est dessus, et à quelle fiche elle est reliée. Tu reconnais quelqu'un ? Clique sur « Dire qui est dessus ».</p></div>"
+        + '<details class="ph-depot" id="ph-depot"><summary>Déposer des photos</summary><form id="ph-form"><div data-pieces="photos"></div>'
+        + '<fieldset><legend>Sais-tu qui est dessus ?</legend>' + phRadios("ph-connu", [["oui", "Oui"], ["non", "Non"]]) + "</fieldset>"
+        + '<fieldset id="ph-fam-champ" hidden><legend id="ph-fam-titre"></legend>' + phRadios("ph-lignee", F.concat([["autre", "Une autre, ou plusieurs"]])) + "</fieldset>"
+        + '<div class="boutons"><button type="submit" class="bouton envoyer" data-envoi="photos" id="ph-envoyer">Envoyer mes photos</button> <span data-envoi-etat="photos" id="ph-etat" role="status"></span></div></form></details>'
+        + '<div class="ph-filtres" id="ph-filtres" role="group" aria-label="Choisir une lignée"></div><div id="ph-galerie" style="display:grid;gap:28px"></div>'
+        + '<div class="ph-barre" id="ph-barre" hidden><b id="ph-nb"></b><button type="button" class="bouton envoyer" data-ph-dire-tout>Dire qui est dessus</button><button type="button" class="bouton" data-ph-vider>Tout désélectionner</button></div>';
+      dessinerZones(zone);
+    }
+    document.getElementById("ph-envoyer").disabled = !DB || !PEUT || !SUR_SITE;
+    var l = phListe(), sig = JSON.stringify([PH.fam, l, Array.from(PHOTOS_PAR.entries()), QUI, UID]);
+    if (!force && sig === PH.sig) { phBarre(); return; }
+    PH.sig = sig;
+    var inc = l.filter(function (o) { return o.inconnu; }), nomF = {}; F.forEach(function (f) { nomF[f[0]] = f[1]; });
+    PH.sel.forEach(function (s) { if (!inc.some(function (o) { return o.src === s; })) PH.sel.delete(s); });
+    var nb = document.getElementById("nb-ph"); if (nb) nb.textContent = inc.length || "";
+    var deF = function (f) { return l.filter(function (o) { return !o.inconnu && (f === "autre" ? !o.fams.length : o.fams.indexOf(f) >= 0); }); };
+    var autres = deF("autre");
+    document.getElementById("ph-filtres").innerHTML = [["", "Toutes", l.length], ["?", "À identifier", inc.length]].concat(F.map(function (f) { return [f[0], f[1], deF(f[0]).length]; })).concat(autres.length ? [["autre", "Autres", autres.length]] : [])
+      .map(function (b) { return '<button type="button" class="bouton" data-ph-fam="' + b[0] + '" aria-pressed="' + (PH.fam === b[0]) + '">' + esc(b[1]) + " (" + b[2] + ")</button>"; }).join("");
+    var bloc = function (cle, titre, texte, liste) {
+      if (PH.fam && PH.fam !== cle) return "";
+      return '<section class="ph-sec' + (nomF[cle] ? " t-" + cle : "") + '"><h3>' + esc(titre) + "</h3>" + (texte ? '<p class="info">' + texte + "</p>" : "") + (liste.length ? '<div class="ph-grille">' + liste.map(phCarte).join("") + "</div>" : "") + "</section>";
+    };
+    document.getElementById("ph-galerie").innerHTML =
+      (inc.length || PH.fam === "?" ? bloc("?", "À identifier", inc.length ? "Personne n'a encore dit qui est sur ces photos. Coche celles que tu reconnais, une ou plusieurs, puis dis qui c'est." : "Toutes les photos ont un nom.", inc) : "")
+      + F.map(function (f) { var x = deF(f[0]); return bloc(f[0], "Famille " + f[1], x.length ? "" : "Pas encore de photo dans cette lignée. Tu peux en déposer une en haut de la page.", x); }).join("")
+      + (autres.length ? bloc("autre", "Autres photos", "Photos communes à plusieurs lignées, ou pas encore classées.", autres) : "");
+    phBarre();
+  }
+  function phBarre() {
+    var n = PH.sel.size, b = document.getElementById("ph-barre"); if (!b) return;
+    b.hidden = !n; document.getElementById("ph-nb").textContent = n + (n > 1 ? " photos choisies" : " photo choisie");
+  }
+  // La fenêtre « Qui est sur cette photo ? », pour une photo ou plusieurs à la fois.
+  function phOuvrir(srcs) {
+    var l = phListe().filter(function (o) { return srcs.indexOf(o.src) >= 0; }), d = document.getElementById("dlg-photos"); if (!l.length) return;
+    var mien = l.length === 1 ? phReponses(l[0]).filter(function (e) { return e[1].par === UID; })[0] : null, v = mien ? mien[1] : {};
+    PH.cibles = l; PH.pers = (v.personnes || []).slice(); PH.doc = mien ? mien[0] : null;
+    d.innerHTML = '<h2 id="dlg-photos-titre">Qui est sur ' + (l.length > 1 ? "ces " + l.length + " photos" : "cette photo") + ' ?</h2><div class="ph-vues">' + l.map(function (o) { return '<img src="' + esc(phMini(o, o.src)) + '" alt="' + esc(o.titre || "Photo à identifier") + '">'; }).join("") + "</div>"
+      + '<form id="ph-qui"><div class="champ"><label for="ph-cherche">Une personne de l\'arbre</label><input type="text" id="ph-cherche" autocomplete="off" placeholder="Tape un prénom ou un nom"><ul class="ph-sugg" id="ph-sugg"></ul><div class="puces" id="ph-pers"></div></div>'
+      + '<div class="champ"><label for="ph-noms">Ou écris qui c\'est, de gauche à droite</label><textarea id="ph-noms" placeholder="Ex. : ma grand-mère Huguette, son frère Marcellin…">' + esc(v.noms || "") + "</textarea></div>"
+      + '<div class="champ"><label for="ph-quand">Où et quand, si tu le sais</label><input type="text" id="ph-quand" placeholder="Ex. : mariage à Valmont, vers 1955" value="' + esc(v.quand || "") + '"></div>'
+      + '<fieldset><legend>De quelle famille ?</legend>' + phRadios("ph-qui-fam", phFamilles().concat([["", "Je ne sais pas"]])) + "</fieldset>"
+      + '<div class="boutons"><button type="submit" class="bouton envoyer"' + (DB && PEUT ? "" : " disabled") + '>Envoyer</button> <button type="button" class="bouton" data-ph-fermer>Annuler</button> <span id="ph-qui-etat" role="status"></span></div></form>';
+    var fams = l.map(function (o) { return o.fams[0] || ""; }), f0 = v.lignee != null ? v.lignee : fams.every(function (x) { return x === fams[0]; }) ? fams[0] : "";
+    d.querySelectorAll('[name="ph-qui-fam"]').forEach(function (r) { r.checked = r.value === (f0 || ""); });
+    phPuces(); if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+  }
+  function phPuces() {
+    document.getElementById("ph-pers").innerHTML = PH.pers.map(function (i) { var p = P.get(i) || (PR.get(i) || {}).personne || {}; return '<button type="button" class="bouton" data-ph-oter="' + esc(i) + '" aria-label="Retirer ' + esc(nomTexte(p)) + '">' + esc(nomTexte(p)) + " ✕</button>"; }).join("");
+  }
+  function phFermer() { var d = document.getElementById("dlg-photos"); if (d.close) d.close(); else d.removeAttribute("open"); }
+  function phCle() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + "~" + (UID || "inconnu"); }
+  document.getElementById("dlg-photos").addEventListener("input", function (e) {
+    if (e.target.id !== "ph-cherche") return;
+    var q = sansAccent(e.target.value).split(/\s+/).filter(Boolean), r = [];
+    if (q.join("").length >= 2) D.personnes.map(function (p) { return [p.id, p]; }).concat(PROPS.filter(function (x) { return x.personne; }).map(function (x) { return [x.id, x.personne]; })).some(function (x) {
+      var t = sansAccent(nomTexte(x[1])); if (PH.pers.indexOf(x[0]) < 0 && q.every(function (m) { return t.indexOf(m) >= 0; })) r.push(x); return r.length >= 8;
+    });
+    document.getElementById("ph-sugg").innerHTML = r.map(function (x) { var a = annee(x[1].naissance), b = annee(x[1].deces); return '<li><button type="button" class="bouton" data-ph-ajout="' + esc(x[0]) + '">' + esc(nomTexte(x[1])) + (a || b ? " (" + (a || "?") + (b ? "–" + b : "") + ")" : "") + "</button></li>"; }).join("");
+  });
+  document.getElementById("dlg-photos").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-ph-ajout]");
+    if (b) { PH.pers.push(b.getAttribute("data-ph-ajout")); phPuces(); document.getElementById("ph-sugg").innerHTML = ""; var c = document.getElementById("ph-cherche"); c.value = ""; c.focus(); return; }
+    b = e.target.closest("[data-ph-oter]"); if (b) { PH.pers = PH.pers.filter(function (i) { return i !== b.getAttribute("data-ph-oter"); }); phPuces(); return; }
+    if (e.target.closest("[data-ph-fermer]")) phFermer();
+  });
+  document.getElementById("dlg-photos").addEventListener("submit", function (e) {
+    e.preventDefault(); if (!DB || !PEUT) return;
+    var et = document.getElementById("ph-qui-etat"), noms = document.getElementById("ph-noms").value.trim(), quand = document.getElementById("ph-quand").value.trim(), f = e.target.querySelector('[name="ph-qui-fam"]:checked');
+    if (!PH.pers.length && !noms && !quand && !(f && f.value)) { et.textContent = "Choisis une personne, ou écris qui c'est."; return; }
+    var id = PH.doc || phCle(), anc = PHOTOS_PAR.get(id) || {}, t = new Date().toISOString();
+    et.textContent = "Enregistrement…";
+    DB.collection("photos-par").doc(id).set({ fichiers: PH.cibles.map(function (o) { return o.src; }), personnes: PH.pers, noms: noms, quand: quand, lignee: f ? f.value : "", maj: t, cree: anc.cree || t, par: UID || "" })
+      .then(function () { PH.cibles.forEach(function (o) { PH.sel.delete(o.src); }); phFermer(); dessinerPhotos(true); }, function (er) { et.textContent = "Pas enregistré. Réessaie dans un instant."; signaler(er); });
+  });
+  document.getElementById("photos").addEventListener("click", function (e) {
+    var b = e.target.closest(".lien-p[data-id]"); if (b) { allerA(b.getAttribute("data-id"), true); return; }
+    b = e.target.closest("[data-ph-fam]"); if (b) { PH.fam = b.getAttribute("data-ph-fam"); dessinerPhotos(true); var x = document.querySelector('#ph-filtres [aria-pressed="true"]'); if (x) x.focus(); return; }
+    b = e.target.closest("[data-ph-dire]"); if (b) { phOuvrir([b.getAttribute("data-ph-dire")]); return; }
+    if (e.target.closest("[data-ph-dire-tout]")) { phOuvrir(Array.from(PH.sel)); return; }
+    if (e.target.closest("[data-ph-vider]")) { PH.sel.clear(); dessinerPhotos(true); return; }
+    b = e.target.closest("[data-ph-retirer]");
+    if (b && DB && PEUT) {
+      if (!b.getAttribute("data-confirme")) { b.setAttribute("data-confirme", "1"); b.textContent = "Confirmer : retirer ma photo"; return; }
+      var pid = b.getAttribute("data-ph-retirer"), dc = b.getAttribute("data-ph-doc"), reste = ((PHOTOS_PAR.get(dc) || {}).pieces || []).filter(function (x) { return x.id !== pid; }), ref = DB.collection("photos-par").doc(dc);
+      (reste.length ? ref.update({ pieces: reste, maj: new Date().toISOString() }) : ref.delete()).then(function () { fetch(urlPiece(pid), { method: "DELETE", credentials: "same-origin" }).catch(function () {}); }, signaler);
+    }
+  });
+  document.getElementById("photos").addEventListener("change", function (e) {
+    var s = e.target.getAttribute("data-ph-choix");
+    if (s) { if (e.target.checked) PH.sel.add(s); else PH.sel.delete(s); e.target.closest(".ph-carte").classList.toggle("choisie", e.target.checked); phBarre(); return; }
+    if (/^ph-(connu|lignee)$/.test(e.target.name) && !AENV.photos) document.getElementById("ph-etat").textContent = "";
+    else if (/^ph-(connu|lignee)$/.test(e.target.name)) document.getElementById("ph-etat").textContent = MSG_ATTENTE;
+    if (e.target.name === "ph-connu") {
+      document.getElementById("ph-fam-champ").hidden = false;
+      document.getElementById("ph-fam-titre").textContent = e.target.value === "oui" ? "De quelle famille sont ces personnes ?" : "Quelle famille te les a données ?";
+    }
+  });
+  document.getElementById("photos").addEventListener("submit", function (e) {
+    e.preventDefault(); if (!DB || !PEUT) return;
+    var et = document.getElementById("ph-etat"), l = PIECES.photos || [], c = e.target.querySelector('[name="ph-connu"]:checked'), f = e.target.querySelector('[name="ph-lignee"]:checked');
+    et.classList.remove("ok");
+    if (DEPOTS) { et.textContent = "Attends la fin de l'envoi des fichiers."; return; }
+    if (!l.length) { et.textContent = "Ajoute d'abord une photo."; return; }
+    if (!c) { et.textContent = "Dis si tu sais qui est dessus."; return; }
+    if (!f) { et.textContent = c.value === "oui" ? "Dis de quelle famille sont ces personnes." : "Dis quelle famille te les a données."; return; }
+    if (c.value === "oui" && l.some(function (p) { return /^image\//.test(p.type || "") && !(p.description || "").trim(); })) { et.textContent = "Écris sous chaque photo qui est dessus, ou réponds « Non »."; return; }
+    var t = new Date().toISOString(); et.textContent = "Enregistrement…";
+    DB.collection("photos-par").doc(phCle()).set({ pieces: l.slice(), connu: c.value === "oui", lignee: f.value, maj: t, cree: t, par: UID || "" }).then(function () {
+      PIECES.photos = []; envoye("photos"); e.target.reset(); document.getElementById("ph-fam-champ").hidden = true; dessinerZones(document.getElementById("ph-depot"));
+      et.classList.add("ok"); et.textContent = "✓ Envoyé. " + (c.value === "oui" ? "Tes photos sont dans leur lignée." : "Tes photos sont dans « À identifier »."); dessinerPhotos(true);
+    }, function (er) { et.textContent = "Pas enregistré. Réessaie dans un instant."; signaler(er); });
+  });
+
   // ---------- Patterns et statistiques de famille, ex-« Motifs » ----------
   // Tout est calculé ici à partir de l'arbre : personnes et pistes (frères et sœurs trouvés dans les registres compris).
   // Deux registres séparés : « ce que montrent les actes » (calcul) et « lecture psychogénéalogique » (hypothèses, repliées).
-  var MOT = { fam: "", pistes: true };
+  var MOT = { fam: "", pistes: true, siecle: 0 };   // siecle : 0 = tous, sinon siècle de naissance pour « Durée de vie »
+  function motSiecle(y) { return Math.floor((y - 1) / 100) + 1; }   // 1700 est encore le XVIIe
+  function motSiecleHtml(n) { return n + "<sup>e</sup>"; }
   try { MOT.fam = localStorage.getItem("motifs-fam") || ""; MOT.pistes = localStorage.getItem("motifs-pistes") !== "0"; } catch (e) {}
   function motGroupes() {
     var nomF = function (i, d) { var p = P.get(i); return p ? String(p.nom || "").replace(/\s*\[[^\]]*\]/g, "") : d; };
@@ -4822,6 +5099,147 @@ p, li { text-wrap: pretty; }
   function motAge(a, b) { if (!a || !b) return null; return a.d && b.d ? motJours(a, b) / 365.2425 : b.y - a.y; }
   function motNorm(s) { return sansAccent(String(s || "").replace(/\s*\[[^\]]*\]/g, "").replace(/\(.*?\)/g, "")).trim(); }
   function motPrenom(p) { var l = motNorm(p.prenoms).split(/[\s,-]+/).filter(Boolean); return l[0] && /^(jean|marie)$/.test(l[0]) && l[1] ? l[0] + " " + l[1] : (l[0] || ""); }   // « Jean Baptiste » ≠ « Jean Pierre »
+  // Classement des prénoms : premier prénom, graphies anciennes réunies, composés de Jean et de Marie détaillés.
+  var PRENOM_VARIANTES = { magdeleine: "madeleine", magdelaine: "madeleine", magdelene: "madeleine", madelaine: "madeleine", elizabeth: "elisabeth", susanne: "suzanne", simonne: "simone", catharine: "catherine", jehan: "jean", jehanne: "jeanne", loys: "louis", estienne: "etienne", anthoine: "antoine" };
+  function motMots(t) {
+    return String(t || "").replace(/^J\.-?\s?B\./, "Jean Baptiste").replace(/\s*\[[^\]]*\]/g, "").replace(/\(.*?\)/g, "").trim().split(/[\s,-]+/).filter(function (m) { return m && !/^\S\.$/.test(m) && m !== "?"; })
+      .map(function (m) { var k = sansAccent(m).toLowerCase(); return { t: m, k: PRENOM_VARIANTES[k] || k }; });
+  }
+  function motClassement(l) {
+    var c = {};
+    var ajoute = function (o, k, t) { var x = o[k] = o[k] || { n: 0, graphies: {}, composes: {} }; x.n++; x.graphies[t] = (x.graphies[t] || 0) + 1; return x; };
+    l.forEach(function (e) {
+      var m = motMots(e.p.prenoms); if (!m.length) return;
+      var x = ajoute(c, m[0].k, m[0].t);
+      if (/^(jean|marie)$/.test(m[0].k) && m[1]) ajoute(x.composes, m[1].k, m[0].t + " " + m[1].t);
+    });
+    var moderne = function (t) { return t.split(" ").some(function (m) { return PRENOM_VARIANTES[sansAccent(m)]; }) ? 0 : 1; };   // « Madeleine » plutôt que « Magdeleine »
+    var trie = function (o) {
+      return Object.keys(o).map(function (k) {
+        var g = o[k].graphies, nom = Object.keys(g).sort(function (a, b) { return moderne(b) - moderne(a) || g[b] - g[a] || a.localeCompare(b); })[0];
+        return { nom: nom, k: k, n: o[k].n, composes: trie(o[k].composes) };
+      }).sort(function (a, b) { return b.n - a.n || a.nom.localeCompare(b.nom); });
+    };
+    return trie(c);
+  }
+  function motPalmares(titre, l, max) {
+    var c = motClassement(l), tot = c.reduce(function (s, x) { return s + x.n; }, 0), suite = c.slice(max).filter(function (x) { return x.n > 1; }).slice(0, 20);
+    var comp = c.slice(0, max).map(function (x) {
+      var d = x.composes.filter(function (y) { return y.n > 1; }).slice(0, 4);
+      return d.length ? "<p class=\"m-aide\">Dont " + d.map(function (y) { return esc(y.nom) + " (" + y.n + ")"; }).join(", ") + ".</p>" : "";
+    }).join("");
+    return '<div class="m-bloc"><h3>' + esc(titre) + ' <span class="m-n">' + tot + "</span></h3>" + motBarres(c.slice(0, max).map(function (x) { return [x.nom, x.n, PRENOM_SENS_CLE[x.k]]; })) + comp
+      + (suite.length ? '<details class="m-plus"><summary>Les suivants</summary><p class="m-aide">' + suite.map(function (x) { return esc(x.nom) + " (" + x.n + ")"; }).join(", ") + ".</p></details>" : "") + "</div>";
+  }
+  // ---------- Signes astrologiques : calculés à partir de la date de naissance ----------
+  var SIGNES = ["Bélier", "Taureau", "Gémeaux", "Cancer", "Lion", "Vierge", "Balance", "Scorpion", "Sagittaire", "Capricorne", "Verseau", "Poissons"];
+  var SIGNES_CH = ["Rat", "Bœuf", "Tigre", "Lapin", "Dragon", "Serpent", "Cheval", "Chèvre", "Singe", "Coq", "Chien", "Cochon"];
+  var ELEMENTS_CH = ["métal", "eau", "bois", "feu", "terre"];
+  // Nouvel An chinois de 1550 à 2060 : un caractère par année, jour de l'année moins 19, en base 36.
+  var NOUVEL_AN_CH = "9rh5oe3lbti7qf5ncvk8rg6oe3mati7qf5ocuj9rh6pd2lasi7rf4ncuj9sg6pe2lati7qg3mbuj9sh5od2katj7qf4mbuk9sh6nd2lati7pe4nbvk9rg5od2lbti7qe4ncuj8rf5oe2lath6pf4ncvk9sh6pf4mbtj7qg5ncvk9sh7pe3matj8qg5ocvkash7pd3lbtj8rf4ncukath6pe2lbuj8rg4ncvk9sh5oe3lbuj7qf5ncvl9sh6pf4ncuj8qg6pdwlash7qf4ncuj8rg6pewlath7qf4mbuj8rh5odwkati7qf4mbuk8rh6ncvlati7pe3mbuk9rg5ocvlbti7qe3mcvkasg6pe3mbui7qf4ndwk9sh5pe4mbti7qg5ncvk8rh6pe3mati8qg5ocuk9rh6pe2lbti8rf4ncuj9sh6pewlati8rg4mcvj9sh5od3lauj7qf4mcvk9sh6od3matj7pe4ncvk9rg5od3mbti7qe4ndvk9rg5oe";
+  // Longitude du Soleil, en degrés, à une date grégorienne : les limites des signes bougent d'un jour selon l'année.
+  function longSoleil(y, m, d, h) {
+    var t = new Date(0); t.setUTCFullYear(y, m - 1, d); t.setUTCHours(h);
+    var n = t.getTime() / 864e5 + 2440587.5 - 2451545, g = (357.528 + 0.9856003 * n) * Math.PI / 180;
+    return (((280.46 + 0.9856474 * n + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) % 360) + 360) % 360;
+  }
+  function signesDe(p) {
+    var ev = p && p.naissance, d = motDate(ev); if (!d || d.approx || !d.m) return null;
+    var r = { bapteme: /^\s*(date d[ue] bapt|bapt[^,;]*seul)|jour de naissance non/i.test(ev.note || "") };
+    if (d.d) {
+      var k = function (h) { return Math.floor(longSoleil(d.y, d.m, d.d, h) / 30); };
+      r.o = k(12); r.limite = k(0) !== k(23);
+    }
+    var c = NOUVEL_AN_CH.charAt(d.y - 1550);
+    if (c && (d.m > 2 || d.d)) {
+      var jour = (Date.UTC(2001, d.m - 1, d.d || 1) - Date.UTC(2001, 0, 1)) / 864e5 + 1, a = d.m <= 2 && jour < parseInt(c, 36) + 19 ? d.y - 1 : d.y;
+      r.c = (a - 4) % 12; r.e = Math.floor((a % 10) / 2);
+    }
+    return r.o == null && r.c == null ? null : r;
+  }
+  function signeChinois(r) { return SIGNES_CH[r.c] + (/^[AEIOU]/i.test(ELEMENTS_CH[r.e]) ? " d'" : " de ") + ELEMENTS_CH[r.e]; }
+  function pucesSignes(p) {
+    var r = signesDe(p); if (!r) return "";
+    var note = (r.bapteme ? " On ne connaît que la date du baptême : la naissance a pu avoir lieu un peu avant." : "");
+    return (r.o != null ? '<span class="puce" title="' + esc("Signe astrologique, d'après la date de naissance." + (r.limite ? " Né le jour du changement de signe : l'heure déciderait." : "") + note) + '">' + String.fromCharCode(0x2648 + r.o) + "\uFE0E " + SIGNES[r.o] + (r.limite ? " (à la limite)" : "") + "</span>" : "")
+      + (r.c != null ? '<span class="puce" title="' + esc("Signe chinois, d'après l'année chinoise de naissance." + note) + '">Signe chinois : ' + signeChinois(r) + "</span>" : "");
+  }
+  // ---------- Le jour de sa naissance : données dans outils/epoque.json, tirées de Gallica, Wikidata et Wikipédia ----------
+  var JOURNAUX = { G: "la Gazette", P: "le Journal de Paris", M: "le Moniteur universel", D: "le Journal des débats", J: "Le Petit Journal", T: "Le Petit Parisien", F: "Le Figaro", H: "L'Humanité" };
+  function lienExt(u, t) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(t) + "</a>"; }
+  function lienWiki(t, texte) { return lienExt("https://fr.wikipedia.org/wiki/" + encodeURIComponent(t.replace(/ /g, "_")), texte || t); }
+  // Qui était là : ascendants (hors parents, hors pistes) dont on sait qu'ils vivaient encore ; une date de décès inconnue ne dit rien, on se tait.
+  function blocPresents(d, id) {
+    var l = [];
+    montee(id).forEach(function (n, a) {
+      var q = P.get(a); if (n < 2 || !q) return;
+      var m = motDate(q.deces), ne = motDate(q.naissance), apres = q.vivant && !q.deces;
+      if (m) apres = d.d && m.d ? motJours(d, m) > 0 : m.y > d.y;
+      if (!apres) return;
+      var age = motAge(ne, d), exact = ne && ne.d && d.d && !ne.approx; if (age != null && (age < 12 || age > 110)) return;
+      l.push({ n: n, t: libelle(n, 0, q.sexe === "F").replace(/^./, function (c) { return c.toLowerCase(); }) + " " + lienSeul(a) + (age == null ? "" : ", " + (exact ? "" : "environ ") + Math.floor(age + 1e-3) + " ans") });
+    });
+    l.sort(function (a, b) { return a.n - b.n; });
+    return l.length ? "<li><b>Encore en vie ce" + (d.d ? " jour" : "tte année") + "-là</b> : " + l.map(function (x) { return x.t; }).join(" ; ") + "</li>" : "";
+  }
+  function blocEpoque(p, id) {
+    var ev = p && p.naissance, d = motDate(ev), X = D.epoque; if (!d || d.approx || !X) return "";
+    var an = String(d.y), jour = d.d ? ev.date.slice(0, 10) : "", h = "", bapt = /^\s*(date d[ue] bapt|bapt[^,;]*seul)|jour de naissance non/i.test(ev.note || "");
+    var j = jour && X.journaux[jour];
+    if (j) {
+      var ec = +j[2] || 0, u = "https://gallica.bnf.fr/ark:/12148/" + j[1];
+      h += "<li><b>Le journal</b> : " + (j[0] === "G" ? lienExt(u, "la Gazette de " + an) + ", recueil de toute l'année"
+        : lienExt(u, JOURNAUX[j[0]] + (ec ? (ec === 1 ? " du lendemain" : " du surlendemain") : " du jour")) + (ec ? " (pas de numéro conservé ce jour-là)" : "")) + ", sur Gallica</li>";
+    } else if (jour && jour >= "1944-12-19") h += "<li><b>Le journal</b> : " + lienExt("https://www.lemonde.fr/archives-du-monde/" + jour.split("-").reverse().join("-") + "/", "les articles du Monde de ce jour-là") + " (résumés gratuits)</li>";
+    var c = jour && X.celebres[jour];
+    if (c) h += "<li><b>" + (bapt ? "Né ce jour-là" : "Né le même jour") + "</b> : " + c.map(function (x) { return lienWiki(x[1], x[0]) + (x[2] ? ", " + esc(x[2]) : ""); }).join(" ; ") + "</li>";
+    var e = X.evenements[an];
+    if (e) h += "<li><b>Cette année-là</b> : " + e.map(function (x) { return lienWiki(x[1], x[0]); }).join(" ; ") + "</li>";
+    h = blocPresents(d, id) + h;
+    return h ? '<details class="hd epoque"><summary>' + (jour ? "Le jour de sa naissance" : "L'année de sa naissance") + "</summary><ul>" + h + "</ul>" + (bapt && jour ? '<p class="m-aide">On ne connaît que la date de son baptême : c\'est elle qui sert ici.</p>' : "") + "</details>" : "";
+  }
+  function motAstro(TOUS, E, PAR, G) {
+    var sg = new Map(); TOUS.forEach(function (e) { var r = signesDe(e.p); if (r) sg.set(e.id, r); });
+    var compte = function (l, c) { var t = new Array(12).fill(0); l.forEach(function (e) { var r = sg.get(e.id); if (r && r[c] != null) t[r[c]]++; }); return t; };
+    var bloc = function (titre, noms, c) {
+      var t = compte(E, c), n = t.reduce(function (a, b) { return a + b; }, 0);
+      return '<div class="m-bloc"><h3>' + titre + ' <span class="m-n">' + n + "</span></h3>" + motBarres(noms.map(function (x, i) { return [x, t[i], motPct(t[i], n)]; }).sort(function (a, b) { return b[1] - a[1]; }).filter(function (x) { return x[1]; })) + "</div>";
+    };
+    var podium = function (l, noms, c) {
+      var t = compte(l, c); return noms.map(function (x, i) { return [x, t[i]]; }).filter(function (x) { return x[1]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 3).map(function (x) { return x[0] + " (" + x[1] + ")"; }).join(", ") || "—";
+    };
+    var meme = function (role, c) {
+      var n = 0, k = 0; E.forEach(function (e) { var a = sg.get(e.id), b = e[role] && PAR.has(e[role]) ? sg.get(e[role]) : null; if (a && b && a[c] != null && b[c] != null) { n++; if (a[c] === b[c]) k++; } });
+      return "<b>" + motPct(k, n) + "</b> (" + k + " sur " + n + ")";
+    };
+    var vivants = E.filter(function (e) { return e.p.vivant && sg.has(e.id); }).sort(function (a, b) { return a.n.y - b.n.y; });
+    return '<div class="m-visuels">' + bloc("Signes du zodiaque", SIGNES, "o") + bloc("Signes chinois", SIGNES_CH, "c") + "</div>"
+      + '<h4>Les trois signes les plus fréquents par famille</h4><table class="m-tab"><thead><tr><th>Famille</th><th>Zodiaque</th><th>Chinois</th></tr></thead><tbody>'
+      + G.map(function (g) { var l = TOUS.filter(function (e) { return !g[0] || e.fam === g[0]; }); return "<tr" + (MOT.fam === g[0] ? ' class="m-sel"' : "") + "><th>" + esc(g[1]) + "</th><td>" + podium(l, SIGNES, "o") + "</td><td>" + podium(l, SIGNES_CH, "c") + "</td></tr>"; }).join("") + "</tbody></table>"
+      + '<h4>Le même signe que ses parents ?</h4><p class="m-aide">Au hasard, on attend environ 8 % (une chance sur douze). Zodiaque : comme le père ' + meme("pere", "o") + ", comme la mère " + meme("mere", "o") + ". Chinois : comme le père " + meme("pere", "c") + ", comme la mère " + meme("mere", "c") + ".</p>"
+      + (vivants.length ? "<h4>Les signes de la famille aujourd'hui</h4>" + motListe(vivants.map(function (e) { var r = sg.get(e.id); return motLien(e) + " : " + [r.o != null ? SIGNES[r.o] + (r.limite ? " (à la limite)" : "") : "", r.c != null ? signeChinois(r) : ""].filter(Boolean).join(", "); }), 20) : "");
+  }
+  // Prénoms peu classiques : liste générale, à compléter librement ; le site compte ensuite qui les porte. 
+  var PRENOMS_RARES = ["Abel", "Abraham", "Achille", "Adelphine", "Adonis", "Aglaé", "Aignan", "Alcide", "Aldegonde", "Alphonsine", "Amable", "Ambroise", "Anastasie", "Anselme", "Anthelme", "Apollinaire", "Apolline", "Aristide", "Armandine", "Arsène", "Athanase", "Aubin", "Balthazar", "Barnabé", "Basile", "Bélisaire", "Bénoni", "Bertille", "Blaise", "Boniface", "Brice", "Calixte", "Casimir", "Célerin", "Célérine", "Césaire", "Clémence", "Cléophas", "Clotilde", "Clovis", "Colombe", "Cyprien", "Cyriaque", "Delphine", "Dieudonné", "Donatien", "Dorothée", "Edme", "Égide", "Égidius", "Éléonore", "Éloi", "Éphraïm", "Ernestine", "Euphémie", "Euphrasie", "Euphrosyne", "Eusèbe", "Évariste", "Fabien", "Fidèle", "Firmin", "Florentin", "Florus", "Fortuné", "Fulgence", "Gaspard", "Gédéon", "Géraud", "Gertrude", "Gervais", "Hermance", "Hermine", "Hilaire", "Honoré", "Honorine", "Hortense", "Hyacinthe", "Ignace", "Irénée", "Isabeau", "Joachim", "Joachine", "Justine", "Ladislas", "Lazare", "Léocadie", "Léonce", "Léontine", "Léopoldine", "Lubin", "Macaire", "Magloire", "Malvina", "Marcellin", "Marcelline", "Mathurin", "Mathurine", "Maxence", "Mélanie", "Melchior", "Modeste", "Modestine", "Narcisse", "Nestor", "Nicéphore", "Octavie", "Onésime", "Onézime", "Ovide", "Pacôme", "Parfait", "Pasquier", "Pélagie", "Perpétue", "Pétronille", "Philémon", "Philibert", "Philomène", "Placide", "Polycarpe", "Ponce", "Poncelet", "Prosper", "Prudence", "Quentin", "Radegonde", "Raouline", "Remi", "Roch", "Rogatien", "Rosine", "Scholastique", "Sébastienne", "Sénateur", "Séraphin", "Séraphine", "Sidonie", "Sixte", "Sophronie", "Sosthène", "Stanislas", "Sulpice", "Symphorien", "Taurin", "Théodule", "Théophile", "Théotime", "Tranquille", "Ulysse", "Urbain", "Ursule", "Valentine", "Valère", "Vigor", "Virginie", "Yves", "Zéphirin", "Zéphirine", "Zoé"];
+  // Sens ou origine des prénoms, quand elle est admise ; rien si elle est inconnue.
+  var PRENOM_SENS = {"Achille": "le héros de l'Iliade", "Adélaïde": "« de noble lignée », en germanique", "Adèle": "« noble », en germanique", "Adonis": "« seigneur », en phénicien ; le bel aimé d'Aphrodite", "Adrien": "« d'Hadria », en Italie", "Aglaé": "« brillante », en grec", "Agnès": "« pure », en grec", "Aignan": "saint Aignan, évêque d'Orléans", "Alcide": "« fort », en grec ; autre nom d'Hercule", "Aldegonde": "« noble combat », en germanique ; sainte abbesse de Maubeuge", "Alexis": "« celui qui défend », en grec", "Alfred": "« conseillé par les elfes », en germanique", "André": "« viril », en grec", "Angélique": "« comme un ange »", "Anne": "« grâce », en hébreu", "Antoine": "d'une famille romaine, les Antonii", "Antoinette": "féminin d'Antoine", "Apolline": "« d'Apollon »", "Aristide": "« le meilleur », en grec", "Athanase": "« immortel », en grec", "Auguste": "« vénérable », en latin", "Augustin": "diminutif d'Auguste", "Augustine": "féminin d'Augustin", "Balthazar": "l'un des trois Rois mages", "Barbe": "« l'étrangère », en grec", "Basile": "« roi », en grec", "Bélisaire": "un général de l'Empire byzantin", "Bénoni": "« fils de ma douleur », dans la Bible", "Catherine": "rapproché du grec « pure »", "Célerin": "« rapide », en latin", "Célérine": "« rapide », en latin", "Célestine": "« du ciel »", "Charles": "« homme libre », en germanique", "Charlotte": "féminin de Charles", "Claire": "« claire, illustre »", "Claude": "« boiteux », en latin", "Clovis": "forme ancienne de Louis", "Constance": "« la constance »", "Constant": "« constant »", "Cyriaque": "« du Seigneur », en grec", "Daniel": "« Dieu est mon juge », en hébreu", "Denise": "féminin de Denis", "Désiré": "« désiré »", "Désirée": "« désirée »", "Dieudonné": "« donné par Dieu »", "Dominique": "« du Seigneur », en latin", "Edme": "forme bourguignonne d'Edmond, « protecteur des richesses »", "Édouard": "« gardien des richesses », en germanique", "Églaé": "« éclat », en grec ; l'une des trois Grâces", "Élisabeth": "« Dieu est serment », en hébreu", "Éloi": "« élu », en latin", "Émile": "de la famille romaine des Aemilii", "Émilie": "de la famille romaine des Aemilii", "Éphraïm": "« fécond », en hébreu", "Ernestine": "féminin d'Ernest", "Étienne": "« couronné », en grec", "Eugène": "« bien né », en grec", "Eugénie": "« bien née », en grec", "Euphémie": "« bonne parole », en grec", "Euphrasie": "« joie », en grec", "Eusèbe": "« pieux », en grec", "Félix": "« heureux », en latin", "Flore": "déesse romaine des fleurs", "Florus": "« en fleur », en latin", "François": "« le Franc »", "Françoise": "« la Franque »", "Fulgence": "« brillant », en latin", "Gabriel": "« force de Dieu », en hébreu", "Gaspard": "l'un des trois Rois mages", "Gédéon": "un juge de la Bible", "Georges": "« qui travaille la terre », en grec", "Georgette": "féminin de Georges", "Géraud": "« lance » et « commander », en germanique ; saint comte d'Aurillac", "Guillaume": "« volonté » et « casque », en germanique", "Henri": "« maître de la maison », en germanique", "Henriette": "féminin d'Henri", "Hermance": "« armée », en germanique", "Hippolyte": "« qui délie les chevaux », en grec", "Honoré": "« honoré », en latin", "Hubert": "« esprit brillant », en germanique", "Hyacinthe": "la jacinthe, en grec", "Irénée": "« paix », en grec", "Isidore": "« don d'Isis », en grec", "Jacques": "« celui qui supplante », en hébreu", "Jean": "« Dieu fait grâce », en hébreu", "Jeanne": "féminin de Jean", "Joachine": "féminin de Joachim", "Joseph": "« Dieu ajoutera », en hébreu", "Joséphine": "féminin de Joseph", "Julie": "de la famille romaine des Jules", "Julien": "de la famille romaine des Jules", "Julienne": "féminin de Julien", "Laurent": "« de Laurentum », ville du Latium", "Lazare": "« Dieu a secouru », en hébreu", "Léon": "« lion »", "Léonard": "« fort comme un lion »", "Léonce": "« lion »", "Louis": "« illustre au combat », en germanique", "Louise": "féminin de Louis", "Lucie": "« lumière », en latin", "Lucien": "de Lucius, « lumière »", "Madeleine": "« de Magdala », ville de Galilée", "Magloire": "saint Magloire, évêque de Dol", "Marguerite": "« perle », en grec", "Maria": "forme latine de Marie", "Marianne": "Marie et Anne réunies", "Marie": "forme de Myriam, en hébreu ; sens discuté", "Mathurin": "« mûr », en latin", "Maurice": "« le Maure »", "Melchior": "l'un des trois Rois mages", "Michel": "« qui est comme Dieu ? », en hébreu", "Michelle": "féminin de Michel", "Modestine": "« modeste »", "Narcisse": "la fleur ; le jeune homme épris de son reflet", "Nestor": "le sage de l'Iliade", "Nicolas": "« victoire du peuple », en grec", "Noël": "né à Noël", "Onésime": "« utile », en grec", "Onézime": "« utile », en grec ; l'esclave dont parle saint Paul", "Ovide": "le poète romain", "Pasquier": "né à Pâques", "Paul": "« petit », en latin", "Pauline": "féminin de Paul", "Perrine": "féminin ancien de Pierre", "Philibert": "« très brillant », en germanique", "Philippe": "« qui aime les chevaux », en grec", "Philomène": "« aimée », en grec", "Pierre": "« le roc », en grec", "Pierrette": "féminin de Pierre", "Poncelet": "diminutif de Ponce", "Prosper": "« heureux », en latin", "Raouline": "féminin de Raoul", "Raymond": "« conseil » et « protection », en germanique", "René": "« né une seconde fois »", "Renée": "« née une seconde fois »", "Robert": "« brillant de gloire », en germanique", "Rosalie": "de la rose", "Rose": "la fleur", "Scholastique": "« savante », en latin ; la sœur de saint Benoît", "Sénateur": "comme le sénateur romain", "Simon": "« Dieu a entendu », en hébreu", "Simone": "féminin de Simon", "Suzanne": "« lys », en hébreu", "Taurin": "« du taureau », en latin ; premier évêque d'Évreux", "Théophile": "« qui aime Dieu », en grec", "Thomas": "« jumeau », en araméen", "Tranquille": "« tranquille », en latin", "Ulysse": "le héros de l'Odyssée", "Ursule": "« petite ourse », en latin", "Victoire": "la victoire", "Victor": "« vainqueur », en latin", "Victorine": "de la victoire", "Zéphirin": "« du zéphyr », le vent d'ouest", "Zoé": "« vie », en grec"};
+  var PRENOM_SENS_CLE = {}; Object.keys(PRENOM_SENS).forEach(function (k) { PRENOM_SENS_CLE[sansAccent(k)] = PRENOM_SENS[k]; });
+  function motRares(E) {
+    var par = {};
+    E.forEach(function (e) {
+      if (e.p.vivant || (e.n && e.n.y >= 1920)) return;   // les anciens seulement
+      motMots(e.p.prenoms).forEach(function (m) { var l = par[m.k] = par[m.k] || []; if (l.indexOf(e) < 0) l.push(e); });
+    });
+    var fam = {}; motGroupes().forEach(function (g) { if (g[0]) fam[g[0]] = g[1]; });
+    return PRENOMS_RARES.map(function (nom) {
+      var x = [nom, PRENOM_SENS[nom]];
+      var l = par[sansAccent(x[0]).toLowerCase()]; if (!l) return "";
+      return "<b>" + esc(x[0]) + "</b>" + (l.length > 1 ? " (" + l.length + " fois)" : "") + (x[1] ? ", " + esc(x[1]) : "") + " : "
+        + l.slice(0, 4).map(function (e) {
+          return motLien(e) + (fam[e.fam] ? ", " + esc(fam[e.fam]) : "") + (String(e.p.prenoms).indexOf(x[0] + " [?]") >= 0 ? " (lecture à confirmer)" : "");
+        }).join(" ; ") + (l.length > 4 ? " ; et " + (l.length - 4) + " de plus" : "");
+    }).filter(Boolean);
+  }
   function motCommune(e) { return e && e.lieu ? motNorm(String(e.lieu).split(/[,(]/)[0]) : ""; }
   // La liste de travail : personnes, puis pistes si demandé (sauf conjoints et enfants hors lignée).
   function motEntites() {
@@ -4866,7 +5284,7 @@ p, li { text-wrap: pretty; }
     if (!paires.length) return '<p class="m-vide">Pas encore assez de données dans l\'arbre.</p>';
     var max = paires[0][1] || 1;
     return '<ul class="m-barres">' + paires.map(function (x) {
-      return "<li><span>" + esc(x[0]) + '</span><span class="n">' + x[1] + '</span><span class="m-piste"><i style="width:' + Math.max(6, Math.round(100 * x[1] / max)) + '%"></i></span></li>';
+      return "<li><span>" + esc(x[0]) + (x[2] ? ' <small class="m-sens">' + esc(x[2]) + "</small>" : "") + '</span><span class="n">' + x[1] + '</span><span class="m-piste"><i style="width:' + Math.max(6, Math.round(100 * x[1] / max)) + '%"></i></span></li>';
     }).join("") + "</ul>";
   }
   function motKpi(val, titre, note) {
@@ -4874,7 +5292,7 @@ p, li { text-wrap: pretty; }
   }
   function motTableauBord(E, PAR, enf) {
     var agesVie = [], agesMar = [], agesEnf = [], fratries = [], annees = [];
-    var prenoms = {}, metiers = {}, deps = {}, mouvements = 0, mouvementsBase = 0;
+    var metiers = {}, deps = {}, mouvements = 0, mouvementsBase = 0;
     E.forEach(function (e) {
       var n = motDateComplete(e.p.naissance), dc = motDateComplete(e.p.deces);
       if (e.n && e.n.y) annees.push(e.n.y);
@@ -4889,7 +5307,6 @@ p, li { text-wrap: pretty; }
           if (am != null && am >= 12 && am < 90) agesMar.push(am);
         }
       });
-      var pr = motPrenom(e.p); if (pr) prenoms[pr] = (prenoms[pr] || 0) + 1;
       var met = String(e.p.profession || "").split(/[,;]/)[0].trim();
       if (met) metiers[met] = (metiers[met] || 0) + 1;
       var dep = motDep(e.p.naissance && e.p.naissance.lieu);
@@ -4926,7 +5343,7 @@ p, li { text-wrap: pretty; }
       + motKpi(fratMoy, "taille moyenne des fratries", fratries.length ? "sur " + fratries.length + " fratries connues" : "pas assez de fratries")
       + "</div>"
       + '<div class="m-visuels">'
-      + '<div class="m-bloc"><h3>Prénoms les plus portés</h3>' + motBarres(top(prenoms, 8)) + "</div>"
+      + '<div class="m-bloc"><h3>Prénoms les plus portés</h3>' + motBarres(motClassement(E).slice(0, 8).map(function (x) { return [x.nom, x.n]; })) + "</div>"
       + '<div class="m-bloc"><h3>Métiers les plus fréquents</h3>' + motBarres(top(metiers, 8)) + "</div>"
       + '<div class="m-bloc"><h3>Départements de naissance</h3>' + motBarres(top(deps, 8).map(function (x) { return ["dép. " + x[0], x[1]]; })) + "</div>"
       + '<div class="m-bloc"><h3>D\'un département à l\'autre</h3><p class="m-res">'
@@ -4949,29 +5366,63 @@ p, li { text-wrap: pretty; }
     var h = '<div class="motifs-tete"><h2>Patterns et statistiques de famille</h2><p>Ce qui se répète d\'une génération à l\'autre, calculé à partir des actes de l\'arbre. Chaque motif donne le nombre de cas et les personnes concernées ; touche un nom pour ouvrir sa fiche. Sous chaque motif, une « lecture psychogénéalogique » repliée rapporte ce que certains auteurs y voient : ce sont des hypothèses, pas des faits, et avec des centaines d\'ancêtres des coïncidences arrivent forcément par hasard.</p>'
       + '<div class="segment filtre-famille" role="group" aria-label="Famille"><span class="lbl">Famille</span>' + G.map(function (g) { return '<button data-motifs-fam="' + g[0] + '" aria-pressed="' + (MOT.fam === g[0]) + '">' + esc(g[1]) + "</button>"; }).join("") + "</div>"
       + '<label class="m-opt"><input type="checkbox" data-motifs-pistes' + (MOT.pistes ? " checked" : "") + "> Compter aussi les pistes (frères, sœurs et ancêtres trouvés dans les registres, pas encore validés)</label>"
-      + '<nav class="m-sommaire" aria-label="Motifs">' + [["tableau", "En un coup d'œil"], ["vie", "Durée de vie"], ["prenom", "Prénom redonné"], ["transmis", "Prénoms transmis"], ["avant", "Naissance avant 9 mois"], ["naturel", "Enfants naturels"], ["remariage", "Veuvages et remariages"], ["couches", "Mère et enfant"], ["enfants", "Enfants morts jeunes"], ["metier", "Métiers"], ["lieux", "Rester ou partir"], ["pays", "Pays d'origine"], ["mariage", "Âge au mariage"], ["alliances", "Alliances répétées"], ["dates", "Dates qui coïncident"], ["memoires", "Mémoires de famille"]].map(function (s) { return '<a href="#motif-' + s[0] + '">' + esc(s[1]) + "</a>"; }).join("") + "</nav></div>"
+      + '<nav class="m-sommaire" aria-label="Motifs">' + [["tableau", "En un coup d'œil"], ["vie", "Durée de vie"], ["palmares", "Prénoms les plus donnés"], ["rares", "Prénoms peu classiques"], ["astro", "Signes astrologiques"], ["prenom", "Prénom redonné"], ["transmis", "Prénoms transmis"], ["avant", "Naissance avant 9 mois"], ["naturel", "Enfants naturels"], ["remariage", "Veuvages et remariages"], ["couches", "Mère et enfant"], ["enfants", "Enfants morts jeunes"], ["metier", "Métiers"], ["lieux", "Rester ou partir"], ["pays", "Pays d'origine"], ["mariage", "Âge au mariage"], ["alliances", "Alliances répétées"], ["dates", "Dates qui coïncident"], ["memoires", "Mémoires de famille"]].map(function (s) { return '<a href="#motif-' + s[0] + '">' + esc(s[1]) + "</a>"; }).join("") + "</nav></div>"
       + motTableauBord(E, PAR, enf);
 
     // 1. Durée de vie : par famille, hommes / femmes / ensemble ; toutes les vies et vies d'adultes (après 15 ans).
+    var parSiecle = {}; TOUS.forEach(function (e) { if (e.age != null) { var c = motSiecle(e.n.y); parSiecle[c] = (parSiecle[c] || 0) + 1; } });
+    if (MOT.siecle && !parSiecle[MOT.siecle]) MOT.siecle = 0;
+    var duSiecle = function (e) { return !MOT.siecle || (e.n && motSiecle(e.n.y) === MOT.siecle); };
+    var choixSiecle = '<div class="segment" role="group" aria-label="Siècle de naissance"><span class="lbl">Né au</span>' + [0].concat(Object.keys(parSiecle).map(Number).sort(function (a, b) { return a - b; })).map(function (c) {
+      return '<button data-motifs-siecle="' + c + '" aria-pressed="' + (MOT.siecle === c) + '">' + (c ? motSiecleHtml(c) + ' <span class="m-n">' + parSiecle[c] + "</span>" : "Tous les siècles") + "</button>";
+    }).join("") + "</div>"
+      + (MOT.siecle >= 20 ? '<p class="m-aide">Attention : beaucoup de personnes nées à cette époque sont encore en vie et ne comptent pas. La moyenne est donc plus basse que la réalité.</p>' : "");
     var cellule = function (l) { var m = motMoy(l); return '<td><b>' + motAns(m) + '</b><span class="m-n">' + l.length + "</span>" + (m != null ? '<i class="m-barre" style="width:' + Math.round(m) + '%"></i>' : "") + "</td>"; };
     var tableVie = function (min) {
       return '<table class="m-tab"><thead><tr><th>Famille</th><th>Hommes</th><th>Femmes</th><th>Ensemble</th><th>Médiane</th></tr></thead><tbody>' + G.map(function (g) {
-        var l = TOUS.filter(function (e) { return e.age != null && e.age >= min && (!g[0] || e.fam === g[0]); });
+        var l = TOUS.filter(function (e) { return e.age != null && e.age >= min && duSiecle(e) && (!g[0] || e.fam === g[0]); });
         var ages = function (s) { return l.filter(function (e) { return !s || e.p.sexe === s; }).map(function (e) { return e.age; }); };
         return '<tr' + (MOT.fam === g[0] ? ' class="m-sel"' : "") + "><th>" + esc(g[1]) + "</th>" + cellule(ages("M")) + cellule(ages("F")) + cellule(ages("")) + "<td>" + motAns(motMed(ages(""))) + "</td></tr>";
       }).join("") + "</tbody></table>";
     };
-    var siecles = {}; E.forEach(function (e) { if (e.age == null || e.age < 15) return; var s = Math.floor(e.n.y / 100) + 1; (siecles[s] = siecles[s] || { M: [], F: [] })[e.p.sexe === "F" ? "F" : "M"].push(e.age); });
-    var doyens = E.filter(function (e) { return e.age != null; }).sort(function (a, b) { return b.age - a.age; }).slice(0, 5);
+    var siecles = {}; E.forEach(function (e) { if (e.age == null || e.age < 15) return; var s = motSiecle(e.n.y); (siecles[s] = siecles[s] || { M: [], F: [] })[e.p.sexe === "F" ? "F" : "M"].push(e.age); });
+    // Classement des plus longues vies : les vivants y sont, à leur âge du jour. Les moyennes, elles, ne comptent que les vies terminées.
+    var auj = new Date(), jour = { y: auj.getFullYear(), m: auj.getMonth() + 1, d: auj.getDate() };
+    var vies = E.filter(duSiecle).map(function (e) {
+      var enVie = !!e.p.vivant && !e.p.deces, a = enVie ? motAge(e.n, jour) : e.age;
+      return { e: e, enVie: enVie, age: a, exact: !!(motDateComplete(e.p.naissance) && (enVie || motDateComplete(e.p.deces))) };
+    }).filter(function (v) { return v.age != null && v.age >= 0 && v.age <= 110; }).sort(function (a, b) { return b.age - a.age; });
+    var ligneVie = function (v) {   // âge en années révolues ; « environ » si une date est incomplète
+      return motLien(v.e) + " : " + (v.exact ? "" : "environ ") + Math.floor(v.age + 1e-3) + " ans" + (v.enVie ? ", <b>toujours en vie</b>" : "");
+    };
+    var aines = vies.filter(function (v) { return v.enVie; }).slice(0, 5), titreSiecle = MOT.siecle ? " : nés au " + motSiecleHtml(MOT.siecle) + " siècle" : "";
     h += motCarte("vie", "Durée de vie moyenne",
       "Âge au décès des personnes dont on connaît la naissance et la mort (le petit nombre gris dit sur combien de vies porte la moyenne).",
-      "<h4>Toutes les vies, enfants morts jeunes compris</h4>" + tableVie(0)
-      + "<h4>Vies d'adultes (morts après 15 ans)</h4><p class=\"m-aide\">Autrefois, beaucoup d'enfants mouraient avant 5 ans : ils font baisser la moyenne. Ce second tableau montre combien de temps vivaient ceux qui avaient passé l'enfance.</p>" + tableVie(15)
-      + "<h4>Par siècle de naissance (adultes" + (MOT.fam ? ", famille choisie" : "") + ")</h4><table class=\"m-tab\"><thead><tr><th>Né au</th><th>Hommes</th><th>Femmes</th></tr></thead><tbody>"
+      choixSiecle + "<h4>Toutes les vies, enfants morts jeunes compris" + titreSiecle + "</h4>" + tableVie(0)
+      + "<h4>Vies d'adultes (morts après 15 ans)" + titreSiecle + "</h4><p class=\"m-aide\">Autrefois, beaucoup d'enfants mouraient avant 5 ans : ils font baisser la moyenne. Ce second tableau montre combien de temps vivaient ceux qui avaient passé l'enfance.</p>" + tableVie(15)
+      + "<h4>Comparer les siècles (adultes" + (MOT.fam ? ", famille choisie" : "") + ")</h4><table class=\"m-tab\"><thead><tr><th>Né au</th><th>Hommes</th><th>Femmes</th></tr></thead><tbody>"
       + Object.keys(siecles).sort().map(function (s) { return "<tr><th>" + s + "<sup>e</sup> siècle</th>" + cellule(siecles[s].M) + cellule(siecles[s].F) + "</tr>"; }).join("") + "</tbody></table>"
-      + "<h4>Les plus longues vies</h4>" + motListe(doyens.map(function (e) { return motLien(e) + " : " + motAns(e.age); })),
+      + "<h4>Les plus longues vies" + titreSiecle + "</h4>" + motListe(vies.slice(0, 15).map(ligneVie), 15)
+      + (aines.length ? "<h4>Nos aînés d'aujourd'hui</h4>" + motListe(aines.map(ligneVie)) : ""),
       "Les familles se racontent souvent par leurs « âges de mort » (« chez nous, les hommes partent jeunes »). La psychogénéalogie y voit parfois une loyauté : ne pas dépasser l'âge d'un parent. Les chiffres ci-dessus suivent surtout l'histoire (épidémies, guerres, accouchements, conditions de travail) ; voir aussi « Dates qui coïncident ».",
-      "Les âges calculés à partir d'un âge au décès (« environ 60 ans ») sont comptés ; les vivants ne le sont pas.");
+      "Les âges calculés à partir d'un âge au décès (« environ 60 ans ») sont comptés. Les personnes en vie figurent dans les deux classements, à leur âge d'aujourd'hui, mais pas dans les moyennes : leur vie n'est pas finie.");
+
+    // Prénoms les plus donnés : toutes familles confondues, puis famille par famille (toujours affichées, quel que soit le filtre).
+    h += motCarte("palmares", "Prénoms les plus donnés", "",
+      G.map(function (g) {
+        var l = TOUS.filter(function (e) { return !g[0] || e.fam === g[0]; }), s = function (x) { return l.filter(function (e) { return e.p.sexe === x; }); }, max = g[0] ? 5 : 10;
+        return "<h4>" + (g[0] ? "Famille " + esc(g[1]) : "Toutes les familles confondues") + '</h4><div class="m-visuels">' + motPalmares("Femmes", s("F"), max) + motPalmares("Hommes", s("M"), max) + "</div>";
+      }).join(""), "",
+      "Seul le premier prénom de chaque personne compte. Les graphies anciennes sont réunies (Magdeleine avec Madeleine). Le sens donné est celui qu'on admet le plus souvent ; plusieurs sont discutés. « Toutes les familles » compte aussi les personnes qui ne sont rattachées à aucune des familles. Le nombre à côté de « Femmes » ou « Hommes » dit sur combien de personnes porte le classement.");
+
+    h += motCarte("rares", "Prénoms peu classiques", "Les prénoms qui sortent de l'ordinaire, y compris en deuxième ou troisième position.",
+      motListe(motRares(E), 15), "",
+      "Cette liste est un choix, pas un calcul : des prénoms d'autrefois qui étonnent aujourd'hui. Le site compte ensuite qui les porte. Le sens dit d'où vient le prénom, pas pourquoi les parents l'ont choisi. Les personnes en vie ou nées depuis 1920 ne sont pas citées.");
+
+    h += motCarte("astro", "Signes astrologiques", "Pour s'amuser : le signe du zodiaque et le signe chinois de chacun. Ils sont aussi sur chaque fiche.",
+      motAstro(TOUS, E, PAR, G), "",
+      "Calculé à partir des dates de naissance complètes ; une année seule ne suffit pas. Le signe du zodiaque suit la position du Soleil ce jour-là : il peut différer d'un jour avec les dates fixes des journaux. L'année chinoise commence entre fin janvier et mi-février. Quand seule la date du baptême est connue, c'est elle qui sert. L'astrologie n'a pas de valeur scientifique.");
+
 
     // 2. Prénom redonné après la mort d'un enfant.
     var redon = [];
@@ -5040,7 +5491,7 @@ p, li { text-wrap: pretty; }
 
     // 8. Enfants morts jeunes : par siècle et par couple.
     var parS = {}, parCouple = [];
-    E.forEach(function (e) { if (!e.n || !e.dc) return; var s = Math.floor(e.n.y / 100) + 1, x = parS[s] = parS[s] || [0, 0, 0]; x[0]++; if (e.age < 1) x[1]++; if (e.age < 5) x[2]++; });
+    E.forEach(function (e) { if (!e.n || !e.dc) return; var s = motSiecle(e.n.y), x = parS[s] = parS[s] || [0, 0, 0]; x[0]++; if (e.age < 1) x[1]++; if (e.age < 5) x[2]++; });
     enf.forEach(function (l, k) { if (!l.some(motGarde)) return; var m = l.filter(function (e) { return e.age != null && e.age < 5; }); if (m.length >= 2) parCouple.push([m.length, l.length, k]); });
     parCouple.sort(function (a, b) { return b[0] - a[0]; });
     h += motCarte("enfants", "Enfants morts jeunes",
@@ -5157,6 +5608,8 @@ p, li { text-wrap: pretty; }
   }
   document.getElementById("motifs").addEventListener("click", function (e) {
     var b = e.target.closest(".lien-p[data-id]"); if (b) { allerA(b.getAttribute("data-id"), true); return; }
+    var si = e.target.closest("[data-motifs-siecle]");
+    if (si) { MOT.siecle = +si.getAttribute("data-motifs-siecle"); dessinerMotifs(); var bs = document.querySelector('[data-motifs-siecle="' + MOT.siecle + '"]'); if (bs) bs.focus({ preventScroll: true }); return; }
     var f = e.target.closest("[data-motifs-fam]");
     if (f) { MOT.fam = f.getAttribute("data-motifs-fam"); try { localStorage.setItem("motifs-fam", MOT.fam); } catch (er) {} dessinerMotifs(); return; }
     var a = e.target.closest(".m-sommaire a");
@@ -5259,6 +5712,8 @@ p, li { text-wrap: pretty; }
     majNbDemarches();
     if (!document.getElementById("vue-demarches").hidden) dessinerDemarches();
     if (!document.getElementById("vue-histoires").hidden) dessinerActivite();
+    if (!document.getElementById("vue-photos").hidden) dessinerPhotos();
+    else { var nph = document.getElementById("nb-ph"); if (nph) nph.textContent = phListe().filter(function (o) { return o.inconnu; }).length || ""; }
   }
   // Les noms des personnes qui ont donné un avis (jamais stockés : demandés à chaque visite).
   function chercherNoms() {
@@ -5317,6 +5772,8 @@ p, li { text-wrap: pretty; }
       var r = rc[k]; if (!r.texte) return;
       l.push("• Témoignage sur " + (r.sujet || "?") + " (" + (NATURES[r.nature] || "") + (r.source ? " : " + r.source : "") + (r.doute ? " ; doute : " + (r.doute_txt || "oui") : "") + ") : " + r.texte);
     });
+    var ph = b.donnees.col["photos-par"] || {};
+    Object.keys(ph).forEach(function (k) { if (ph[k].fichiers) l.push("• Photo " + ph[k].fichiers.join(", ") + " : " + phNoms(ph[k])); });
     Object.keys(rp).forEach(function (k) {
       var r = rp[k]; if (!r.texte) return;
       var q = (D.questions || []).filter(function (x) { return x.id === r.question; })[0] || {};
@@ -5332,6 +5789,7 @@ p, li { text-wrap: pretty; }
     b.collection("avis-par").onSnapshot(function (s) { AV_PAR = new Map(s.docs.map(function (d) { return [d.id, d.data()]; })); recalculer(); rafraichir(); majEnvoi(); });
     b.collection("reponses-par").onSnapshot(function (s) { REP_PAR = new Map(s.docs.map(function (d) { return [d.id, d.data()]; })); recalculer(); rafraichir(); majEnvoi(); });
     b.collection("recits-par").onSnapshot(function (s) { RECITS = new Map(s.docs.map(function (d) { return [d.id, d.data()]; })); rafraichir(); majEnvoi(); });
+    b.collection("photos-par").onSnapshot(function (s) { PHOTOS_PAR = new Map(s.docs.map(function (d) { return [d.id, d.data()]; })); rafraichir(); majEnvoi(); });
     etat("Tes ✓ / ✗ et tes réponses restent sur cet appareil. Quand tu as fini, envoie-les à " + AUTEUR + ".");
     var bloc = document.createElement("div");
     bloc.className = "envoi-hl";
@@ -5569,7 +6027,7 @@ p, li { text-wrap: pretty; }
   // L'identité vient de la porte d'entrée (Cloudflare Access) : UID = e-mail de la personne connectée.
   var COLS_SITE = ["avis", "avis-par", "reponses", "reponses-par", "recits-par"];
   function baseSite() {
-    var abonnes = {}, cache = {};
+    var abonnes = {}, cache = {}, vus = {};
     function api(chemin, opts) {
       opts = opts || {};
       opts.credentials = "same-origin";
@@ -5585,6 +6043,8 @@ p, li { text-wrap: pretty; }
     }
     function charger(nom) {
       return api("/api/c/" + encodeURIComponent(nom)).then(function (j) {
+        // Relu toutes les 30 s : si rien n'a changé, on ne redessine pas la page (elle se figeait plusieurs secondes).
+        var t = JSON.stringify(j.docs || []); if (vus[nom] === t) return; vus[nom] = t;
         var c = {}; (j.docs || []).forEach(function (d) { c[d.id] = d.data; });
         cache[nom] = c;
         (abonnes[nom] || []).forEach(function (a) { a.ok(photo(nom)); });
@@ -5624,12 +6084,13 @@ p, li { text-wrap: pretty; }
     // La fiche de la personne connectée arrive avec /api/moi : refaire le formulaire s'il a été ouvert avant, tant que rien n'est écrit.
     if (raconterFait && MOI_FICHE && !document.getElementById("r-texte").value.trim()) { raconterFait = false; if (!document.getElementById("vue-raconter").hidden) dessinerRaconter(); }
     var attente = setTimeout(function () { etat("Les avis ne sont pas joignables pour l'instant ; ce que tu vois peut dater.", true); }, 10000);
-    var abonner = function (nom, ranger) {
+    var aDessiner = 0, abonner = function (nom, ranger) {
       b.collection(nom).onSnapshot(function (s) {
         var m = new Map(s.docs.map(function (d) { return [d.id, d.data()]; }));
         ranger(m); nommerDepuis(m); clearTimeout(attente);
         etat("Connecté : " + email + ". Tes avis, commentaires et réponses sont enregistrés pour toute la famille.");
-        recalculer(); rafraichir();
+        // Les collections arrivent ensemble à l'ouverture : un seul dessin pour toutes.
+        clearTimeout(aDessiner); aDessiner = setTimeout(function () { recalculer(); rafraichir(); }, 80);
       }, function () { clearTimeout(attente); etat("Les avis ne sont pas joignables pour l'instant.", true); });
     };
     abonner("avis", function (m) { AV_ANC = m; });
@@ -5638,6 +6099,7 @@ p, li { text-wrap: pretty; }
     abonner("reponses-par", function (m) { REP_PAR = m; });
     abonner("recits-par", function (m) { RECITS = m; });
     abonner("demarches-par", function (m) { DEM_PAR = m; });
+    abonner("photos-par", function (m) { PHOTOS_PAR = m; });
     abonner("transcriptions", function (m) { TRANS = m; });
     fetch("/api/qui", { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { QUI = j || {}; rafraichir(); }, function () {});
     b.collection("brouillons-par").onSnapshot(function (s) {

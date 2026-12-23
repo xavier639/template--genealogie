@@ -8,6 +8,25 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Page de l'arbre à jour (23/12)** — reprise de l'atelier d'origine :
+  onglet **Photos** par lignée, où la famille dépose des photos et dit qui est dessus
+  (« À identifier ») ; statistiques plus riches (durée de vie par siècle, plus longues
+  vies avec les vivants, prénoms les plus donnés et leur sens, prénoms peu classiques,
+  signes astrologiques) ; sur chaque fiche, **Le jour de sa naissance** : les ancêtres
+  encore en vie ce jour-là et les événements de l'année ; page qui ne déborde plus sur
+  téléphone. Pour l'onglet Photos en ligne, mettre aussi à jour le dossier `site/`. Pour
+  revenir en arrière : reprendre l'ancien `outils/modele.html` dans l'historique.
+- **[méthode] Croisements entre familles : possibles ou prouvés seulement** — « Quand nos
+  familles se croisent » ne raconte plus deux vies parallèles : il faut le même endroit au
+  même moment, ou un acte commun. Le titre dit ce qui est prouvé et ce qui est possible.
+- **[méthode] Pas d'acte, pas de clic** — Claude ne confirme ni ne rejette une
+  correspondance sans pouvoir nommer l'acte lu ; sinon elle reste en attente.
+- **[méthode] Leçons de décembre** — comparer les signatures avant de relier deux branches
+  du même nom ; chercher dans un index sans l'article et sous l'autre époux ; lire les
+  tables de tout le canton quand la commune du mariage est inconnue ; calculer le sosa
+  avant d'ouvrir une lignée ; un registre détruit devient une anecdote ; journal de marche
+  de la compagnie ou de la batterie ; dossiers de naturalisation ; accès aux archives de la
+  Somme et de Metz.
 - **[méthode] Mariages de 1793 qui citent l'acte de naissance** — Claude lit en
   entier la ligne « vu l'acte de naissance de … » d'un mariage révolutionnaire
   avant de chercher le baptême : elle donne le jour, la paroisse et la graphie du

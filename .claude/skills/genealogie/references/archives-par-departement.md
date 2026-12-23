@@ -28,6 +28,15 @@ Règles communes à tous les sites :
   page.
 - **Visionneuses à `data-visionneuse-url`** (Paris, Maine-et-Loire…) : chaque ligne
   de résultat porte un lien JSON qui donne les adresses des vues.
+- **Visionneuses IIIF lues dans le navigateur** : une grande taille mise dans une balise
+  `<img>` peut expirer sans erreur. Passer par `fetch` depuis la page, puis
+  `URL.createObjectURL(blob)`, afficher l'image, puis faire une capture enregistrée sur le
+  disque.
+- **Téléchargement refusé par le navigateur et par le site** : capture d'écran de
+  l'onglet, l'acte coupé en deux moitiés pour rester lisible. Ne pas changer les réglages
+  du navigateur, ne pas monter de serveur local.
+- **Archinoé v2** (Oise…) : `genereImage.html` répond par le chemin `/cache/…` de l'image ;
+  il se lit à la racine du site, pas sous `/v2/`.
 
 ## 02 Aisne
 
@@ -200,6 +209,13 @@ En téléchargement direct hors navigateur : erreur 403 ou page vide. Passer par
 navigateur piloté, sans déguiser un script en navigateur. En Moselle, les registres
 allemands de 1871-1918 ont un registre des publications (*Aufgebote*) qui nomme déjà
 les parents des futurs époux.
+
+- **Somme** : l'adresse d'un registre s'obtient en cliquant dans l'arborescence de gauche ;
+  les vues sont listées par `/iiif/ark:/58483/<ark>/manifest.json`. Les vignettes
+  `_thumbnail.jpg` servent à repérer les tables de fin d'année.
+- **Metz avant 1793** : commencer par les tables alphabétiques des archives municipales
+  (1566-1792, toutes paroisses, avec date et paroisse), puis ouvrir le registre. Le site
+  renvoie parfois une erreur 503 passagère : réessayer doucement.
 
 ## 58 Nièvre
 

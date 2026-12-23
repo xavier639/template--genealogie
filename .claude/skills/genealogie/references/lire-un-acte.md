@@ -171,6 +171,10 @@ page et coller plusieurs vues sur une même image (une « planche ») :
 - limite : les actes sans nom en marge (fréquents après un changement de curé) et
   les cahiers supplémentaires échappent ; relire en entier les années clés et le
   noter au journal ;
+- fenêtre courte et sûre (quelques mois) : relire les pages entières plutôt que les
+  marges, en commençant par les actes voisins du couple ;
+- état civil sans noms en marge mais avec une table alphabétique en fin d'année : lire
+  la table d'abord, elle donne la date ou le feuillet ;
 - une planche des hauts de pages repère les cahiers annuels imprimés (un cahier par
   an et par type).
 

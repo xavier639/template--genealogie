@@ -106,6 +106,20 @@ lire `archives-par-departement.md` avant d'en ouvrir un.
   sépultures militaires, listes des monuments aux morts (souvent dans les séries
   « affaires militaires » et « police locale », en salle de lecture).
 - **Guide de recherche sur l'histoire des familles** des Archives nationales.
+- **Descendre jusqu'à la compagnie ou la batterie.** La fiche matricule donne souvent la
+  petite unité. Chercher son journal de marche, pas seulement celui du régiment : une
+  citation peut y être recopiée avec le nom. Lire aussi le jour de la blessure : le
+  régiment n'était pas forcément au combat.
+- **Écrire « son régiment » ou « sa batterie »** tant qu'aucun document ne prouve que
+  l'homme y était ce jour-là, et le dire dès le titre : prouvé, très probable ou possible.
+- **Soldats de 1792-1815 encore en vie en 1857** : chercher le père et le fils parmi les
+  médaillés de Sainte-Hélène (relevés en ligne, par nom).
+- **Naturalisations** : FranceArchives indexe une partie des décrets par nom et donne la
+  cote du dossier (BB/11) ; la salle de lecture virtuelle des Archives nationales ajoute
+  le numéro de dossier et parfois l'image du décret. Chercher là avant le Journal
+  officiel. La copie du dossier se demande depuis l'espace personnel de la personne :
+  préparer le texte, elle se connecte et donne son accord avant l'envoi. La session
+  expire vite : remplir et envoyer dans la foulée.
 
 ## 5. Index et arbres en ligne
 

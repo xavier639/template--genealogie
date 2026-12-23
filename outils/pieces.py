@@ -5,7 +5,8 @@
   python3 outils/pieces.py <id> [...]   -> les écrit dans recherches/pieces/
 
 Les pièces sont jointes aux commentaires des fiches (collection avis-par, champ pieces),
-aux souvenirs (recits-par) et aux réponses des démarches (demarches-par). Demande wrangler connecté
+aux souvenirs (recits-par) aux réponses des démarches (demarches-par)
+et aux photos déposées dans l'onglet « Photos » (photos-par). Demande wrangler connecté
 (npx wrangler login, fait par la personne) et le nom de la base indiqué dans site/wrangler.toml.
 """
 import sys as _sys
@@ -39,11 +40,11 @@ def main():
     if len(sys.argv) < 2:
         # À quoi chaque pièce est rattachée : fiche d'une personne (avis-par), souvenir, démarche.
         ou = {}
-        for l in sql("select collection, id, data from docs where collection in ('avis-par','recits-par','demarches-par') and data like '%\"pieces\"%'"):
+        for l in sql("select collection, id, data from docs where collection in ('avis-par','recits-par','demarches-par','photos-par') and data like '%\"pieces\"%'"):
             d = json.loads(l["data"])
             cible = d.get("cible") or d.get("demarche") or l["id"].split("~")[0]
             for pc in d.get("pieces") or []:
-                ou[pc["id"]] = {"avis-par": "fiche ", "recits-par": "souvenir ", "demarches-par": "démarche "}[l["collection"]] + cible
+                ou[pc["id"]] = {"avis-par": "fiche ", "recits-par": "souvenir ", "demarches-par": "démarche ", "photos-par": "photos "}[l["collection"]] + cible
         for l in sql("select id, data from docs where collection = 'pieces' order by maj"):
             d = json.loads(l["data"])
             print(f"{l['id']}\t{d['nom']}\t{d['taille']} octets\t{d['par']}\t{d['maj'][:10]}\t{ou.get(l['id'], 'non rattachée')}")

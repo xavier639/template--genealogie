@@ -8,6 +8,13 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Éventail lisible jusqu'à la dernière génération (23/12)** — chaque branche
+  prend la largeur que demandent ses ancêtres connus, au lieu de parts toutes égales : les
+  noms se lisent même après la 11e génération. Bouton **Parts : Ajustées / Égales** au-dessus
+  de l'éventail (« Égales » montre mieux ce qui manque). Même principe à l'impression à partir
+  de 6 générations, avec une case pour l'enlever dans « Plus de réglages » : l'affiche est
+  beaucoup plus petite. Pour revenir en arrière : reprendre l'ancien `outils/modele.html`
+  dans l'historique.
 - **[fonction] Page de l'arbre à jour (23/12)** — reprise de l'atelier d'origine :
   onglet **Photos** par lignée, où la famille dépose des photos et dit qui est dessus
   (« À identifier ») ; statistiques plus riches (durée de vie par siècle, plus longues

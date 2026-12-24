@@ -8,6 +8,16 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Preuves vérifiées par les outils (24/12)** — une piste ne devient plus une
+  personne prouvée si deux actes différents n'ont pas chacun leur image dans `actes/` :
+  `outils/promouvoir.py` refuse et dit ce qui manque. À chaque construction, un résumé signale
+  ce qui est à relire (fiche prouvée sans image, conjoint noté d'un seul côté, image que rien
+  ne cite) sans rien modifier ; liste complète avec `python3 outils/controles.py`. Les fiches
+  déjà dans l'arbre ne changent pas. Les demandes d'actes datées `2026-12-24` comptent enfin
+  pour les relances, et `python3 outils/demarches.py --relances` prépare la liste, sans rien
+  envoyer. Pour revenir en arrière : reprendre ces fichiers d'`outils/` dans l'historique.
+- **[méthode] Copie de registre = acte** — la copie d'un registre original mise en ligne par
+  des archives compte comme un acte ; un carnet de famille, un index ou un arbre en ligne, non.
 - **[fonction] Mémoire des impressions (24/12)** — après chaque tirage, la page demande s'il
   est bien sorti et pour qui, puis garde un bordereau : la date, les personnes du dessin, les
   fiches imprimées et leurs actes. La fois suivante, la fenêtre d'impression rappelle ce qui a

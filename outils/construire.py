@@ -301,6 +301,10 @@ def main():
         print(f"Dates à vérifier ({len(alertes)} fiches) :",
               *[f"{i} : {' ; '.join(m)}" for i, m in sorted(alertes.items())], sep="\n- ")
     d["alertes"] = alertes
+    # Cohérence des preuves (images, grille, conjoints…) : des avertissements, jamais un blocage.
+    if d["personnes"]:
+        from controles import afficher, collecter
+        afficher(collecter(d, DOSSIER))
     # Réglage « vivants : exclus » (famille.json) : les vivants n'ont que prénom, nom et lien, sans date ni lieu.
     if d["famille"].get("vivants") == "exclus":
         trop = [x["id"] for x in d["personnes"] if x.get("vivant")

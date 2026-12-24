@@ -23,7 +23,7 @@
 
 // « brouillons-par » : brouillons privés (lus par leur seul auteur) ; « transcriptions » : textes des voix,
 // écrits par Claude avec wrangler (lecture seule ici).
-const COLLECTIONS = new Set(["avis", "avis-par", "reponses", "reponses-par", "recits-par", "demarches-par", "photos-par", "pieces", "brouillons-par", "transcriptions"]);
+const COLLECTIONS = new Set(["avis", "avis-par", "reponses", "reponses-par", "recits-par", "demarches-par", "photos-par", "pieces", "brouillons-par", "transcriptions", "impressions-par"]);
 const PRIVEES = new Set(["brouillons-par", "pieces"]); // « pieces » : fiches des fichiers, y compris ceux d'un brouillon
 const MORCEAU = 1000000; // octets par morceau (une valeur D1 est limitée à 2 Mo)
 const PIECE_MAX = 25 * MORCEAU; // 25 Mo par fichier
@@ -144,9 +144,9 @@ async function emailDe(request, env) {
   return e.includes("@") ? e : null;
 }
 
-async function lireCorps(request) {
+async function lireCorps(request, max = TAILLE_MAX) {
   const texte = await request.text();
-  if (texte.length > TAILLE_MAX) throw json({ erreur: "corps trop long" }, 413);
+  if (texte.length > max) throw json({ erreur: "corps trop long" }, 413);
   let obj;
   try { obj = JSON.parse(texte); } catch { throw json({ erreur: "JSON invalide" }, 400); }
   if (!obj || typeof obj !== "object" || Array.isArray(obj)) throw json({ erreur: "objet attendu" }, 400);
@@ -216,7 +216,8 @@ export async function onRequest({ request, env }) {
     }
 
     if (methode === "PUT" || methode === "PATCH") {
-      let data = await lireCorps(request);
+      // « impressions-par » : le bordereau d'un tirage liste chaque fiche imprimée, il dépasse vite 64 Ko.
+      let data = await lireCorps(request, nom === "impressions-par" ? 600 * 1024 : TAILLE_MAX);
       if (methode === "PATCH") {
         const ancien = await env.DB.prepare("SELECT data FROM docs WHERE collection = ? AND id = ?").bind(nom, id).first();
         data = { ...(ancien ? JSON.parse(ancien.data) : {}), ...data };

@@ -38,6 +38,7 @@ règle écrite dépend de l'attention ; ce contrôle, non. Ne jamais annoncer un
 | `moi.json` | réglages de la personne : `prenom`, `systeme`, `email`, `dossier`, `modele_conseille_vu`, `debut`, `droits_contribution` (absent tant que la question n'a pas été posée, `references/retours.md` §4), `agents_paralleles` (« oui » / « non », absent tant que la question n'a pas été posée, voir « Agents et modèle ») |
 | `CLAUDE.md` | règles de la maison et réponses de la première séance |
 | `journal.md` | journal des séances : ce qui est fait, ce qui a échoué, point de reprise (on ajoute, on ne réécrit jamais) |
+| `ETAT.md`, `journal/` | résumé pour reprendre une séance (jamais écrit à la main) ; mois passés du journal |
 | `lieux.md`, `demandes-actes.md` | histoire des communes ; suivi des demandes d'actes |
 | `actes/` | images d'actes réduites (`outils/reduire.py`) |
 | `documents/` | papiers de famille déposés ; `documents/identite/` est hors de git |
@@ -78,9 +79,12 @@ que soit la phrase.
 
 0. **Mise à jour tous les 30 jours** : si `famille.json` → `mise_a_jour.derniere`
    manque ou date de 30 jours ou plus, la faire d'abord (`references/mise-a-jour.md`).
-1. **Relire le contexte.** `CLAUDE.md`, `moi.json`, `famille.json`, puis la fin de
-   `journal.md` : le dernier point de reprise, ce qui a échoué, ce qui reste. Ne
+1. **Relire le contexte.** `CLAUDE.md`, `moi.json`, `famille.json`, `ETAT.md` (résumé
+   refait à chaque construction), puis la fin de `journal.md` : le dernier point de reprise, ce qui a échoué, ce qui reste. Ne
    refais pas une recherche déjà notée négative sans raison nouvelle.
+   Au premier travail d'un nouveau mois, `python3 outils/archiver_journal.py` range les
+   mois passés dans `journal/AAAA-MM.md`, copiés sans changement ; on n'y touche plus.
+   Pour lire une fiche sans ouvrir tout `arbre.json` : `python3 outils/extraire.py fiche ID`.
    Si `moi.json` → `agents_paralleles` est absent, pose la question avant de
    commencer (voir « Agents et modèle ») ; s'il vaut « oui », prends ton périmètre
    avec `outils/presence.py` avant de toucher à l'arbre.
@@ -121,6 +125,8 @@ que soit la phrase.
    En complément, pour raconter la vie (foyer, métier, départ, guerre) : recensements,
    matricules, notaires, presse, annuaires (`references/sources-histoires.md`). Ces
    sources ne prouvent pas un lien et ne changent jamais la fiabilité.
+   Par qui commencer : `python3 outils/histoires_potentiel.py` liste les faits déjà lus
+   mais pas racontés, et les ancêtres pour qui ces sources ont une chance de répondre.
 7. **Mettre à jour l'arbre**, enregistrer, dire que c'est enregistré (ci-dessous).
    Si l'ancêtre direct qu'on vient d'ajouter est **né hors de France**, et que ce
    pays n'a encore jamais été signalé (voir `journal.md`), prévenir une fois : ce

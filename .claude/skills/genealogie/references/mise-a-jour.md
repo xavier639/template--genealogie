@@ -30,7 +30,7 @@ simplement et s'arrêter.
 |---|---|---|
 | **Méthode** | `.claude/skills/genealogie/` sauf `references/lecons.md` ; `guide/` ; `bonnes-pratiques.md` ; `LISEZ-MOI.md` ; `LICENCE.md` ; `NOUVEAUTES.md` | mise à jour sans demander, puis résumé à la personne |
 | **Fonctions** | `outils/` (scripts, `modele.html`, fonds de carte) ; code du site (`site/functions/`, `site/schema.sql`, `site/LISEZ-MOI.md`) ; `.gitignore` (en fusionnant, jamais en retirant une exclusion) | proposées, appliquées seulement avec l'accord |
-| **À la personne, jamais touché** | `references/lecons.md`, `arbre.json`, `arbre.html` (reconstruite), `famille.json` (sauf les champs de cette procédure), `moi.json`, `CLAUDE.md`, `journal.md`, `lieux.md`, `demandes-actes.md`, `retours-template.md`, `actes/`, `documents/`, `import/`, `recherches/`, `travail/`, `partage/`, `site/wrangler.toml` rempli, la base du site, les accès, les fichiers propres à l'arbre dans `outils/` (`suivi.json`, `lieux_geo.json`, `communes_insee.json`, `lieux_renommes.json`) | jamais |
+| **À la personne, jamais touché** | `references/lecons.md`, `arbre.json`, `arbre.html` (reconstruite), `famille.json` (sauf les champs de cette procédure), `moi.json`, `CLAUDE.md`, `journal.md`, `journal/`, `ETAT.md`, `lieux.md`, `demandes-actes.md`, `retours-template.md`, `actes/`, `documents/`, `import/`, `recherches/`, `travail/`, `partage/`, `site/wrangler.toml` rempli, la base du site, les accès, les fichiers propres à l'arbre dans `outils/` (`suivi.json`, `lieux_geo.json`, `communes_insee.json`, `lieux_renommes.json`) | jamais |
 
 Jamais `SYNCHRO.md` ni `.github/` (propres au template d'origine : formulaires
 d'issue et responsables du dépôt public, sans usage dans une copie privée).

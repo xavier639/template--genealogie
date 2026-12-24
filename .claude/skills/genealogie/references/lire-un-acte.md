@@ -160,7 +160,9 @@ Querbrat, Kerbras ; Vasseur, Vaseur, Vasseure ; Delorme, Delhorme, De l'Orme.
 ## 7. Lire vite un registre : planches de marges
 
 Quand chaque acte porte un titre en marge, découper la bande de marge de chaque
-page et coller plusieurs vues sur une même image (une « planche ») :
+page et coller plusieurs vues sur une même image (une « planche »), avec
+`outils/archives/marges.py` ; `moities.py` prépare les demi-pages quand la marge ne donne
+pas le nom :
 
 - page de gauche vers 0-15 % de la largeur, page de droite vers 48-64 % ; la
   position varie selon le registre : si les noms sont coupés, passer en page

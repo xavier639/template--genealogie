@@ -356,6 +356,9 @@ def main():
     # Liste unique de ce qui attend une décision (A-TRANCHER.md, à committer).
     from a_trancher import main as a_trancher
     a_trancher()
+    # Résumé court pour reprendre une séance (ETAT.md, à committer).
+    from etat import main as etat
+    etat()
     ouvertes = sum(1 for q in d.get("questions", []) if q.get("statut") == "ouverte")
     if not d["personnes"]:
         print("arbre.html construit : l'arbre est vide pour l'instant.")

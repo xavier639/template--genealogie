@@ -268,7 +268,15 @@ Ensuite :
   (5) la personne d'ancrage (`pour`) est déjà une personne : on promeut de bas en
   haut. La fiche promue passe à 100 %, garde l'`id` de la piste, reçoit
   `validation_auto` {date, regle} et `valide_claude: true`. La famille peut la
-  contester. Tout cas limite reste en piste, avec sa raison au journal. Les
+  contester. Passer par `python3 outils/promouvoir.py` : il **refuse** la
+  promotion si deux sources différentes de la piste n'ont pas chacune une image dans
+  `actes/` (deux pages d'un même acte comptent pour une), et garde dans `provenance`
+  les images qui prouvent.
+- **Copie de registre** : la copie d'un registre original mise en ligne par des
+  archives (double du greffe, registre recopié à l'époque par le curé ou la mairie)
+  compte comme un acte. Un carnet de famille, un index ou un arbre en ligne, non.
+  Deux copies du **même** acte restent un seul acte.
+- Tout cas limite reste en piste, avec sa raison au journal. Les
   parents d'une piste restent pistes tant qu'elle l'est.
 - **Une ligne Insee est un index, pas une preuve.** Elle ne donne jamais les
   parents ; l'acte reste à lire ou à demander.
@@ -402,7 +410,11 @@ Après chaque modification (une fiche ajoutée, un acte saisi, des avis intégr�
    signale les dates suspectes (mort avant la naissance, parent trop jeune ou trop
    âgé, parent mort avant la naissance d'un enfant, mariage avant 14 ans), refait
    `arbre.html` et affiche la taille du dépôt. Corriger toute erreur signalée ;
-   expliquer dans les notes ce qui est juste malgré l'alerte. Après avoir ajouté
+   expliquer dans les notes ce qui est juste malgré l'alerte. Il résume aussi les
+   **contrôles des preuves** (`python3 outils/controles.py` pour la liste) : fiche
+   prouvée sans image, conjoint noté d'un seul côté, image que rien ne cite. Relire
+   l'acte avant de corriger ; ne jamais changer une fiabilité pour faire baisser un
+   chiffre. Après avoir ajouté
    des lieux, `python3 outils/geocoder.py` les place sur la carte.
 4. **Journal** : une entrée datée dans `journal.md`, jamais réécrire les anciennes.
 5. **Enregistrer et envoyer** : commit puis push sur la branche principale. Le site

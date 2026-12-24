@@ -13,7 +13,10 @@ import json, re, sys, unicodedata
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent
 A = json.load(open(R / 'arbre.json'))
-lignes = open(R / 'journal.md').read().splitlines()
+sys.path.insert(0, str(R / 'outils'))
+from journal_lire import morceaux
+# journal.md (mois en cours) et journal/AAAA-MM.md (mois rangés)
+LIGNES = [(nom, n, l) for nom, ls in morceaux(R) for n, l in enumerate(ls, 1)]
 
 def norm(s):
     s = unicodedata.normalize('NFD', s or '')
@@ -41,11 +44,11 @@ MOTS_VIDES = {"D'après", 'MyHeritage', 'Filae', 'Geneanet', 'FamilySearch', 'An
 probs = 0
 def section(jour):
     dedans = False
-    for n, l in enumerate(lignes, 1):
+    for nom, n, l in LIGNES:
         if l.startswith('#'):
             dedans = jour in l
         if (dedans or jour in l) and re.search(r'non (lu|trouvé)', l):
-            yield n, l
+            yield f'{nom}:{n}', l
 
 for jour in sys.argv[1:]:
     for n, l in section(jour):
@@ -67,7 +70,7 @@ for jour in sys.argv[1:]:
             cands = c2 or cands
         if len(cands) != 1:
             probs += 1
-            print(f"ligne {n} : « {m.group(1).strip()} » → {len(cands)} fiche(s) : {[c[0] for c in cands][:5]} (à vérifier à la main)")
+            print(f"{n} : « {m.group(1).strip()} » → {len(cands)} fiche(s) : {[c[0] for c in cands][:5]} (à vérifier à la main)")
             continue
         fid, obj = cands[0]
         t = texte(fid, obj)
@@ -80,5 +83,5 @@ for jour in sys.argv[1:]:
         manque = [x for x in manque if norm(x) not in ('acte', 'actes')]
         if manque:
             probs += 1
-            print(f"ligne {n} : fiche {fid} — absent : {', '.join(dict.fromkeys(manque))}")
+            print(f"{n} : fiche {fid} — absent : {', '.join(dict.fromkeys(manque))}")
 print('OK : dates et noms reportés sur les bonnes fiches' if not probs else f'{probs} problème(s) à traiter')

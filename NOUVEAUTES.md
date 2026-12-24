@@ -8,6 +8,17 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Reprendre une séance plus vite (24/12)** — `ETAT.md`, refait à chaque
+  construction, résume les derniers travaux, les décisions et demandes en attente ; les mois
+  passés du journal se rangent dans `journal/`, copiés sans changement ;
+  `outils/extraire.py` lit une seule fiche ou une lignée. Claude relit moins de texte et
+  garde plus de place pour les recherches. Pour revenir en arrière : reprendre les fichiers
+  d'`outils/` dans l'historique (le journal rangé reste lisible tel quel).
+- **[fonction] Trouver quoi raconter, et lire un registre plus vite (24/12)** —
+  `outils/histoires_potentiel.py` liste les faits déjà lus mais pas racontés et les ancêtres
+  à chercher dans les recensements, matricules ou successions ; `outils/auditer_lieux.py`
+  signale une commune écrite de plusieurs façons, sans rien changer ; `marges.py` et
+  `moities.py` (`outils/archives/`) découpent les vues d'un registre pour repérer un nom.
 - **[fonction] Site plus rapide, installable et lisible sans connexion (24/12)** — le site
   charge l'arbre à part et des vignettes plus légères ; il s'ajoute à l'écran d'accueil du
   téléphone comme une application et se relit sans réseau. À savoir avant d'accepter :

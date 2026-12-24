@@ -8,6 +8,13 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Site plus rapide, installable et lisible sans connexion (24/12)** — le site
+  charge l'arbre à part et des vignettes plus légères ; il s'ajoute à l'écran d'accueil du
+  téléphone comme une application et se relit sans réseau. À savoir avant d'accepter :
+  l'arbre déjà vu reste sur l'appareil de chaque proche, même si son accès est retiré plus
+  tard. Pour garder la vitesse sans cela : `"hors_connexion": "non"` dans `famille.json`.
+  Rien à changer dans Cloudflare. Pour revenir en arrière : reprendre l'ancien
+  `outils/construire_site.py` dans l'historique.
 - **[fonction] Preuves vérifiées par les outils (24/12)** — une piste ne devient plus une
   personne prouvée si deux actes différents n'ont pas chacun leur image dans `actes/` :
   `outils/promouvoir.py` refuse et dit ce qui manque. À chaque construction, un résumé signale

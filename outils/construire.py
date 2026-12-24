@@ -275,7 +275,7 @@ def surveiller_taille():
               "Réduire les images (python3 outils/reduire.py actes) et sortir les images de travail dans travail/.")
     for chemin, t in gros:
         print(f"ATTENTION : {chemin} pèse {t / 1e6:.0f} Mo (GitHub refuse au-delà de 100 Mo, Cloudflare au-delà de 25 Mo) : le réduire.")
-    if images * 2 > PAGES_FICHIERS * 0.75:  # chaque image publiée part avec sa vignette
+    if images * 3 > PAGES_FICHIERS * 0.75:  # chaque image publiée part avec ses deux vignettes
         print("ATTENTION : le site approche la limite de fichiers de Cloudflare Pages (20 000) : en parler à la personne.")
 
 

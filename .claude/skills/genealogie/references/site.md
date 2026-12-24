@@ -54,6 +54,18 @@ Après chaque construction, ouvrir la page et vérifier que l'arbre s'affiche. I
 dans la page : passer par la visionneuse intégrée, jamais de lien qui ouvre une
 image locale dans un nouvel onglet ni de lien de téléchargement direct.
 
+### Site installable, lisible sans connexion
+
+Le site publie `arbre.json` à part, des vignettes légères et de quoi s'installer comme une
+application (menu du navigateur, « Ajouter à l'écran d'accueil »). Un proche qui l'a ouvert
+une fois peut relire l'arbre sans réseau ; avec du réseau, la dernière version est toujours
+demandée d'abord.
+
+À dire à la personne avant de l'installer : l'arbre déjà vu **reste sur l'appareil** du
+proche, même si on lui retire l'accès ensuite, et quelqu'un qui utilise cet appareil peut le
+lire. Pour l'interdire : `"hors_connexion": "non"` dans `famille.json`, puis publier ; ce
+qui était gardé s'efface quand l'appareil rouvre le site.
+
 ### Page hors ligne
 
 Sans site, un proche qui reçoit le fichier peut valider, contester et répondre : ses

@@ -8,6 +8,15 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Mémoire des impressions (24/12)** — après chaque tirage, la page demande s'il
+  est bien sorti et pour qui, puis garde un bordereau : la date, les personnes du dessin, les
+  fiches imprimées et leurs actes. La fois suivante, la fenêtre d'impression rappelle ce qui a
+  déjà été remis et propose **N'imprimer que le complément** : les fiches modifiées (elles
+  remplacent les anciennes), les ancêtres trouvés depuis, et seulement les images d'actes pas
+  encore imprimées. **Noter sans imprimer** enregistre un tirage déjà fait ; **Oublier** en
+  retire un. Sur le site en ligne, mettre aussi à jour `site/` (nouvelle collection
+  `impressions-par`) ; sans site, la mémoire reste dans le navigateur. Pour revenir en
+  arrière : reprendre l'ancien `outils/modele.html` dans l'historique.
 - **[fonction] Sortir facilement d'une fiche sur téléphone (24/12)** — sur iPhone, le bouton
   « Fermer » de la fiche passait sous la barre du navigateur. La fiche suit maintenant la
   hauteur réellement visible ; une croix ronde reste en bas à droite ; on ferme aussi en

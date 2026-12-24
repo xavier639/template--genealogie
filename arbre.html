@@ -823,6 +823,9 @@ tr:last-child td { border-bottom: 0; }
   body.impr-arbre #impression .fi-case { display: inline-block; border: 1.2pt solid #000; border-radius: 3mm; padding: 0.8mm 3mm; font-size: 10pt; }
   body.impr-arbre #impression .fi-case b { font-size: 12pt; }
   body.impr-arbre #impression .fi-piste { font-style: italic; color: #444; }
+  body.impr-arbre #impression .fi-compl { border: 1px solid #888; padding: 2mm 3mm; font-size: 10pt; }
+  .deja-impr { border: 1px solid var(--tampon); border-radius: 8px; padding: 8px 12px; margin: 10px 0; }
+  .deja-impr ul { margin: 6px 0 0; padding-left: 18px; } .deja-impr li { margin: 4px 0; }
   body.impr-arbre #impression .cahier button { border: 0; background: none; padding: 0; font: inherit; color: inherit; }
   body.impr-arbre #impression .cahier .acte-l, body.impr-arbre #impression .cahier .renvois, body.impr-arbre #impression .cahier .bio-pied { display: none; }
   body.impr-arbre #impression .cahier ol.vie, body.impr-arbre #impression .cahier .anecdotes { list-style: none; padding: 0; margin: 1mm 0; }
@@ -1462,7 +1465,7 @@ body { line-height: 1.55; }
 p, li { text-wrap: pretty; }
 :focus-visible { outline-width: 3px; }
 #hl-nom { background: var(--carte); color: var(--encre); }
-/* ---- Sortir facilement d'une fiche ou d'une fenêtre (24/12/2026, demande de Xavier) ----
+/* ---- Sortir facilement d'une fiche ou d'une fenêtre (24/12/2026) ----
    Téléphone : la hauteur suit l'écran réellement visible (dvh), « Fermer » ne passe plus sous la barre du navigateur ;
    une croix reste sous le pouce ; on ferme aussi en tirant l'en-tête vers le bas, en touchant le fond ou par « retour ». */
 .croix-fiche { display: none; }
@@ -1643,6 +1646,11 @@ p, li { text-wrap: pretty; }
           </details>
           <p class="conseil-impr" id="impr-cahier-note" role="status"></p>
         </fieldset>
+        <div class="deja-impr" id="impr-deja" hidden>
+          <p id="impr-deja-t"></p>
+          <label class="coche"><input type="checkbox" id="impr-compl"> N'imprimer que le complément : les fiches nouvelles ou modifiées depuis</label>
+          <details class="voir-liste"><summary>Voir ce qui a déjà été imprimé</summary><ul id="impr-deja-liste"></ul></details>
+        </div>
         <details class="plus-impr"><summary>Plus de réglages (facultatif)</summary>
           <fieldset><legend>Forme</legend>
             <label><input type="radio" name="impr-forme" value="eventail" checked> Éventail (demi-roue)</label>
@@ -1666,9 +1674,22 @@ p, li { text-wrap: pretty; }
         <p class="conseil-impr aide-pdf">Dans la fenêtre qui s'ouvre, choisis ton imprimante, ou « Enregistrer au format PDF » pour garder le fichier ou l'envoyer à un imprimeur (le PDF garde le format du papier choisi).</p>
         <div class="actions-impr">
           <button value="annuler" class="bouton">Annuler</button>
+          <button value="noter" class="bouton" id="impr-noter" title="Tu as déjà imprimé ce tirage (ou tu l'imprimes autrement) : garde-le en mémoire sans ouvrir la fenêtre d'impression">Noter sans imprimer</button>
           <button value="ok" class="bouton principal" id="impr-ok" title="Ouvre la fenêtre d'impression : choisis ton imprimante, ou « Enregistrer au format PDF » pour garder le fichier ou l'envoyer à un imprimeur">Imprimer ou enregistrer en PDF</button>
         </div>
         <p class="conseil-impr secours-pdf">La fenêtre d'impression ne s'ouvre pas ? <button type="button" class="lien-secours" id="impr-pdf">Télécharger le dessin seul en PDF</button> (éventail ou arbre, sans le cahier).</p>
+      </form>
+    </dialog>
+    <dialog class="dlg-impr" id="dlg-trace" aria-labelledby="dlg-trace-t">
+      <form method="dialog">
+        <h2 id="dlg-trace-t">Garder la trace de cette impression ?</h2>
+        <p id="trace-quoi"></p>
+        <p class="conseil-impr">Si tu la notes, tu pourras plus tard n'imprimer que ce qui aura été ajouté ou modifié depuis, sans tout refaire.</p>
+        <label>Remise à (facultatif) <input id="trace-a" type="text" maxlength="80" autocomplete="off"></label>
+        <div class="actions-impr">
+          <button value="non" class="bouton">Non, ne rien noter</button>
+          <button value="oui" class="bouton principal">Oui, c'est imprimé</button>
+        </div>
       </form>
     </dialog>
     <dialog class="dlg-impr" id="dlg-ged" aria-labelledby="dlg-ged-titre">
@@ -3449,6 +3470,7 @@ p, li { text-wrap: pretty; }
   // tient sa liste dans PIECES[clé] ; le document enregistré (souvenir, réponse à une démarche) en garde la copie.
   function copiePieces(l) { return (l || []).map(function (o) { return Object.assign({}, o); }); }
   var AENV = {}, BROU = {}, ENVOK = {}, VOIX = {}, SALE = {}, MSG_ATTENTE = "Pas encore envoyé : clique sur le bouton vert.";
+  var IMPR_PAR = new Map(); // bordereaux des impressions (site : collection « impressions-par »)
   var SUR_SITE = false, PIECES = {}, DEPOTS = 0, MORCEAU = 1000000, PIECE_MAX = 25 * MORCEAU;
   function urlPiece(id) { return "/api/piece/" + encodeURIComponent(id); }
   function tailleTexte(n) { return n > 1e6 ? (n / 1e6).toFixed(1).replace(".", ",") + " Mo" : Math.max(1, Math.round(n / 1000)) + " ko"; }
@@ -6228,6 +6250,7 @@ p, li { text-wrap: pretty; }
     abonner("recits-par", function (m) { RECITS = m; });
     abonner("demarches-par", function (m) { DEM_PAR = m; });
     abonner("photos-par", function (m) { PHOTOS_PAR = m; });
+    abonner("impressions-par", function (m) { IMPR_PAR = m; });
     abonner("transcriptions", function (m) { TRANS = m; });
     fetch("/api/qui", { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { QUI = j || {}; rafraichir(); }, function () {});
     b.collection("brouillons-par").onSnapshot(function (s) {
@@ -6905,12 +6928,12 @@ p, li { text-wrap: pretty; }
       return '<div class="fi-case"><b>' + (dansDessin(n, Gd) ? "Case n° " + n + "</b> " + (forme === "eventail" ? "de l'éventail" : "de l'arbre") : "N° " + n + "</b>" + (Gd ? " (au-delà du dessin imprimé)" : ""))
         + " · " + esc(lienCase(n, r)) + "</div>";
     }
-    function sourcesImpr(liste, images) {
+    function sourcesImpr(liste, images, deja) {
       return (liste || []).map(function (sid) {
         var s = S.get(sid); if (!s) return "";
         return '<div class="fi-src"><div class="t">' + esc(s.titre) + "</div>" + (s.detail ? '<div class="d">' + esc(s.detail) + "</div>" : "")
           + (s.url ? '<div class="u">' + esc(s.url) + "</div>" : "")
-          + (images ? (s.fichiers || []).map(function (fi) {
+          + (images && deja && deja[sid] ? ((s.fichiers || []).length ? '<div class="d">Image déjà imprimée la fois précédente.</div>' : "") : images ? (s.fichiers || []).map(function (fi) {
               return /\.(jpe?g|png|gif|webp)$/i.test(fi) ? '<img src="' + esc(fi) + '" alt="' + esc("Image : " + s.titre) + '" loading="lazy" decoding="async">'
                 : '<div class="d">Document joint (non imprimé ici) : ' + esc(fi.split("/").pop()) + "</div>";
             }).join("") : "")
@@ -6921,6 +6944,8 @@ p, li { text-wrap: pretty; }
       var e = m.get(n), p = e.p, id = e.id, x = e.piste ? PR.get(id) || {} : null, h = '<article class="fiche-i">' + caseHtml(n, r, o.forme, o.Gd);
       h += "<h2>" + nomHtml(p, true) + etoileFiche(p) + "</h2>";
       if (x) h += '<p class="fi-piste">Piste à confirmer' + (x.certitude != null ? " (certitude " + esc(x.certitude) + " %)" : "") + " : pas encore assez de preuves.</p>";
+      var dj = o.deja ? o.deja[id] : null;
+      if (o.deja) h += '<p class="fi-compl">' + (dj ? "Fiche mise à jour : elle remplace celle imprimée le " + esc(dateLongue({ date: String(dj.date).slice(0, 10) })) + "." : "Nouvelle fiche : elle ne figurait pas dans les impressions précédentes.") + "</p>";
       h += resumeFiche(p, !!x) + blocHeros(p) + blocVie(id, p, !!x) + blocHistoires(p);
       // Les liens dans l'éventail : ses parents et l'enfant par lequel on descend jusqu'à la personne au centre.
       var fam = [[2 * n, "Père", "pere"], [2 * n + 1, "Mère", "mere"]].map(function (k) {
@@ -6932,7 +6957,7 @@ p, li { text-wrap: pretty; }
       h += '<h3>Sa place dans la lignée</h3><ul>' + fam.join("") + "</ul>";
       var src = x ? x.sources : sourcesFiche(p), cert = x ? x.certitude : p.certitude, pq = x ? x.pourquoi : p.pourquoi;
       h += "<h3>Preuves" + (cert != null ? " · certitude " + esc(cert) + " %" : "") + "</h3>" + (pq ? "<p>" + esc(pq) + "</p>" : "")
-        + (sourcesImpr(src, o.images) || "<p>Aucun acte pour l'instant.</p>");
+        + (sourcesImpr(src, o.images, dj ? dj.s : null) || "<p>Aucun acte pour l'instant.</p>");
       return h + "</article>";
     }
     function aHistoire(p) { return (p.anecdotes || []).length || (p.tradition && T.has(p.tradition)); }
@@ -6970,7 +6995,7 @@ p, li { text-wrap: pretty; }
         + (o.Gd ? " ; jusqu'à la génération " + o.Gd + ", le numéro est écrit dans la case " + (o.forme === "eventail" ? "de l'éventail" : "de l'arbre") : "") + " · imprimé le " + new Date().toLocaleDateString("fr-FR");
       if (o.heros) h += sectionHeros(c.m, c.nums, r, o);
       if (o.fiches) h += '<section class="cahier"><h1>Les fiches des ancêtres de ' + esc(nomTexte(r)) + '</h1><p class="c-sous">' + esc(o.sous) + "</p>"
-        + (function () { var t = numsTout(o), vus = new Set(); selO = t; return t.nums.filter(function (n) { var id = t.m.get(n).id; if (!inclus.has(id) || vus.has(id)) return false; vus.add(id); return true; }).map(function (n) { return ficheImpr(t.m, n, r, o.G, o); }).join(""); })() + "</section>";
+        + (function () { var t = numsTout(o), vus = new Set(); selO = t; var l = t.nums.filter(function (n) { var id = t.m.get(n).id; if (!inclus.has(id) || vus.has(id)) return false; vus.add(id); return true; }); return resumeCompl(t, l, o) + l.map(function (n) { return ficheImpr(t.m, n, r, o.G, o); }).join(""); })() + "</section>";
       return h;
     }
     // Attend les images (actes) avant d'ouvrir la fenêtre d'impression, 20 s au plus.
@@ -6994,7 +7019,10 @@ p, li { text-wrap: pretty; }
       st.textContent = !avecCahier ? "@media print { @page { size: " + pw + "mm " + ph + "mm; margin: 0; } }"
         : "@media print { @page { size: A4 portrait; margin: 14mm; } " + (pw ? "@page feuille-ev { size: " + pw + "mm " + ph + "mm; margin: 0; } body.impr-arbre #impression .feuille { page: feuille-ev; }" : "") + " }";
       document.body.classList.add("impr-arbre");
-      var fin = function () { document.body.classList.remove("impr-arbre"); window.removeEventListener("afterprint", fin); };
+      var fin = function () {
+        document.body.classList.remove("impr-arbre"); window.removeEventListener("afterprint", fin);
+        if (aNoter) { var b = aNoter; aNoter = null; setTimeout(function () { demanderTrace(b); }, 200); }
+      };
       window.addEventListener("afterprint", fin);
       apresImages(box, function () { setTimeout(function () { window.print(); }, 60); });
     }
@@ -7200,6 +7228,117 @@ p, li { text-wrap: pretty; }
       }
       return res;
     }
+    // ===== Mémoire des impressions (24/12/2026) =====
+    // Après chaque tirage, un bordereau dit pour qui, quand, et ce qui est sorti : les personnes du dessin, et pour chaque
+    // fiche une empreinte de son texte et la liste des actes imprimés en image. Plus tard, « le complément » ne sort que
+    // les fiches nouvelles ou dont l'empreinte a changé, et seulement les images d'actes pas encore imprimées.
+    // Sur le site : collection « impressions-par » (lue par Claude avec outils/rapatrier.py) ; ailleurs : ce navigateur.
+    var aNoter = null, CLE_IMPR = "impressions";
+    function hacher(t) { var h = 2166136261; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
+    function srcDe(e) { return e.piste ? ((PR.get(e.id) || {}).sources || []) : sourcesFiche(e.p); }
+    // Empreinte du texte imprimé (sans les balises : un changement de mise en page ne doit pas tout faire réimprimer).
+    function empreinte(e) {
+      var p = e.p, x = e.piste ? PR.get(e.id) || {} : null;
+      var txt = [resumeFiche(p, !!x), blocHeros(p), blocVie(e.id, p, !!x), blocHistoires(p)].join("¶").replace(/<[^>]+>/g, "");
+      return hacher([txt, p.pere || "", p.mere || "", x ? x.certitude : p.certitude, x ? x.pourquoi : p.pourquoi]
+        .concat(srcDe(e).map(function (sid) { var s = S.get(sid) || {}; return [sid, s.titre, s.detail, s.transcription, (s.fichiers || []).join(",")].join("§"); })).join("¶"));
+    }
+    function imprLocales() { try { return JSON.parse(localStorage.getItem(CLE_IMPR) || "{}") || {}; } catch (er) { return {}; } }
+    function toutesImpr() { var m = new Map(IMPR_PAR), l = imprLocales(); Object.keys(l).forEach(function (k) { m.set(k, l[k]); }); return m; }
+    function impLocale(k) { return Object.prototype.hasOwnProperty.call(imprLocales(), k); }
+    // Tout ce qui a déjà été imprimé pour cette personne au centre : la liste des tirages, et l'état de chaque fiche remise.
+    function dejaPour(id) {
+      var l = [], f = {}, connus = {}, sansListe = false;
+      toutesImpr().forEach(function (v, k) { if (v && v.pour === id) l.push([k, v]); });
+      l.sort(function (a, b) { return String(a[1].date).localeCompare(String(b[1].date)); });
+      l.forEach(function (t) {
+        if (t[1].connus) t[1].connus.forEach(function (pid) { connus[pid] = 1; }); else sansListe = true;
+        Object.keys(t[1].fiches || {}).forEach(function (pid) {
+          var a = f[pid] || { s: {} }, n = t[1].fiches[pid] || {};
+          a.e = n.e; a.date = t[1].date; (n.s || []).forEach(function (s) { a.s[s] = 1; }); f[pid] = a;
+        });
+      });
+      return { liste: l, fiches: f, connus: sansListe ? null : connus, date: l.length ? l[l.length - 1][1].date : "" };
+    }
+    function bordereau(c, G, complement) {
+      var doc = { v: 1, pour: c.id, nom: nomTexte(P.get(c.id) || {}), date: new Date().toISOString(), arbre: D.maj || "",
+        contenu: { dessin: c.ev, forme: c.forme, generations: G, papier: papier, affiche: c.affiche, heros: c.heros, fiches: c.fiches, images: c.images, branche: c.br, pistes: c.pistes, complement: !!complement },
+        dessin: [], fiches: {}, connus: [] };
+      if (c.ev) ancetres(c.id, G, c.pistes).forEach(function (e) { if (doc.dessin.indexOf(e.id) < 0) doc.dessin.push(e.id); });
+      // connus : tous les ancêtres connus ce jour-là, imprimés ou non. Le complément ne proposera pas ceux qu'on avait choisi de laisser.
+      var t = numsTout(c); t.nums.forEach(function (n) { var pid = t.m.get(n).id; if (doc.connus.indexOf(pid) < 0) doc.connus.push(pid); });
+      if (c.fiches) { t.nums.forEach(function (n) { var e = t.m.get(n); if (inclus.has(e.id) && !doc.fiches[e.id]) doc.fiches[e.id] = { n: n, e: empreinte(e), s: c.images ? srcDe(e) : [] }; }); }
+      return doc;
+    }
+    function decrireImpr(v) {
+      var nf = Object.keys(v.fiches || {}).length, c = v.contenu || {};
+      return [c.dessin ? "le dessin (" + c.generations + " générations)" : "", c.heros ? "les héros et les histoires" : "",
+        nf ? nf + " fiche" + (nf > 1 ? "s" : "") + (c.images ? " avec les images des actes" : " sans les images") : ""].filter(Boolean).join(", ") + (c.complement ? " (complément)" : "");
+    }
+    function bandeauImpr(txt) {
+      var band = document.createElement("div"); band.setAttribute("role", "status");
+      band.style.cssText = "position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:9999;background:var(--carte);color:var(--encre);border:1px solid var(--tampon);border-radius:999px;padding:8px 18px;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.2)";
+      band.textContent = txt; document.body.appendChild(band); setTimeout(function () { band.remove(); }, 6000);
+    }
+    function noterImpr(doc) {
+      var id = doc.date.replace(/[^0-9]/g, "").slice(0, 14) + "~" + (UID || "moi");
+      if (DB && SUR_SITE) return DB.collection("impressions-par").doc(id).set(doc);
+      var l = imprLocales(); l[id] = doc;
+      try { localStorage.setItem(CLE_IMPR, JSON.stringify(l)); } catch (er) { return Promise.reject(er); }
+      return Promise.resolve();
+    }
+    function oublierImpr(k) {
+      if (impLocale(k)) { var l = imprLocales(); delete l[k]; try { localStorage.setItem(CLE_IMPR, JSON.stringify(l)); } catch (er) {} return Promise.resolve(); }
+      IMPR_PAR.delete(k);
+      return DB.collection("impressions-par").doc(k).delete();
+    }
+    // Le navigateur ne dit pas si le papier est sorti : on le demande, une fois la fenêtre d'impression refermée.
+    function demanderTrace(b) {
+      var dl = document.getElementById("dlg-trace"); if (!dl || !dl.showModal) return;
+      document.getElementById("trace-quoi").textContent = "Pour " + b.nom + " : " + decrireImpr(b) + ".";
+      document.getElementById("trace-a").value = "";
+      dl.returnValue = "";
+      dl.onclose = function () {
+        if (dl.returnValue !== "oui") return;
+        b.remis_a = document.getElementById("trace-a").value.trim();
+        noterImpr(b).then(function () { bandeauImpr("✓ Impression notée : la prochaine fois, tu pourras n'imprimer que le complément."); },
+          function (e) { bandeauImpr("L'impression n'a pas pu être notée. Réessaie avec « Noter sans imprimer »."); if (typeof signaler === "function") signaler(e); });
+      };
+      dl.showModal();
+    }
+    // Dans la fenêtre d'impression : rappel de ce qui a déjà été imprimé pour la personne au centre.
+    function majDeja(c) {
+      var bloc = document.getElementById("impr-deja"), d = dejaPour(c.id), cb = document.getElementById("impr-compl");
+      if (bloc.getAttribute("data-pour") !== c.id) { cb.checked = false; bloc.setAttribute("data-pour", c.id); }
+      bloc.hidden = !d.liste.length; if (!d.liste.length) { cb.checked = false; return; }
+      var jour = function (v) { return dateLongue({ date: String(v.date).slice(0, 10) }); }, der = d.liste[d.liste.length - 1][1];
+      document.getElementById("impr-deja-t").textContent = "Déjà imprimé pour " + nomTexte(P.get(c.id) || {}) + " : " + d.liste.length + " fois, la dernière le " + jour(der) + (der.remis_a ? " (remis à " + der.remis_a + ")" : "") + ".";
+      document.getElementById("impr-deja-liste").innerHTML = d.liste.map(function (t) {
+        var mien = impLocale(t[0]) || (UID && t[0].split("~").pop().toLowerCase() === String(UID).toLowerCase());
+        return "<li>" + esc(jour(t[1])) + (t[1].remis_a ? ", remis à " + esc(t[1].remis_a) : "") + " : " + esc(decrireImpr(t[1]))
+          + (mien ? ' <button type="button" class="bouton" data-oublier="' + esc(t[0]) + '" title="Retirer ce tirage de la mémoire (s\'il n\'a pas été imprimé ou remis)">Oublier</button>' : "") + "</li>";
+      }).join("");
+    }
+    // Complément : les fiches imprimées dont le texte ou les actes ont changé, et les ancêtres trouvés depuis.
+    // Ceux qu'on connaissait déjà sans les avoir imprimés restent décochés (on peut les cocher à la main).
+    function appliquerCompl() {
+      var on = document.getElementById("impr-compl").checked;
+      if (on) document.getElementById("impr-fiches").checked = true;
+      cleSel = ""; recalcule();
+      if (!on || !selO) return;
+      var d0 = dejaPour(choix().id), dj = d0.fiches, garde = new Set();
+      selO.nums.forEach(function (n) { var e = selO.m.get(n), a = dj[e.id]; if (a ? a.e !== empreinte(e) : !(d0.connus && d0.connus[e.id])) garde.add(e.id); });
+      touche = true; inclus = garde;
+      noteCahier(choix(), courant ? courant.G : 0);
+    }
+    function resumeCompl(t, l, o) {
+      if (!o.deja) return "";
+      var neuf = 0; l.forEach(function (n) { if (!o.deja[t.m.get(n).id]) neuf++; });
+      return '<p class="fi-compl"><b>Complément.</b> Ces pages s\'ajoutent à ce qui a déjà été imprimé' + (o.dejaDate ? " (dernière fois le " + esc(dateLongue({ date: String(o.dejaDate).slice(0, 10) })) + ")" : "") + " : "
+        + neuf + " fiche" + (neuf > 1 ? "s" : "") + " nouvelle" + (neuf > 1 ? "s" : "") + " et " + (l.length - neuf) + " fiche" + (l.length - neuf > 1 ? "s" : "") + " mise" + (l.length - neuf > 1 ? "s" : "") + " à jour, qui remplace" + (l.length - neuf > 1 ? "nt" : "") + " les anciennes."
+        + (l.length ? "" : " Rien n'a changé depuis.") + "</p>";
+    }
+
     function choix() {
       return { id: selQui.value, forme: (document.querySelector('input[name="impr-forme"]:checked') || {}).value || "eventail",
         G: +selGen.value || 0, pistes: document.getElementById("impr-pistes").checked,
@@ -7380,6 +7519,7 @@ p, li { text-wrap: pretty; }
     }
     // Ce que contiendra le cahier, sous les cases à cocher.
     function noteCahier(c, G) {
+      try { majDeja(c); } catch (er) { document.getElementById("impr-deja").hidden = true; }   // la mémoire des impressions ne doit jamais bloquer l'impression
       document.getElementById("impr-images-l").hidden = document.getElementById("impr-choix-l").hidden = !c.fiches;
       var t = document.getElementById("impr-cahier-note"), bouts = [];
       if (!c.heros && !c.fiches) { t.textContent = c.ev ? "" : "Coche au moins une chose à imprimer."; return; }
@@ -7467,6 +7607,7 @@ p, li { text-wrap: pretty; }
       var f = e.target.getAttribute && e.target.getAttribute("data-fiche");
       if (f) { regler([+f], e.target.checked); return; }
       if (e.target.id === "impr-groupe") return;
+      if (e.target.id === "impr-compl") { appliquerCompl(); return; }
       if (e.target.name === "impr-clic") return;
       if (e.target.id !== "impr-qui-txt") recalcule();
     });
@@ -7494,6 +7635,10 @@ p, li { text-wrap: pretty; }
     });
     dlg.addEventListener("click", function (e) {
       var b;
+      if ((b = e.target.closest("[data-oublier]"))) {
+        if (!b.getAttribute("data-confirme")) { b.setAttribute("data-confirme", "1"); b.textContent = "Confirmer ?"; return; }
+        return oublierImpr(b.getAttribute("data-oublier")).then(function () { document.getElementById("impr-compl").checked = false; cleSel = ""; recalcule(); }, function () { bandeauImpr("Ce tirage n'a pas pu être retiré."); });
+      }
       if ((b = e.target.closest("[data-tout]"))) return regler(selO.nums, b.getAttribute("data-tout") === "1");
       if ((b = e.target.closest("[data-gen]"))) { var g = +b.getAttribute("data-gen"), l = selO.nums.filter(function (n) { return genDe(n) === g; }); return regler(l, b.getAttribute("aria-pressed") !== "true"); }
       if ((b = e.target.closest("[data-grp]"))) return regler(membresGroupe(document.getElementById("impr-groupe").value), b.getAttribute("data-grp") === "1");
@@ -7518,12 +7663,16 @@ p, li { text-wrap: pretty; }
     });
     document.getElementById("form-impr").addEventListener("submit", function (ev) {
       var bouton = ev.submitter ? ev.submitter.value : "ok";
-      if (bouton !== "ok") return;
+      if (bouton !== "ok" && bouton !== "noter") return;
       if (!courant) recalcule();
       var c = choix();
       if (enCours || (!c.ev && !c.heros && !c.fiches)) { ev.preventDefault(); return; }
+      var dj = null, bord = null;
+      try { dj = document.getElementById("impr-compl").checked ? dejaPour(c.id) : null; bord = bordereau(c, courant.G, dj); } catch (er) { dj = null; bord = null; }
+      if (bouton === "noter") { if (bord) setTimeout(function () { demanderTrace(bord); }, 80); return; }
+      aNoter = bord;
       var d = courant.d, f = courant.f, aff = courant.affiche, tt = courant.titre;
-      var cah = c.heros || c.fiches ? cahier({ id: c.id, G: courant.G, Gd: c.ev ? courant.G : 0, pistes: c.pistes, forme: c.forme, br: c.br, heros: c.heros, fiches: c.fiches, images: c.images }) : "";
+      var cah = c.heros || c.fiches ? cahier({ id: c.id, G: courant.G, Gd: c.ev ? courant.G : 0, pistes: c.pistes, forme: c.forme, br: c.br, heros: c.heros, fiches: c.fiches, images: c.images, deja: dj ? dj.fiches : null, dejaDate: dj ? dj.date : "" }) : "";
       setTimeout(function () { if (!c.ev) imprimer(null, null, cah); else if (aff) imprimerAffiche(d, aff, tt, cah); else imprimer(d, f, cah); }, 30);
     });
 

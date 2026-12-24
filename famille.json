@@ -16,6 +16,7 @@
  "adresse_site": "",
  "copie_courriers": [],
  "vivants": "inclus",
+ "hors_connexion": "oui",
  "messagerie": "bouton",
  "mise_a_jour": {
   "derniere": null,

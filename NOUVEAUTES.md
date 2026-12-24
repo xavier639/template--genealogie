@@ -17,6 +17,13 @@ ne pas le changer une fois publié.
   retire un. Sur le site en ligne, mettre aussi à jour `site/` (nouvelle collection
   `impressions-par`) ; sans site, la mémoire reste dans le navigateur. Pour revenir en
   arrière : reprendre l'ancien `outils/modele.html` dans l'historique.
+- **[fonction] Sortir facilement d'une fiche sur téléphone (24/12)** — sur iPhone, le bouton
+  « Fermer » de la fiche passait sous la barre du navigateur. La fiche suit maintenant la
+  hauteur réellement visible ; une croix ronde reste en bas à droite ; on ferme aussi en
+  tirant l'en-tête vers le bas, en touchant le fond, ou avec le « retour » du navigateur.
+  Les fenêtres (impression, photos, mentions) ont une croix en haut et se ferment d'un
+  clic à côté. Pour revenir en arrière : reprendre l'ancien `outils/modele.html` dans
+  l'historique.
 - **[fonction] Éventail lisible jusqu'à la dernière génération (23/12)** — chaque branche
   prend la largeur que demandent ses ancêtres connus, au lieu de parts toutes égales : les
   noms se lisent même après la 11e génération. Bouton **Parts : Ajustées / Égales** au-dessus

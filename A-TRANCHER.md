@@ -1,6 +1,6 @@
 # À trancher
 
-Mis à jour le 23/12/2026 par `outils/a_trancher.py` (lancé par `construire.py`).
+Mis à jour le 24/12/2026 par `outils/a_trancher.py` (lancé par `construire.py`).
 En bref : 0 doutes MyHeritage, 0 questions ouvertes, 0 pistes notées.
 
 ## 1. Décisions en attente (écrites à la main, gardées d'une fois sur l'autre)

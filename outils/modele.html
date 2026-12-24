@@ -1464,6 +1464,24 @@ body { line-height: 1.55; }
 p, li { text-wrap: pretty; }
 :focus-visible { outline-width: 3px; }
 #hl-nom { background: var(--carte); color: var(--encre); }
+/* ---- Sortir facilement d'une fiche ou d'une fenêtre (24/12/2026) ----
+   Téléphone : la hauteur suit l'écran réellement visible (dvh), « Fermer » ne passe plus sous la barre du navigateur ;
+   une croix reste sous le pouce ; on ferme aussi en tirant l'en-tête vers le bas, en touchant le fond ou par « retour ». */
+.croix-fiche { display: none; }
+.dlg-x { position: sticky; top: 0; float: right; z-index: 5; width: 40px; height: 40px; margin: -6px -6px 0 8px; border: 1px solid var(--filet); border-radius: 999px; background: var(--carte); color: var(--encre); font: inherit; font-size: 18px; line-height: 1; cursor: pointer; }
+@supports (height: 1dvh) {
+  .dlg-impr, .dlg-mentions, .dlg-photos { max-height: 94dvh; }
+  .visu { height: 96dvh; max-height: 96dvh; }
+}
+@media (max-width: 900px) {
+  .fiche { max-height: 86vh; overscroll-behavior: contain; padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+  @supports (height: 1dvh) { .fiche { max-height: calc(100dvh - 56px); } }
+  .fermer { touch-action: none; padding-top: 16px; }
+  .fermer::before { content: ""; position: absolute; top: 6px; left: 50%; width: 44px; height: 4px; margin-left: -22px; border-radius: 2px; background: var(--encre-2); opacity: 0.45; }
+  .fermer .bouton { min-height: 44px; padding: 10px 18px; font-weight: 600; }
+  .croix-fiche:not([hidden]) { display: block; position: fixed; z-index: 45; right: max(14px, env(safe-area-inset-right, 0px)); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--carte); background: var(--encre); color: var(--carte); font: inherit; font-size: 24px; line-height: 1; box-shadow: 0 6px 18px rgb(0 0 0 / 0.35); cursor: pointer; }
+}
+@media print { .croix-fiche, .dlg-x { display: none !important; } }
 </style>
 
 <aside class="laterale">
@@ -1571,6 +1589,7 @@ p, li { text-wrap: pretty; }
     </div>
     <div class="voile" id="voile"></div>
     <aside class="fiche" id="fiche" aria-live="polite"></aside>
+    <button type="button" class="croix-fiche" id="croix-fiche" aria-label="Fermer la fiche" hidden>✕</button>
     <dialog class="dlg-impr" id="dlg-impr" aria-labelledby="dlg-impr-titre">
       <form method="dialog" id="form-impr">
         <h2 id="dlg-impr-titre">Imprimer l'arbre</h2>
@@ -3108,7 +3127,40 @@ p, li { text-wrap: pretty; }
     var el = toile.querySelector('[data-id="' + CSS.escape(id) + '"].ligne'); if (el) zoomerSur(el);
   });
 
+  // Sortir facilement (24/12/2026) : sur téléphone, le « retour » du navigateur ferme la fiche ou la fenêtre ouverte.
+  // Chaque ouverture ajoute une entrée d'historique ; fermer par un bouton la retire (sautRetour : ce retour-là n'est pas un geste).
+  var PILE = [], sautRetour = 0, enAttente = [];
+  function encoreOuvert(k) {
+    if (k === "fiche") return document.getElementById("fiche").classList.contains("ouverte");
+    var d = document.getElementById(k.slice(4)); return !!(d && d.open);
+  }
+  function empiler(k) {
+    if (!etroit.matches || !history.pushState || PILE.indexOf(k) >= 0) return;
+    if (sautRetour > 0) { if (enAttente.indexOf(k) < 0) enAttente.push(k); return; }
+    try {
+      if (k === "fiche" && /(?:^|[&#])p=/.test(location.hash)) ecrireHash("arbre", null, null);
+      history.pushState({ ouvert: k }, "", location.href); PILE.push(k);
+    } catch (e) {}
+  }
+  function depiler(k) {
+    var a = enAttente.indexOf(k); if (a >= 0) enAttente.splice(a, 1);
+    var i = PILE.indexOf(k); if (i < 0) return;
+    PILE.splice(i, 1); sautRetour++;
+    try { history.back(); } catch (e) { sautRetour--; }
+  }
+  window.addEventListener("popstate", function () {
+    if (sautRetour > 0) {
+      sautRetour--;
+      if (!sautRetour) { var att = enAttente; enAttente = []; att.forEach(function (k) { if (encoreOuvert(k)) empiler(k); }); if (encoreOuvert("fiche")) noterAdresse(choisi); }
+      return;
+    }
+    var k = PILE.pop(); if (!k) return;
+    if (k === "fiche") fermerFiche();
+    else { var d = document.getElementById(k.slice(4)); if (d && d.open && d.close) d.close(); }
+  });
   function ouvrirFiche() {
+    empiler("fiche");
+    document.getElementById("croix-fiche").hidden = false;
     noterAdresse(choisi);
     document.getElementById("fiche").classList.add("ouverte");
     vueArbre.classList.add("fiche-ouverte");
@@ -3120,8 +3172,43 @@ p, li { text-wrap: pretty; }
     document.getElementById("fiche").classList.remove("ouverte");
     vueArbre.classList.remove("fiche-ouverte");
     document.getElementById("voile").classList.remove("ouvert");
+    document.getElementById("croix-fiche").hidden = true;
+    depiler("fiche");
   }
   document.getElementById("voile").addEventListener("click", fermerFiche);
+  document.getElementById("croix-fiche").addEventListener("click", function () {
+    var b = document.getElementById("fermer-fiche"); if (b) b.click(); else fermerFiche();
+  });
+  // Tirer l'en-tête de la fiche vers le bas la referme (téléphone).
+  (function () {
+    var f = document.getElementById("fiche"), y0 = null;
+    f.addEventListener("touchstart", function (e) { y0 = etroit.matches && e.target.closest(".fermer") ? e.touches[0].clientY : null; }, { passive: true });
+    f.addEventListener("touchmove", function (e) { if (y0 === null) return; var d = e.touches[0].clientY - y0; f.style.transition = "none"; f.style.transform = d > 0 ? "translateY(" + d + "px)" : ""; }, { passive: true });
+    function fin(e) {
+      if (y0 === null) return;
+      var d = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientY - y0 : 0; y0 = null;
+      f.style.transition = ""; f.style.transform = "";
+      if (d > 70) { var b = document.getElementById("fermer-fiche"); if (b) b.click(); else fermerFiche(); }
+    }
+    f.addEventListener("touchend", fin); f.addEventListener("touchcancel", fin);
+  })();
+  // Fenêtres (impression, photos, mentions…) : une croix en haut, un clic à côté ferme, et le « retour » aussi.
+  Array.prototype.forEach.call(document.querySelectorAll("dialog[id]"), function (d) {
+    if (window.MutationObserver) new MutationObserver(function () {
+      if (!d.open) { depiler("dlg:" + d.id); return; }
+      empiler("dlg:" + d.id);
+      if (d.id !== "visu" && !d.querySelector(".dlg-x")) {
+        var x = document.createElement("button"); x.type = "button"; x.className = "dlg-x"; x.setAttribute("aria-label", "Fermer"); x.textContent = "✕";
+        d.insertBefore(x, d.firstChild);
+      }
+    }).observe(d, { attributes: true, attributeFilter: ["open"] });
+    d.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest(".dlg-x")) { if (d.close) d.close(); else d.removeAttribute("open"); return; }
+      if (e.target !== d || !d.close) return;
+      var r = d.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+    });
+  });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") fermerFiche(); });
   // Clic sur une case : le fil de la recherche (« ancêtre de …, à n générations »)
   // s'affiche aussi, de la personne au centre jusqu'à la case cliquée, sans déplacer l'arbre.
@@ -7140,7 +7227,7 @@ p, li { text-wrap: pretty; }
       }
       return res;
     }
-    // ===== Mémoire des impressions (24/12/2026, demande de Xavier) =====
+    // ===== Mémoire des impressions (24/12/2026) =====
     // Après chaque tirage, un bordereau dit pour qui, quand, et ce qui est sorti : les personnes du dessin, et pour chaque
     // fiche une empreinte de son texte et la liste des actes imprimés en image. Plus tard, « le complément » ne sort que
     // les fiches nouvelles ou dont l'empreinte a changé, et seulement les images d'actes pas encore imprimées.

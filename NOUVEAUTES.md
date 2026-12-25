@@ -8,6 +8,15 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Correctifs de sécurité et photos conservées (25/12)** — mise à jour conseillée
+  à tous ceux qui ont mis leur arbre en ligne. Compléter un commentaire déjà envoyé ne détache
+  plus ses photos ; le site vérifie mieux ce que chaque proche envoie, et les fichiers déposés
+  sont toujours rangés dans le dossier prévu. `outils/promouvoir.py` refuse deux sources qui
+  montrent la même image, un parent déjà en place ou un conflit noté sur la piste. Une
+  démarche « pas avant » une date redevient à relancer une fois la date passée. À reprendre
+  ensemble : `outils/` et `site/functions/`, puis reconstruire et publier. Contrôle :
+  `node outils/tests_site.mjs`. Pour revenir en arrière : reprendre ces fichiers dans
+  l'historique.
 - **[méthode] Trouver le second acte d'un parent d'avant 1792 (25/12)** — un ordre de
   recherche (baptême de l'ancêtre, sépulture du parent veuf, baptême du premier enfant),
   les pièges des noms en marge, et une fiche pour les archives de l'Yonne.

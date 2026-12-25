@@ -68,13 +68,14 @@ for i, p, q in gens:
     r = rows[0]  # nom, prenoms, sexe, date_naissance, code_n, commune_n, pays, date_deces, code_d, acte, fichier, opposition
     chg = []
     if not (p.get("deces") or {}).get("date"):
-        chg.append(("deces", {"date": ddate(r[7]), "lieu": commune(r[8]), "note": f"selon le fichier Insee des décès, acte n° {r[9]} (acte non lu)"}))
+        e = dict(p.get("deces") or {}); e["date"] = ddate(r[7]); e["lieu"] = e.get("lieu") or commune(r[8]); e["note"] = (e.get("note", "") + f" ; selon le fichier Insee des décès, acte n° {r[9]} (acte non lu)").strip(" ;"); chg.append(("deces", e))
     elif not (p.get("deces") or {}).get("lieu"):
         e = dict(p["deces"]); e["lieu"] = commune(r[8]); e["note"] = (e.get("note", "") + f" ; lieu selon le fichier Insee, acte n° {r[9]}").strip(" ;"); chg.append(("deces", e))
-    if not (p.get("naissance") or {}).get("lieu") and r[5]:
-        e = dict(p.get("naissance") or {}); e["lieu"] = r[5].title(); e["note"] = (e.get("note", "") + " ; lieu selon le fichier Insee").strip(" ;"); chg.append(("naissance", e))
+    nais = dict(p.get("naissance") or {})  # lieu puis date : la même copie, sinon le second efface le premier
+    if not nais.get("lieu") and r[5]:
+        e = nais; e["lieu"] = r[5].title(); e["note"] = (e.get("note", "") + " ; lieu selon le fichier Insee").strip(" ;"); chg.append(("naissance", e))
     if len(dn) != 10 and r[3]:
-        e = dict(p.get("naissance") or {}); e["date"] = ddate(r[3]); e.pop("approx", None)
+        e = nais; e["date"] = ddate(r[3]); e.pop("approx", None)
         e["note"] = (e.get("note", "") + " ; date selon le fichier Insee").strip(" ;"); chg.append(("naissance", e))
     if chg: maj.append((i, p, q, chg, r))
 rap.append(f"## Fiches complétées : {len(maj)}")

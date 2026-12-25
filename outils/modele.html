@@ -1882,7 +1882,7 @@ p, li { text-wrap: pretty; }
   var DB = null, UID = null, USER = null, PEUT = true, enCours = new Set();
   // Chacun donne son propre avis. « avis » et « reponses » sont un ancien format (un avis par case, lecture seule)
   // (un par case) ; « avis-par » et « reponses-par » en gardent un par case et par personne (identifiant « case~personne »).
-  var AV_ANC = new Map(), AV_PAR = new Map(), REP_ANC = new Map(), REP_PAR = new Map(), AVIS = new Map(), REP = new Map();
+  var AV_ANC = new Map(), AV_PAR = new Map(), REP_ANC = new Map(), REP_PAR = new Map(), AV_LU = false, AVIS = new Map(), REP = new Map();
   var NOMS = {}, NOMS_DEMANDES = {};
 
   var enfants = new Map();
@@ -2119,10 +2119,11 @@ p, li { text-wrap: pretty; }
   function nomDe(uid) { return uid === UID ? "toi" : nomComplet(uid); }
   function puceVerdict(id) {
     return avisDe(id).filter(function (a) { return a.verdict; }).map(function (a) {
-      return '<span class="verdict ' + a.verdict + '">' + (a.verdict === "valide" ? "✓ " : "✗ ") + esc(nomDe(a.uid)) + "</span>";
+      return '<span class="verdict ' + (a.verdict === "valide" ? "valide" : "invalide") + '">' + (a.verdict === "valide" ? "✓ " : "✗ ") + esc(nomDe(a.uid)) + "</span>";
     }).join(" ");
   }
-  function inactif(id) { return !DB || !PEUT || enCours.has(id) ? " disabled" : ""; }
+  // Tant que les avis déjà envoyés ne sont pas arrivés, on n'écrit pas : l'envoi remplacerait un avis (et ses photos) qu'on ne connaît pas encore.
+  function inactif(id) { return !DB || !PEUT || !AV_LU || enCours.has(id) ? " disabled" : ""; }
   function minis(id, nom) {
     var v = monVerdict(id), off = inactif(id);
     return '<button class="mini oui" data-verdict="valide" data-cible="' + esc(id) + '" aria-pressed="' + (v === "valide") + '" title="Je valide" aria-label="Valider ' + esc(nom) + '"' + off + ">✓</button>"
@@ -3272,7 +3273,8 @@ p, li { text-wrap: pretty; }
     var a = monAvis(id), v = a.verdict || "", off = inactif(id), cle = "avis:" + id, piste = PR.has(id) && !P.has(id);
     restaurerBrouillon(cle);
     // Pièces jointes : la liste en cours (brouillon), sinon celle déjà envoyée.
-    if (!PIECES[cle]) PIECES[cle] = copiePieces(a.pieces);
+    // Relue à chaque dessin tant que rien n'est en cours : le premier dessin précède l'arrivée des avis.
+    if (!PIECES[cle] || (!AENV[cle] && !DEPOTS)) PIECES[cle] = copiePieces(a.pieces);
     var h = '<div class="zone-avis">'
       + '<p class="etape"><b>1. Cette fiche est-elle juste ?</b> <span>' + (piste ? "C'est une piste : je pense avoir trouvé cette personne, sans preuve suffisante." : "Le nom, les dates, les lieux et les parents.") + "</span></p>"
       + '<div class="boutons">'
@@ -3306,7 +3308,7 @@ p, li { text-wrap: pretty; }
     return '<span data-envoi-etat="' + esc(cle) + '"></span>';
   }
   function ecrireAvis(id, verdict, commentaire) {
-    if (!DB || !PEUT || enCours.has(id)) return;
+    if (!DB || !PEUT || !AV_LU || enCours.has(id)) return;
     var a = monAvis(id);
     var v = verdict === undefined ? (a.verdict || "") : (a.verdict === verdict ? "" : verdict);
     var c = commentaire === undefined ? (a.commentaire || "") : commentaire.trim();
@@ -5935,7 +5937,7 @@ p, li { text-wrap: pretty; }
     DB = b; UID = "hl-" + (b.donnees.uid || (b.donnees.uid = Math.random().toString(36).slice(2, 8))); b.sauver();
     NOMS[UID] = b.donnees.nom || "toi";
     ["avis", "reponses"].forEach(function (n) { b.collection(n); });
-    b.collection("avis-par").onSnapshot(function (s) { AV_PAR = new Map(s.docs.map(function (d) { return [d.id, d.data()]; })); recalculer(); rafraichir(); majEnvoi(); });
+    b.collection("avis-par").onSnapshot(function (s) { AV_LU = true; AV_PAR = new Map(s.docs.map(function (d) { return [d.id, d.data()]; })); recalculer(); rafraichir(); majEnvoi(); });
     b.collection("reponses-par").onSnapshot(function (s) { REP_PAR = new Map(s.docs.map(function (d) { return [d.id, d.data()]; })); recalculer(); rafraichir(); majEnvoi(); });
     b.collection("recits-par").onSnapshot(function (s) { RECITS = new Map(s.docs.map(function (d) { return [d.id, d.data()]; })); rafraichir(); majEnvoi(); });
     b.collection("photos-par").onSnapshot(function (s) { PHOTOS_PAR = new Map(s.docs.map(function (d) { return [d.id, d.data()]; })); rafraichir(); majEnvoi(); });
@@ -6243,7 +6245,7 @@ p, li { text-wrap: pretty; }
       }, function () { clearTimeout(attente); etat("Les avis ne sont pas joignables pour l'instant.", true); });
     };
     abonner("avis", function (m) { AV_ANC = m; });
-    abonner("avis-par", function (m) { AV_PAR = m; });
+    abonner("avis-par", function (m) { AV_PAR = m; AV_LU = true; recalculer(); });
     abonner("reponses", function (m) { REP_ANC = m; });
     abonner("reponses-par", function (m) { REP_PAR = m; });
     abonner("recits-par", function (m) { RECITS = m; });
@@ -6486,6 +6488,8 @@ p, li { text-wrap: pretty; }
     if (d.etat && d.etat !== "envoye" && d.etat !== "attente_courrier") return false;
     var env = dateEnvoiDemarche(d); if (!env) return false;
     var due = plusJours(env, 30), auj = new Date(); auj.setHours(0, 0, 0, 0);
+    // « Pas avant » : une date repousse la relance ; un texte libre la suspend.
+    if (d.relance_pas_avant) { var pas = jourDemarche(d.relance_pas_avant); if (!pas) return false; if (pas > due) due = pas; }
     return due <= auj;
   }
   function echeancierDemarche(d) {

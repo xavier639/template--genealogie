@@ -110,16 +110,21 @@ def recaler():
     return distant
 
 
+LU = {"sha": None}  # état de la branche au moment de la lecture
+
+
 def lire():
     if not a_un_remote():
         f = fichier_local()
         return json.loads(f.read_text(encoding="utf-8")) if f.is_file() else []
+    LU["sha"] = None
     recaler()
     for ref in (f"refs/remotes/origin/{BRANCHE}", f"refs/heads/{BRANCHE}"):
         sha = ref_existe(ref)
         if not sha:
             continue
         show = git(["show", f"{sha}:{FICHIER}"])
+        LU["sha"] = sha
         if show.returncode == 0 and show.stdout.strip():
             return json.loads(show.stdout)
         return []
@@ -172,6 +177,9 @@ def ecrire(entrees, msg):
         return True
     recaler()
     parent = ref_existe(f"refs/heads/{BRANCHE}") or ref_existe(f"refs/remotes/origin/{BRANCHE}")
+    if parent != LU["sha"]:
+        print("Le verrou n'est pas pris : un autre agent vient de modifier la fiche. Relancer la commande.")
+        return False
     sha, err = _commit(contenu, msg, parent)
     if err:
         print(f"Le verrou n'est pas pris : {err}")

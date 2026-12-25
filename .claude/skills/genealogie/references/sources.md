@@ -34,6 +34,10 @@ recherche en ligne sans compte sur https://deces.matchid.io (site indépendant d
   l'arbre et jamais dans un Drive ni dans git. Si elle manque :
   `python3 outils/insee_installer.py` (procédure dans `installation.md`).
   Proposer de la retélécharger quand elle a plus de trois mois.
+- **Ancêtres proches** : `python3 outils/insee_generations.py` liste, pour les six premières
+  générations, les fiches du même nom et les naissances voisines ; `python3 outils/insee_remplir.py`
+  cherche les décès manquants (lire son aide avec `--help` avant de le lancer : il peut écrire dans
+  l'arbre).
 - **Rapprochement** : `python3 outils/rapprocher_insee.py` compare toutes les
   personnes et pistes nées après 1870 (non vivantes) au fichier. Le rapport
   `import/insee-rapport.md` classe les fiches par ressemblance (date de naissance,

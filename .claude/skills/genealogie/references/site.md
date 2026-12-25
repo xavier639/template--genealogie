@@ -68,6 +68,9 @@ qui était gardé s'efface quand l'appareil rouvre le site.
 
 ### Page hors ligne
 
+`python3 outils/hors_ligne.py` fabrique `partage/arbre_hors_ligne.html` : tout l'arbre en un seul
+fichier, images comprises, vivants compris. Ne l'envoyer qu'aux proches choisis par la personne.
+
 Sans site, un proche qui reçoit le fichier peut valider, contester et répondre : ses
 avis restent dans son navigateur, et un bouton les envoie par courriel à l'adresse
 `famille.json` → `mail_reponses` (objet « Arbre : réponses de … »). La personne te

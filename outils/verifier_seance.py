@@ -20,6 +20,10 @@ Usage : python3 outils/verifier_seance.py [JJ/MM/AAAA ...]   (défaut : aujourd'
         python3 outils/verifier_seance.py --boite-relevee      (note la relève du jour)
 Sortie : « OK » ou la liste des points à reprendre (code 1).
 """
+import sys as _sys
+for _f in (_sys.stdout, _sys.stderr):
+    if hasattr(_f, "reconfigure"):
+        _f.reconfigure(encoding="utf-8")  # console Windows : accents, → et ✓
 import datetime, json, pathlib, subprocess, sys
 
 R = pathlib.Path(__file__).resolve().parent.parent
@@ -27,19 +31,19 @@ O = R / "outils"
 auj = datetime.date.today()
 f = O / "releve_boite.json"
 if "--boite-relevee" in sys.argv:
-    f.write_text(json.dumps({"derniere_releve": str(auj)}, indent=1) + "\n")
+    f.write_text(json.dumps({"derniere_releve": str(auj)}, indent=1) + "\n", encoding="utf-8")
     sys.exit(f"Relève de la boîte notée pour le {auj:%d/%m/%Y}.")
 dates = sys.argv[1:] or [f"{auj:%d/%m/%Y}"]
 pb = []
 
 
 def run(*cmd):
-    return subprocess.run([*cmd], capture_output=True, text=True, cwd=R)
+    return subprocess.run([*cmd], capture_output=True, text=True, encoding="utf-8", cwd=R)
 
 
 # 1. Boîte (seulement si branchée)
-fam = json.loads((R / "famille.json").read_text())
-d = json.loads(f.read_text()).get("derniere_releve") if f.exists() else None
+fam = json.loads((R / "famille.json").read_text(encoding="utf-8"))
+d = json.loads(f.read_text(encoding="utf-8")).get("derniere_releve") if f.exists() else None
 if fam.get("messagerie") == "branchee" and d != str(auj):
     pb.append(f"Boîte non relevée aujourd'hui (dernière : {d or 'jamais'}) → relever, puis --boite-relevee")
 
@@ -57,12 +61,12 @@ if r.returncode or not (r.stdout.strip().splitlines() or [""])[-1].startswith("O
     pb.append("Reports journal → arbre incomplets :\n" + (r.stdout + r.stderr).strip())
 
 # 4. Page reconstruite
-if (R / "arbre.html").stat().st_mtime + 1 < (R / "arbre.json").stat().st_mtime:
+if not (R / "arbre.html").exists() or (R / "arbre.html").stat().st_mtime + 1 < (R / "arbre.json").stat().st_mtime:
     pb.append("arbre.html plus ancien qu'arbre.json → python3 outils/construire.py")
 
 # 5. Fiche de présence (seulement avec un autre agent en parallèle)
 moi = R / "moi.json"
-if moi.exists() and json.loads(moi.read_text()).get("agents_paralleles") == "oui":
+if moi.exists() and json.loads(moi.read_text(encoding="utf-8")).get("agents_paralleles") == "oui":
     r = run(sys.executable, str(O / "presence.py"), "liste")
     print("\n=== Présence des agents ===\n" + r.stdout.strip())
     if "PÉRIMÉE" in r.stdout:
@@ -73,8 +77,9 @@ st = [l for l in run("git", "status", "--porcelain").stdout.splitlines()
       if not l.endswith("outils/suivi.json")]
 if st:
     pb.append("Fichiers non commités : " + ", ".join(l[3:] for l in st))
-r = run("git", "fetch", "-q")
-if r.returncode:
+relie = run("git", "remote").stdout.strip()  # sans GitHub, rien à comparer
+r = run("git", "fetch", "-q") if relie else None
+if r and r.returncode:
     pb.append("GitHub injoignable : impossible de savoir si tout est envoyé ou si un autre a publié → "
               + ((r.stderr.strip().splitlines() or ["git fetch a échoué"])[-1]))
 behind = run("git", "rev-list", "--count", "HEAD..@{u}").stdout.strip()

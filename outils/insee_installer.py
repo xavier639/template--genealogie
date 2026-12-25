@@ -16,6 +16,9 @@ Les autres outils Insee appellent chemin_parquet(), qui lance l'installation au 
 Une ligne Insee est un index, pas une preuve : elle ne donne jamais les parents ; l'acte reste à lire.
 """
 import sys as _sys
+for _f in (_sys.stdout, _sys.stderr):
+    if hasattr(_f, "reconfigure"):
+        _f.reconfigure(encoding="utf-8")  # console Windows : accents, → et ✓
 if __name__ == "__main__" and {"-h", "--help"} & set(_sys.argv[1:]):
     print(__doc__.strip()); _sys.exit(0)
 import datetime
@@ -48,7 +51,7 @@ def installer_duckdb():
     except ImportError:
         pass
     print("Installation du module duckdb (lecture du fichier)…")
-    r = subprocess.run([sys.executable, "-m", "pip", "install", "--user", "duckdb"], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, "-m", "pip", "install", "--user", "duckdb"], capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:
         print(r.stderr[-800:])
         return False

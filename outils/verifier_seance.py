@@ -53,8 +53,8 @@ if "à relancer" in r.stdout:
 
 # 3. Reports
 r = run(sys.executable, str(O / "controle_reports.py"), *dates)
-if not r.stdout.strip().endswith("OK : dates et noms reportés sur les bonnes fiches"):
-    pb.append("Reports journal → arbre incomplets :\n" + r.stdout.strip())
+if r.returncode or not (r.stdout.strip().splitlines() or [""])[-1].startswith("OK :"):
+    pb.append("Reports journal → arbre incomplets :\n" + (r.stdout + r.stderr).strip())
 
 # 4. Page reconstruite
 if (R / "arbre.html").stat().st_mtime + 1 < (R / "arbre.json").stat().st_mtime:

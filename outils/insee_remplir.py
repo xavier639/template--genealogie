@@ -16,6 +16,7 @@ if __name__ == "__main__" and {"-h", "--help"} & set(_sys.argv[1:]):
     print(__doc__.strip()); _sys.exit(0)
 import json, os, sys, unicodedata, urllib.request
 from pathlib import Path
+from ecrire import ecrire
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from insee_installer import chemin_parquet  # noqa: E402
 PQ = chemin_parquet()
@@ -142,5 +143,5 @@ if ECRIRE:
                          "deces": {"date": ddate(r[7]), "lieu": commune(r[8]), "note": f"selon le fichier Insee des décès, acte n° {r[9]}"}},
             "certitude": cert, "pourquoi": f"Fichier Insee : même nom, même commune de naissance que {p['prenoms']} {p['nom']} ({(p.get('naissance') or {}).get('date')}), né(e) {('après le mariage des parents (' + str(mar) + ')') if mar else 'à moins de 25 ans d’écart'}. Index seulement : l'acte de naissance prouvera (ou non) les parents.",
             "sources": ["s-insee-auto"]})
-    (D / "arbre.json").write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    ecrire(D / "arbre.json", json.dumps(d, ensure_ascii=False, indent=1))
     print("arbre.json mis à jour")

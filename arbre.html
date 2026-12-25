@@ -1835,6 +1835,10 @@ p, li { text-wrap: pretty; }
   var S = new Map(D.sources.map(function (s) { return [s.id, s]; }));
   var T = new Map((D.traditions || []).map(function (t) { return [t.id, t]; }));
   var PROPS = D.propositions || [];
+  // Pistes rangées par personne visée : sans cet index, chaque remontée d'ancêtres relisait toutes les pistes.
+  var PROPS_POUR = new Map();
+  PROPS.forEach(function (x) { var l = PROPS_POUR.get(x.pour); if (l) l.push(x); else PROPS_POUR.set(x.pour, [x]); });
+  function pistesPour(id) { return PROPS_POUR.get(id) || []; }
   var PR = new Map(PROPS.map(function (x) { return [x.id, x]; }));
   var MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
   var GEN = ["", "Parents", "Grands-parents", "Arrière-grands-parents", "Trisaïeux", "Quadrisaïeux"];
@@ -1862,7 +1866,7 @@ p, li { text-wrap: pretty; }
   // Pistes de parents posées sur une personne ou sur une autre piste : une piste peut en porter d'autres au-dessus
   // d'elle, génération après génération, chacune à valider.
   function pistesParents(id) {
-    return PROPS.filter(function (x) { return x.pour === id && (x.role === "pere" || x.role === "mere" || x.role === "parent"); });
+    return pistesPour(id).filter(function (x) { return x.role === "pere" || x.role === "mere" || x.role === "parent"; });
   }
   function profondeur(r) {
     var best = new Map(), pile = [[r, 0]], max = 0;
@@ -1932,7 +1936,7 @@ p, li { text-wrap: pretty; }
   function parentDe(id, role) {
     var p = P.get(id); if (p && p[role] && (P.has(p[role]) || PR.has(p[role]))) return p[role];
     var sx = role === "pere" ? "M" : "F";
-    var x = PROPS.filter(function (y) { return y.pour === id && (y.role === role || (y.role === "parent" && (y.personne || {}).sexe === sx)); })[0];
+    var x = pistesPour(id).filter(function (y) { return (y.role === role || (y.role === "parent" && (y.personne || {}).sexe === sx)); })[0];
     return x ? x.id : null;
   }
   function quatreLignees(r) {
@@ -1970,6 +1974,8 @@ p, li { text-wrap: pretty; }
     else s = x[0];
     return (d.approx ? "vers " : "") + s;
   }
+  // « le 3 mars 1807 », « en mars 1807 », « vers 1807 »
+  function leDate(d) { return !d || !d.date ? "" : (d.approx ? "" : d.date.length > 7 ? "le " : "en ") + dateLongue(d); }
   function dateIso(t) { return t ? dateLongue({ date: t.slice(0, 10) }) : ""; }
   function lieuCourt(l) { return l ? l.replace(/\s*\(.*\)$/, "").replace(/,.*$/, "") : ""; }
   function prenom(p) { return p.prenoms ? p.prenoms.split(" ")[0] : ""; }
@@ -2204,9 +2210,9 @@ p, li { text-wrap: pretty; }
   function notePereInconnu(p) { return typeof p.pereInconnu === "string" ? p.pereInconnu : "Enfant naturel : aucun acte ne nomme le père."; }
   // Un parent inconnu mais proposé en piste s'affiche en case « piste », avec ses boutons ✓ / ✗.
   function pisteDe(id, sexe) {
-    var l = PROPS.filter(function (x) {
+    var l = pistesPour(id).filter(function (x) {
       var r = x.role, sx = (x.personne || {}).sexe;
-      return x.pour === id && (r === (sexe === "M" ? "pere" : "mere") || (r === "parent" && sx === sexe));
+      return (r === (sexe === "M" ? "pere" : "mere") || (r === "parent" && sx === sexe));
     }).sort(function (a, b) { return b.certitude - a.certitude; });
     return l.length ? { piste: l[0], autres: l.length - 1 } : null;
   }
@@ -2354,21 +2360,6 @@ p, li { text-wrap: pretty; }
     });
   }
   // « né(e) à…, marié(e) à…, mort(e) à… » : lisible d'un coup d'œil.
-  function lignesLieux(p, droite, extra) {
-    var f = p.sexe === "F" ? "e" : "", l = [];
-    var n = lieuCourt(p.naissance && p.naissance.lieu), d = lieuCourt(p.deces && p.deces.lieu);
-    var m = conjointsDe(p).map(function (c) { return lieuCourt(c.lieu); }).filter(Boolean)[0] || lieuCourt(p.union && (p.union.match(/\(([^,)]+)/) || [])[1]);
-    function a(v) { return /^Le /.test(v) ? "au " + v.slice(3) : /^Les /.test(v) ? "aux " + v.slice(4) : "à " + v; }
-    if (n) l.push("né" + f + " " + a(n));
-    if (m) l.push("marié" + f + " " + a(m));
-    if (d) l.push("mort" + f + " " + a(d));
-    if (extra) l.push(extra);
-    if (!l.length) l.push(" ");
-    var tete = l.slice(0, -1).map(function (t) { return '<span class="lieu" title="' + esc(t) + '">' + esc(t) + "</span>"; }).join("");
-    var der = l[l.length - 1];
-    return (tete ? '<span class="lieux">' + tete + "</span>" : "")
-      + '<span class="l"><span class="lieu" title="' + esc(der) + '">' + esc(der) + "</span>" + droite + "</span>";
-  }
 
   function boitePiste(n, st) {
     var x = n.piste, pe = x.personne || {}, v = verdictDe(x.id);
@@ -2395,12 +2386,6 @@ p, li { text-wrap: pretty; }
   // Personnes proposées dans la liste déroulante : celles prouvées, probables ou connues de la famille (pas les hypothèses).
   var VALIDES = D.personnes.filter(function (p) { return /^(prouve|probable|famille)$/.test(p.fiabilite || "") || p.valide_claude; })
     .sort(function (a, b) { return ((a.nom || "") + " " + (a.prenoms || "")).localeCompare((b.nom || "") + " " + (b.prenoms || ""), "fr"); });
-  function optionsPersonnes(sel, vide) {
-    return (vide ? '<option value="">' + esc(vide) + "</option>" : "") + VALIDES.map(function (p) {
-      var a = annee(p.naissance);
-      return '<option value="' + esc(p.id) + '"' + (p.id === sel ? " selected" : "") + ">" + esc((p.nom || "").toUpperCase() + " " + (p.prenoms || "") + (a ? " (" + a + ")" : "")) + "</option>";
-    }).join("");
-  }
   // Champ de recherche avec suggestions : on tape le début ou la totalité d'un prénom ou d'un nom,
   // sans se soucier des accents ni des majuscules ; flèches pour choisir, Entrée pour valider, Échap pour fermer.
   function sansAccent(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
@@ -2459,7 +2444,7 @@ p, li { text-wrap: pretty; }
   function freresDe(id) {
     var l = [];
     if (P.has(id)) fratrie(id).forEach(function (q) { l.push({ id: q }); });
-    PROPS.filter(function (y) { return y.pour === id && y.role === "fratrie"; }).forEach(function (y) { l.push({ piste: y }); });
+    pistesPour(id).filter(function (y) { return y.role === "fratrie"; }).forEach(function (y) { l.push({ piste: y }); });
     return l;
   }
   function cleNoeud(n) { return n.piste ? n.piste.id : n.id; }
@@ -2705,7 +2690,7 @@ p, li { text-wrap: pretty; }
         + "<title>" + esc(lab) + "</title>"
         + '<path d="' + secteur(rIn(s.g), rOut(s.g), t0, t1) + '"/>' + texte(lignes, s.g, t0, t1)
         + (s.p && aAnecdote(s.p) ? '<circle class="marque-anec" r="3.5" cx="' + (cx + (rOut(s.g) - 7) * Math.sin((t0 + t1) / 2)).toFixed(1) + '" cy="' + (cy - (rOut(s.g) - 7) * Math.cos((t0 + t1) / 2)).toFixed(1) + '"/>' : "") + "</g>";
-      if (s.p && s.p.id === choisi) dernier = el; else h += el;
+      if (s.p && s.p.id === choisi) dernier += el; else h += el;
     });
     var pr = P.get(racine), vr = verdictDe(racine);
     var centre = '<g class="seg centre ' + esc(pr.branche) + (vr === "valide" ? " validee" : vr === "invalide" ? " contestee" : "") + (racine === choisi ? " sel" : "") + '" data-seg="1" data-id="' + esc(racine) + '" data-k="1" tabindex="0" role="button" aria-label="' + esc(nomTexte(pr) + ", au centre") + '">'
@@ -3211,7 +3196,7 @@ p, li { text-wrap: pretty; }
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
     });
   });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") fermerFiche(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !document.querySelector("dialog[open]")) fermerFiche(); });
   // Clic sur une case : le fil de la recherche (« ancêtre de …, à n générations »)
   // s'affiche aussi, de la personne au centre jusqu'à la case cliquée, sans déplacer l'arbre.
   // Frère ou sœur d'un ancêtre : le fil va jusqu'à cet ancêtre. Ni l'un ni l'autre : pas de fil.
@@ -3320,8 +3305,10 @@ p, li { text-wrap: pretty; }
     // Un clic ✓ / ✗ seul garde le commentaire et les pièces déjà envoyés ; le brouillon ne part qu'avec « Envoyer ».
     var pcs = commentaire === undefined ? (a.pieces || []) : (PIECES["avis:" + id] || []);
     if (pcs.length) doc.pieces = pcs.slice();
-    ref.set(doc)
-      .then(function () { if (commentaire !== undefined) envoye("avis:" + id); fin(); }, function (e) { signaler(e); fin(); });
+    var ecrit;
+    if (commentaire === undefined && SUR_SITE) { delete doc.commentaire; delete doc.pieces; ecrit = ref.update(doc); }
+    else ecrit = ref.set(doc);
+    ecrit.then(function () { if (commentaire !== undefined) envoye("avis:" + id); fin(); }, function (e) { signaler(e); fin(); });
   }
   function ecrireReponse(qid, texte) {
     var cle = "q:" + qid;
@@ -3329,7 +3316,8 @@ p, li { text-wrap: pretty; }
     var ref = DB.collection("reponses-par").doc(qid + "~" + (UID || "inconnu"));
     enCours.add(cle); rafraichir();
     var fin = function () { enCours.delete(cle); rafraichir(); };
-    ref.set({ question: qid, texte: texte.trim(), maj: new Date().toISOString(), par: UID || "" }).then(fin, function (e) { signaler(e); fin(); });
+    ref.set({ question: qid, texte: texte.trim(), maj: new Date().toISOString(), par: UID || "" })
+      .then(function () { if (REPB[qid] === texte) delete REPB[qid]; fin(); }, function (e) { signaler(e); fin(); });
   }
   function signaler(e) {
     if (e && e.code === "invalid_argument") { PEUT = false; etat("Tu peux lire cette page, mais pas y enregistrer d'avis.", true); }
@@ -3340,7 +3328,7 @@ p, li { text-wrap: pretty; }
     if (b) { if (!b.disabled) ecrireAvis(b.getAttribute("data-cible"), b.getAttribute("data-verdict")); return; }
     b = e.target.closest("[data-commentaire]");
     if (b) {
-      var id = b.getAttribute("data-commentaire"), t = document.getElementById("com-" + id), et = document.querySelector('[data-envoi-etat="avis:' + id + '"]');
+      var id = b.getAttribute("data-commentaire"), carte = b.closest(".carte-v, #fiche") || document, t = carte.querySelector('[id="com-' + id + '"]'), et = carte.querySelector('[data-envoi-etat="avis:' + id + '"]');
       if (VOIX["avis:" + id]) { if (et) et.textContent = "Garde ou jette d'abord ton enregistrement de voix."; return; }
       if (DEPOTS) { if (et) et.textContent = "Attends la fin de l'envoi des fichiers."; return; }
       ecrireAvis(id, undefined, t ? t.value : ""); return;
@@ -3396,6 +3384,7 @@ p, li { text-wrap: pretty; }
       if (pasMoi) pasMoi.addEventListener("click", function () { document.getElementById("r-moi").hidden = true; document.getElementById("r-choix").hidden = false; document.getElementById("r-auteur").focus(); });
       zone.addEventListener("click", function (e) {
         var b = e.target.closest("[data-recit-modif]");
+        if (b && AENV.recit) { document.getElementById("r-etat").textContent = "Envoie ou efface d'abord le texte en cours, sinon il serait remplacé."; document.getElementById("form-recit").scrollIntoView({ behavior: "smooth" }); return; }
         if (b) { remplirForm(b.getAttribute("data-recit-modif")); document.getElementById("form-recit").scrollIntoView({ behavior: "smooth" }); return; }
         b = e.target.closest("[data-recit-suppr]");
         // Suppression en deux clics (pas de boîte de dialogue, qui interromprait la saisie).
@@ -3461,16 +3450,19 @@ p, li { text-wrap: pretty; }
       maj: new Date().toISOString(), cree: ancien.cree || new Date().toISOString(), par: UID || "" };
     // On garde les marques de suivi posées par la personne ou par Claude (pris en compte dans l'arbre).
     if (ancien.integre) { doc.integre = ancien.integre; doc.integre_note = ancien.integre_note || ""; }
-    etatR.textContent = "Enregistrement…";
+    var bouton = document.getElementById("r-envoyer"); if (bouton.disabled) return;
+    etatR.textContent = "Enregistrement…"; bouton.disabled = true;
     DB.collection("recits-par").doc(id).set(doc).then(function () {
+      bouton.disabled = false;
       remplirForm(null); envoye("recit"); etatR.className = "ok"; etatR.textContent = "✓ Envoyé, visible par la famille dans « Témoignages déjà reçus », juste en dessous.";
-    }, function (e) { etatR.textContent = ""; signaler(e); });
+    }, function (e) { bouton.disabled = false; etatR.textContent = ""; signaler(e); });
   }
 
   // ---------- Pièces jointes : photos, audios, documents ----------
   // Déposées sur le site de la famille (/api/piece), par morceaux de 1 Mo. Chaque zone « data-pieces="<clé>" »
   // tient sa liste dans PIECES[clé] ; le document enregistré (souvenir, réponse à une démarche) en garde la copie.
   function copiePieces(l) { return (l || []).map(function (o) { return Object.assign({}, o); }); }
+  var REPB = {}, DEMB = {}; // réponses aux questions et suivis de démarches en cours de saisie
   var AENV = {}, BROU = {}, ENVOK = {}, VOIX = {}, SALE = {}, MSG_ATTENTE = "Pas encore envoyé : clique sur le bouton vert.";
   var IMPR_PAR = new Map(); // bordereaux des impressions (site : collection « impressions-par »)
   var SUR_SITE = false, PIECES = {}, DEPOTS = 0, MORCEAU = 1000000, PIECE_MAX = 25 * MORCEAU;
@@ -3584,6 +3576,7 @@ p, li { text-wrap: pretty; }
       return;
     }
     if (m) { BROU[m[1]] = el.value; marquer("avis:" + m[1]); return; }
+    if (/^rep-/.test(el.id || "")) { REPB[el.id.slice(4)] = el.value; return; }
     if (el.id === "r-texte") { marquer("recit"); return; }
     var f = el.closest && el.closest("[data-dem-form]"); if (f) marquer("dem:" + f.getAttribute("data-dem-form"));
   });
@@ -3714,7 +3707,10 @@ p, li { text-wrap: pretty; }
     demarrerMicro(zone, b);
   });
   function demarrerMicro(zone, b) {
+    if (b.disabled) return;
+    b.disabled = true; // un second clic pendant la demande d'autorisation lançait un second enregistrement
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (flux) {
+      b.disabled = false;
       var bouts = [], debut = Date.now(), rec = MICRO = new MediaRecorder(flux);
       var tic = setInterval(function () { var s = Math.round((Date.now() - debut) / 1000); b.textContent = "■ Arrêter l'enregistrement (" + Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2) + ")"; }, 500);
       rec.ondataavailable = function (ev) { if (ev.data.size) bouts.push(ev.data); };
@@ -3727,7 +3723,7 @@ p, li { text-wrap: pretty; }
       };
       rec.start();
       b.textContent = "■ Arrêter l'enregistrement (0:00)";
-    }, function () { var et = zone.querySelector("[data-piece-etat]"); if (et) et.textContent = "Le micro n'est pas autorisé sur cet appareil : enregistre avec ton téléphone, puis joins le fichier."; });
+    }, function () { b.disabled = false; var et = zone.querySelector("[data-piece-etat]"); if (et) et.textContent = "Le micro n'est pas autorisé sur cet appareil : enregistre avec ton téléphone, puis joins le fichier."; });
   }
 
   // ---------- Démarches : courriers aux mairies et aux archives, messages à la famille ----------
@@ -3828,7 +3824,13 @@ p, li { text-wrap: pretty; }
     var zone = document.getElementById("demarches"); if (!zone) return;
     var a = document.activeElement;
     // On ne redessine pas pendant une saisie ou un dépôt de fichier (la page se rafraîchit toutes les 30 secondes).
-    if (zone.dataset.fait && (DEPOTS || MICRO || (zone.contains(a) && /TEXTAREA|INPUT/.test(a.tagName)))) return;
+    if (DEPOTS || MICRO) return;
+    Array.prototype.forEach.call(zone.querySelectorAll("[data-dem-form]"), function (f) {
+      var id = f.getAttribute("data-dem-form"); if (!AENV["dem:" + id]) { delete DEMB[id]; return; }
+      var c = f.querySelector('input[type="radio"]:checked');
+      DEMB[id] = { etat: c ? c.value : "", date: f.querySelector('[name="date"]').value, reponse: f.querySelector('[name="reponse"]').value };
+    });
+    if (zone.dataset.fait && ( (zone.contains(a) && /TEXTAREA|INPUT/.test(a.tagName)))) return;
     var ouverts = Array.prototype.map.call(zone.querySelectorAll("details[open]"), function (x) { return x.getAttribute("data-dem"); });
     var familles = []; DEMARCHES.forEach(function (d) { if (familles.indexOf(d.famille) < 0) familles.push(d.famille); });
     var h = '<div><h2>Démarches : les courriers à envoyer</h2><p class="info">Certains actes ne sont pas en ligne : il faut les demander à une mairie ou à un service d\'archives. C\'est gratuit, et chacun peut le faire pour sa branche. Choisis une démarche, copie le courrier, envoie-le, puis dis ici où tu en es. Quand la réponse arrive, note-la ou joins sa photo : ' + esc(AUTEUR) + ' l\'ajoute à l\'arbre.</p></div>';
@@ -3847,8 +3849,15 @@ p, li { text-wrap: pretty; }
       });
     });
     zone.innerHTML = h; zone.dataset.fait = "1";
-    DEMARCHES.forEach(function (d) { var moi = suivis(d.id).filter(function (s) { return s.moi; })[0]; PIECES["dem:" + d.id] = ((moi && moi.d.pieces) || []).slice(); });
+    DEMARCHES.forEach(function (d) { if (AENV["dem:" + d.id]) return; var moi = suivis(d.id).filter(function (s) { return s.moi; })[0]; PIECES["dem:" + d.id] = ((moi && moi.d.pieces) || []).slice(); });
     ouverts.forEach(function (id) { var x = zone.querySelector('details[data-dem="' + id + '"]'); if (x) x.open = true; });
+    Array.prototype.forEach.call(zone.querySelectorAll("[data-dem-form]"), function (f) {
+      var b = DEMB[f.getAttribute("data-dem-form")]; if (!b) return;
+      f.querySelector('[name="date"]').value = b.date; f.querySelector('[name="reponse"]').value = b.reponse;
+      Array.prototype.forEach.call(f.querySelectorAll('input[type="radio"]'), function (c) { c.checked = c.value === b.etat; });
+      Array.prototype.forEach.call(f.querySelectorAll("[data-dem-si]"), function (x) { x.hidden = x.getAttribute("data-dem-si").split(" ").indexOf(b.etat) < 0; });
+      majBouton("dem:" + f.getAttribute("data-dem-form"));
+    });
     dessinerZones(zone);
   }
   function majNbDemarches() {
@@ -3890,12 +3899,14 @@ p, li { text-wrap: pretty; }
     e.preventDefault();
     var id = f.getAttribute("data-dem-form"), note = f.querySelector("[data-dem-note]"), coche = f.querySelector('input[type="radio"]:checked');
     if (!DB || !PEUT || !UID) return;
+    if (DEPOTS) { note.textContent = "Attends la fin de l'envoi des fichiers."; return; }
+    if (VOIX["dem:" + id]) { note.textContent = "Garde ou jette d'abord ton enregistrement de voix."; return; }
     var etatD = coche ? coche.value : "", ref = DB.collection("demarches-par").doc(id + "~" + UID);
     var doc = { demarche: id, etat: etatD, date_envoi: f.querySelector('[name="date"]').value || "", reponse: f.querySelector('[name="reponse"]').value.trim(),
       pieces: PIECES["dem:" + id] || [], nom: monPrenom(), maj: new Date().toISOString(), par: UID };
     note.textContent = "Enregistrement…";
     (etatD || doc.reponse || doc.pieces.length ? ref.set(doc) : ref.delete()).then(function () {
-      envoye("dem:" + id); document.activeElement && document.activeElement.blur(); note.textContent = "C'est noté, merci."; dessinerDemarches(); majNbDemarches();
+      envoye("dem:" + id); delete DEMB[id]; document.activeElement && document.activeElement.blur(); note.textContent = "C'est noté, merci."; dessinerDemarches(); majNbDemarches();
       var n2 = document.querySelector('[data-dem-form="' + id + '"] [data-dem-note]'); if (n2) n2.textContent = "C'est noté, merci.";
     }, function (err) { note.textContent = ""; signaler(err); });
   });
@@ -3919,8 +3930,8 @@ p, li { text-wrap: pretty; }
   }
   function cartePiste(x) {
     var pe = x.personne, v = verdictDe(x.id), f = pe.sexe === "F" ? "e" : "";
-    var details = [pe.naissance && "né" + f + " le " + dateLongue(pe.naissance) + (pe.naissance.lieu ? " à " + pe.naissance.lieu : ""),
-      pe.deces && "mort" + f + " le " + dateLongue(pe.deces) + (pe.deces.lieu ? " à " + pe.deces.lieu : ""),
+    var details = [pe.naissance && "né" + f + " " + leDate(pe.naissance) + (pe.naissance.lieu ? " à " + pe.naissance.lieu : ""),
+      pe.deces && "mort" + f + " " + leDate(pe.deces) + (pe.deces.lieu ? " à " + pe.deces.lieu : ""),
       pe.union && "conjoint : " + pe.union, pe.profession].filter(Boolean).join(" ; ");
     return '<article class="carte-v piste ' + v + '">'
       + "<div><h3>" + nomHtml(pe, true) + "</h3>"
@@ -3940,15 +3951,24 @@ p, li { text-wrap: pretty; }
       + zoneAvis(p.id) + "</article>";
   }
   // Frères et sœurs : même père ou même mère connus, ou lien déclaré dans « fratrie ».
+  var FRATRIES = null; // personne -> frères et sœurs, dans l'ordre de l'arbre ; construit une fois
   function fratrie(id) {
-    var p = P.get(id), r = [];
-    D.personnes.forEach(function (q) {
-      if (q.id === id) return;
-      var commun = (p.pere && q.pere === p.pere) || (p.mere && q.mere === p.mere);
-      var declare = (p.fratrie || []).indexOf(q.id) >= 0 || (q.fratrie || []).indexOf(id) >= 0;
-      if (commun || declare) r.push(q.id);
-    });
-    return r;
+    if (!FRATRIES) {
+      var rang = new Map(), par = new Map(), liens = new Map();
+      var lier = function (a, b) { if (a !== b && liens.has(a) && rang.has(b)) liens.get(a).add(b); };
+      D.personnes.forEach(function (q, i) { rang.set(q.id, i); liens.set(q.id, new Set()); });
+      D.personnes.forEach(function (q) {
+        [["pere", q.pere], ["mere", q.mere]].forEach(function (x) {
+          if (!x[1]) return;
+          var c = x[0] + x[1]; if (!par.has(c)) par.set(c, []); par.get(c).push(q.id);
+        });
+        (q.fratrie || []).forEach(function (f) { lier(q.id, f); lier(f, q.id); });
+      });
+      par.forEach(function (l) { l.forEach(function (a) { l.forEach(function (b) { lier(a, b); }); }); });
+      FRATRIES = new Map();
+      liens.forEach(function (s, k) { FRATRIES.set(k, Array.from(s).sort(function (a, b) { return rang.get(a) - rang.get(b); })); });
+    }
+    return (FRATRIES.get(id) || []).slice();
   }
   // Vignettes : sur le site, une copie légère (mini/…, posée par construire_site.py) ; l'image entière sinon.
   var MINI = /*__MINI__*/false;
@@ -4122,7 +4142,7 @@ p, li { text-wrap: pretty; }
     var l = [], p = P.get(id), x = PR.get(id);
     if (p) [p.pere, p.mere].forEach(function (q) { if (q && (P.has(q) || PR.has(q))) l.push(q); });
     if (x && x.role === "fratrie") return parentsDe(x.pour);
-    PROPS.forEach(function (y) { if (y.pour === id && (y.role === "pere" || y.role === "mere" || y.role === "parent")) l.push(y.id); });
+    pistesParents(id).forEach(function (y) { l.push(y.id); });
     return l;
   }
   function montee(id) {
@@ -4180,16 +4200,26 @@ p, li { text-wrap: pretty; }
     if (!best) return null;
     return { texte: libelle(best.a, best.b, sexeDe(id) === "F"), commun: best.a && best.b ? best.anc : null };
   }
+  var CITE_PAR = null; // personne -> fiches qui la citent comme conjoint
   function conjointsTous(id) {
     var l = [], p = P.get(id), x = PR.get(id);
     if (p) conjointsDe(p).forEach(function (c) { l.push(c.id); });
     if (x && x.role === "conjoint") l.push(x.pour);
-    PROPS.forEach(function (y) { if (y.pour === id && y.role === "conjoint") l.push(y.id); });
-    D.personnes.forEach(function (q) { conjointsDe(q).forEach(function (c) { if (c.id === id && l.indexOf(q.id) < 0) l.push(q.id); }); });
+    pistesPour(id).forEach(function (y) { if (y.role === "conjoint") l.push(y.id); });
+    if (!CITE_PAR) {
+      CITE_PAR = new Map();
+      D.personnes.forEach(function (q) { conjointsDe(q).forEach(function (c) { var m = CITE_PAR.get(c.id); if (m) m.push(q.id); else CITE_PAR.set(c.id, [q.id]); }); });
+    }
+    (CITE_PAR.get(id) || []).forEach(function (q) { if (l.indexOf(q) < 0) l.push(q); });
     return l;
   }
   function nomCourt(id) { var x = P.get(id) || (PR.get(id) || {}).personne; return x ? nomTexte(x) : ""; }
+  var PARENTES = new Map(); // les liens ne changent pas tant que la page est ouverte
   function parente(id) {
+    if (!PARENTES.has(id)) PARENTES.set(id, calculerParente(id));
+    return PARENTES.get(id);
+  }
+  function calculerParente(id) {
     var base = D.racine, nomBase = prenom(P.get(base) || {}) || "la racine";
     if (id === base) return "";
     var r = parenteAvec(id, base, MONTEE_RACINE);
@@ -4249,11 +4279,11 @@ p, li { text-wrap: pretty; }
     var n = ids.filter(function (i) { return etatNouveau(i, depuis) === "nouveau"; }).length;
     return '<section class="nouveautes"><h2>Quoi de neuf depuis le ' + esc(dateIso(depuis)) + "</h2>"
       + '<p class="intro">' + n + " ajout" + (n > 1 ? "s" : "") + ", " + (ids.length - n) + " fiche" + (ids.length - n > 1 ? "s" : "") + " modifiée" + (ids.length - n > 1 ? "s" : "") + ".</p>"
-      + '<ul class="liens">' + ids.map(function (i) {
+      + '<ul class="liens">' + ids.slice(0, VAL_MAX).map(function (i) {
         var e = etatNouveau(i, depuis);
         return '<li><span class="puce neuf">' + (e === "nouveau" ? "Nouveau" : "Modifié") + "</span> " + lienSeul(i)
           + (parente(i) ? ' <span class="date">' + esc(parente(i)) + "</span>" : "") + "</li>";
-      }).join("") + "</ul>"
+      }).join("") + "</ul>" + suiteValider(ids.length)
       + '<p><button class="bouton" id="tout-vu">J\'ai tout vu</button></p></section>';
   }
   document.addEventListener("click", function (e) {
@@ -4421,7 +4451,7 @@ p, li { text-wrap: pretty; }
       h += "<li><b>" + r[1] + "</b> " + (p[r[0]] ? lienP(p[r[0]]) : x ? lignePiste(x) : '<span class="manque">à trouver</span>') + "</li>";
     });
     conjointsDe(p).forEach(function (c) {
-      var m = [c.note, c.date ? "mariés le " + dateLongue({ date: c.date }) : "", c.lieu ? "à " + c.lieu : ""].filter(Boolean).join(", ");
+      var m = [c.note, c.date ? "mariés " + leDate({ date: c.date }) : "", c.lieu ? "à " + c.lieu : ""].filter(Boolean).join(", ");
       h += "<li><b>" + (P.get(c.id) && P.get(c.id).sexe === "F" ? "Épouse" : P.get(c.id) && P.get(c.id).sexe === "M" ? "Époux" : "Conjoint") + "</b> " + lienP(c.id) + (m ? ' <span class="manque">(' + esc(m) + ")</span>" : "") + "</li>";
     });
     (enfants.get(id) || []).forEach(function (k) { h += "<li><b>" + (P.get(k).sexe === "F" ? "Fille" : "Fils") + "</b> " + lienP(k) + "</li>"; });
@@ -4565,7 +4595,14 @@ p, li { text-wrap: pretty; }
   });
 
   // ---------- À valider ----------
+  // L'onglet n'est dessiné que s'il est ouvert, et par paquets : tout dessiner (plus de 100 000 éléments) figeait les téléphones.
+  var VAL_PAS = 40, VAL_MAX = VAL_PAS;
+  function suiteValider(n) { return n > VAL_MAX ? '<p><button type="button" class="bouton" data-val-plus>Voir la suite (' + (n - VAL_MAX) + ")</button></p>" : ""; }
   function dessinerValider() {
+    var reste = function (x) { return garde(x.id) && !monVerdict(x.id); };
+    var n = PROPS.filter(reste).length + D.personnes.filter(reste).length;
+    document.getElementById("nb-v").textContent = n ? String(n) : "";
+    if (document.getElementById("vue-valider").hidden) { document.getElementById("pile-valider").innerHTML = ""; return; }
     var pistes = PROPS.filter(function (x) { return garde(x.id); }).sort(function (a, b) { return (monVerdict(a.id) ? 1 : 0) - (monVerdict(b.id) ? 1 : 0) || b.certitude - a.certitude; });
     var gens = D.personnes.filter(function (p) { return garde(p.id) && !monVerdict(p.id); }).sort(function (a, b) { return a.certitude - b.certitude; });
     var faits = D.personnes.filter(function (p) { return garde(p.id) && monVerdict(p.id); });
@@ -4575,19 +4612,19 @@ p, li { text-wrap: pretty; }
         return "<li>" + lienSeul(i) + ' <span class="date">' + esc(ALERTES[i].join(" ; ")) + "</span></li>";
       }).join("") + "</ul></section>" : "")
       + '<p class="intro">Pour chaque personne, je donne ma certitude et sa raison. Clique ✓ si c\'est juste, ✗ sinon, avec un commentaire si tu veux. Chacun a son propre avis, signé de son nom ; je relis ceux de toute la famille à chaque séance et je corrige l\'arbre. Un deuxième clic sur le même bouton annule ton avis.</p>'
-      + (pistes.length ? "<h2>Pistes trouvées dans les registres</h2>" + pistes.map(cartePiste).join("") : "")
-      + (gens.length ? "<h2>Personnes de l'arbre, de la moins sûre à la plus sûre</h2>" + gens.map(cartePersonne).join("") : "")
-      + (faits.length ? "<h2>Déjà passées en revue par toi</h2>" + faits.map(cartePersonne).join("") : "")));
+      + (pistes.length ? "<h2>Pistes trouvées dans les registres</h2>" + pistes.slice(0, VAL_MAX).map(cartePiste).join("") + suiteValider(pistes.length) : "")
+      + (gens.length ? "<h2>Personnes de l'arbre, de la moins sûre à la plus sûre</h2>" + gens.slice(0, VAL_MAX).map(cartePersonne).join("") + suiteValider(gens.length) : "")
+      + (faits.length ? "<h2>Déjà passées en revue par toi</h2>" + faits.slice(0, VAL_MAX).map(cartePersonne).join("") + suiteValider(faits.length) : "")));
     document.getElementById("pile-valider").innerHTML = h;
-    var n = pistes.filter(function (x) { return !monVerdict(x.id); }).length + gens.length;
-    document.getElementById("nb-v").textContent = n ? String(n) : "";
   }
   document.getElementById("pile-valider").addEventListener("click", function (e) {
+    if (e.target.closest("[data-val-plus]")) { VAL_MAX += VAL_PAS; dessinerValider(); return; }
     var b = e.target.closest(".lien-p[data-id]"); if (b) allerA(b.getAttribute("data-id"), true);
   });
 
   // ---------- Liste ----------
   function dessinerListe() {
+    if (document.getElementById("vue-liste").hidden) return;
     var rows = D.personnes.slice().sort(function (a, b) {
       return a.nom.localeCompare(b.nom, "fr") || (annee(a.naissance) || "9").localeCompare(annee(b.naissance) || "9");
     }).map(function (p) {
@@ -4698,7 +4735,7 @@ p, li { text-wrap: pretty; }
         + '<div class="qui">' + (q.personnes || []).map(function (id) { return lienSeul(id); }).join("") + "</div>";
       if (ouverte || toutes.length || r.texte) {
         h += '<div class="rep"><label class="info" for="rep-' + esc(q.id) + '">' + (r.texte ? "Ta réponse (tu peux la corriger)" : "Ta réponse") + '</label>'
-          + '<textarea id="rep-' + esc(q.id) + '"' + off + ">" + esc(r.texte || "") + "</textarea>"
+          + '<textarea id="rep-' + esc(q.id) + '"' + off + ">" + esc(REPB[q.id] != null ? REPB[q.id] : (r.texte || "")) + "</textarea>"
           + '<div><button class="bouton" data-reponse="' + esc(q.id) + '"' + off + ">Enregistrer ma réponse</button></div>"
           + (r.maj ? '<div class="info">Enregistrée le ' + esc(dateIso(r.maj)) + ".</div>" : "")
           + toutes.filter(function (x) { return x.uid !== UID; }).map(function (x) {
@@ -4755,7 +4792,7 @@ p, li { text-wrap: pretty; }
     ["Niort", 46.323, -0.459, 4], ["Cahors", 44.448, 1.441, 4], ["Gap", 44.559, 6.079, 4], ["Bourges", 47.081, 2.399, 4]
   ];
   function seuilVille(rang) { return [0, 9, 1.6, 0.8, 0.42][rang]; }
-  var CARTE_EPOQUES = [["", "Toutes époques"], ["-1800", "Avant 1800"], ["1800-1899", "XIXᵉ"], ["1900-", "Depuis 1900"]];
+  var CARTE_EPOQUES = [["", "Toutes époques"], ["-1799", "Avant 1800"], ["1800-1899", "XIXᵉ"], ["1900-", "Depuis 1900"]];
   var TYPES = [["", "Tout"], ["n", "Naissances"], ["m", "Mariages"], ["d", "Décès"]];
   var COUL = { paternelle: "var(--pat)", maternelle: "var(--mat)", conjoint: "var(--conj)", racine: "var(--tampon)", alliance: "var(--encre-2)",
     "f-1": "var(--f-1)", "f-2": "var(--f-2)", "f-3": "var(--f-3)", "f-4": "var(--f-4)" };
@@ -5028,7 +5065,7 @@ p, li { text-wrap: pretty; }
       if (!sv.dataset.vide) { sv.dataset.vide = "1"; sv.innerHTML = '<div class="accueil-vide"><h2>Rien ici pour l\'instant.</h2><p>' + esc(VUES_VIDES[v]) + "</p></div>"; }
       return;
     }
-    if (v === "carte") dessinerCarte();
+    if (v === "carte") dessinerCarte(); else fluxStop();
     if (v === "histoires") { dessinerHistoires(); dessinerActivite(); }
     if (v === "heros") dessinerHeros();
     if (v === "motifs") dessinerMotifs();
@@ -5036,6 +5073,7 @@ p, li { text-wrap: pretty; }
     if (v === "raconter") dessinerRaconter();
     if (v === "demarches") dessinerDemarches();
     if (v === "valider") dessinerValider();
+    if (v === "liste") dessinerListe();
     if (v === "questions") dessinerQuestions();
     if (v === "arbre" && !arbreCadre) { arbreCadre = true; requestAnimationFrame(function () { vueDepart(false); }); }
     if (!HASH_LOCK) ecrireHash(v, v === "arbre" && document.getElementById("fiche").classList.contains("ouverte") ? choisi : null, null);
@@ -5187,10 +5225,13 @@ p, li { text-wrap: pretty; }
     e.preventDefault(); if (!DB || !PEUT) return;
     var et = document.getElementById("ph-qui-etat"), noms = document.getElementById("ph-noms").value.trim(), quand = document.getElementById("ph-quand").value.trim(), f = e.target.querySelector('[name="ph-qui-fam"]:checked');
     if (!PH.pers.length && !noms && !quand && !(f && f.value)) { et.textContent = "Choisis une personne, ou écris qui c'est."; return; }
-    var id = PH.doc || phCle(), anc = PHOTOS_PAR.get(id) || {}, t = new Date().toISOString();
-    et.textContent = "Enregistrement…";
-    DB.collection("photos-par").doc(id).set({ fichiers: PH.cibles.map(function (o) { return o.src; }), personnes: PH.pers, noms: noms, quand: quand, lignee: f ? f.value : "", maj: t, cree: anc.cree || t, par: UID || "" })
-      .then(function () { PH.cibles.forEach(function (o) { PH.sel.delete(o.src); }); phFermer(); dessinerPhotos(true); }, function (er) { et.textContent = "Pas enregistré. Réessaie dans un instant."; signaler(er); });
+    if (PH.envoi) return;
+    var cibles = PH.cibles.map(function (o) { return o.src; }), anc = PHOTOS_PAR.get(PH.doc) || {}, t = new Date().toISOString();
+    var reste = (anc.fichiers || []).filter(function (s) { return cibles.indexOf(s) < 0; }), vieux = PH.doc, id = vieux && !reste.length ? vieux : phCle();
+    et.textContent = "Enregistrement…"; PH.envoi = true;
+    DB.collection("photos-par").doc(id).set({ fichiers: cibles, personnes: PH.pers, noms: noms, quand: quand, lignee: f ? f.value : "", maj: t, cree: anc.cree || t, par: UID || "" })
+      .then(function () { return vieux && reste.length ? DB.collection("photos-par").doc(vieux).update({ fichiers: reste }) : null; })
+      .then(function () { PH.envoi = false; PH.cibles.forEach(function (o) { PH.sel.delete(o.src); }); phFermer(); dessinerPhotos(true); }, function (er) { PH.envoi = false; et.textContent = "Pas enregistré. Réessaie dans un instant."; signaler(er); });
   });
   document.getElementById("photos").addEventListener("click", function (e) {
     var b = e.target.closest(".lien-p[data-id]"); if (b) { allerA(b.getAttribute("data-id"), true); return; }
@@ -5224,11 +5265,13 @@ p, li { text-wrap: pretty; }
     if (!c) { et.textContent = "Dis si tu sais qui est dessus."; return; }
     if (!f) { et.textContent = c.value === "oui" ? "Dis de quelle famille sont ces personnes." : "Dis quelle famille te les a données."; return; }
     if (c.value === "oui" && l.some(function (p) { return /^image\//.test(p.type || "") && !(p.description || "").trim(); })) { et.textContent = "Écris sous chaque photo qui est dessus, ou réponds « Non »."; return; }
-    var t = new Date().toISOString(); et.textContent = "Enregistrement…";
+    if (PH.envoi) return;
+    var t = new Date().toISOString(); et.textContent = "Enregistrement…"; PH.envoi = true;
     DB.collection("photos-par").doc(phCle()).set({ pieces: l.slice(), connu: c.value === "oui", lignee: f.value, maj: t, cree: t, par: UID || "" }).then(function () {
+      PH.envoi = false;
       PIECES.photos = []; envoye("photos"); e.target.reset(); document.getElementById("ph-fam-champ").hidden = true; dessinerZones(document.getElementById("ph-depot"));
       et.classList.add("ok"); et.textContent = "✓ Envoyé. " + (c.value === "oui" ? "Tes photos sont dans leur lignée." : "Tes photos sont dans « À identifier »."); dessinerPhotos(true);
-    }, function (er) { et.textContent = "Pas enregistré. Réessaie dans un instant."; signaler(er); });
+    }, function (er) { PH.envoi = false; et.textContent = "Pas enregistré. Réessaie dans un instant."; signaler(er); });
   });
 
   // ---------- Patterns et statistiques de famille, ex-« Motifs » ----------
@@ -5396,7 +5439,7 @@ p, li { text-wrap: pretty; }
   // La liste de travail : personnes, puis pistes si demandé (sauf conjoints et enfants hors lignée).
   function motEntites() {
     var l = D.personnes.map(function (p) { return { id: p.id, p: p, piste: false }; });
-    var cle = function (p) { return motNorm(p.prenoms) + "|" + motNorm(p.nom) + "|" + annee(p.naissance); }, deja = new Set(D.personnes.map(cle));
+    var cle = function (p) { return motNorm(p.prenoms) + "|" + motNorm(p.nom) + "|" + (annee(p.naissance) || "sans date " + p.prenoms + Math.random()); }, deja = new Set(D.personnes.map(cle));
     if (MOT.pistes) PROPS.forEach(function (x) { if (x.personne && /^(pere|mere|parent|fratrie)$/.test(x.role) && !deja.has(cle(x.personne))) l.push({ id: x.id, p: x.personne, piste: true, x: x }); });
     l.forEach(function (e) {
       var base = e.piste && e.x.role === "fratrie" ? e.x.pour : e.id;
@@ -5905,7 +5948,11 @@ p, li { text-wrap: pretty; }
               (donnees.col[nom] = donnees.col[nom] || {})[id] = obj; sauver();
               (abonnes[nom] || []).forEach(function (cb) { cb(photo(nom)); });
               return Promise.resolve();
-            } };
+            }, delete: function () {
+              if (donnees.col[nom]) delete donnees.col[nom][id]; sauver();
+              (abonnes[nom] || []).forEach(function (cb) { cb(photo(nom)); });
+              return Promise.resolve();
+            }, update: function (obj) { return this.set(Object.assign({}, (donnees.col[nom] || {})[id], obj)); } };
           }
         };
       }
@@ -5937,7 +5984,6 @@ p, li { text-wrap: pretty; }
     var b = baseLocale();
     DB = b; UID = "hl-" + (b.donnees.uid || (b.donnees.uid = Math.random().toString(36).slice(2, 8))); b.sauver();
     NOMS[UID] = b.donnees.nom || "toi";
-    ["avis", "reponses"].forEach(function (n) { b.collection(n); });
     b.collection("avis-par").onSnapshot(function (s) { AV_LU = true; AV_PAR = new Map(s.docs.map(function (d) { return [d.id, d.data()]; })); recalculer(); rafraichir(); majEnvoi(); });
     b.collection("reponses-par").onSnapshot(function (s) { REP_PAR = new Map(s.docs.map(function (d) { return [d.id, d.data()]; })); recalculer(); rafraichir(); majEnvoi(); });
     b.collection("recits-par").onSnapshot(function (s) { RECITS = new Map(s.docs.map(function (d) { return [d.id, d.data()]; })); rafraichir(); majEnvoi(); });
@@ -5970,7 +6016,11 @@ p, li { text-wrap: pretty; }
   }
   function gTexte(L, niv, tag, txt) {
     String(txt).split("\n").forEach(function (l, i) {
-      var mo = []; for (var k = 0; k < l.length; k += 200) mo.push(l.slice(k, k + 200)); if (!mo.length) mo = [""];
+      var mo = []; for (var k = 0, n; k < l.length; k = n) {
+        n = Math.min(k + 200, l.length); // jamais de coupure contre une espace : des logiciels la perdent
+        while (n < l.length && n > k + 1 && (l[n] === " " || l[n - 1] === " ")) n--;
+        mo.push(l.slice(k, n));
+      } if (!mo.length) mo = [""];
       mo.forEach(function (m, j) {
         if (i === 0 && j === 0) L.push((niv + " " + tag + " " + m).replace(/\s+$/, ""));
         else if (j === 0) L.push((niv + 1) + " CONT " + m); else L.push((niv + 1) + " CONC " + m);
@@ -6036,7 +6086,7 @@ p, li { text-wrap: pretty; }
       return fams.get(k);
     }
     ids.forEach(function (i) { if (par[i][0] || par[i][1]) fam(par[i][0], par[i][1]).enf.push(i); });
-    ids.forEach(function (i) { (F[i].p.conjoints || []).forEach(function (c) { if (c && c.id && dans.has(c.id)) { var x = fam(i, c.id); x.date = x.date || c.date; x.lieu = x.lieu || c.lieu; } }); });
+    ids.forEach(function (i) { (F[i].p.conjoints || []).forEach(function (c) { if (c && c.id && dans.has(c.id)) { var x = fam(i, c.id); var ma = c.mariage || {}; x.date = x.date || c.date || ma.date; x.lieu = x.lieu || c.lieu || ma.lieu; } }); });
     // Documents : un objet par fichier, rangé dans documents/.
     function objet(url, chemin, titre) {
       if (objets[url]) return objets[url].ref;
@@ -6111,12 +6161,12 @@ p, li { text-wrap: pretty; }
   }
   var jszip = null;
   function chargerZip() {
-    if (!jszip) jszip = new Promise(function (ok, ko) { var s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
+    if (!jszip) jszip = new Promise(function (ok, ko) { var s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"; s.integrity = "sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG"; s.crossOrigin = "anonymous"; s.onload = ok; s.onerror = function (e) { jszip = null; ko(e); }; document.head.appendChild(s); });
     return jszip;
   }
   function telecharger(blob, nom) {
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nom; document.body.appendChild(a); a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 60000);
   }
   function ouvrirGed(id) {
     GED_DEPUIS = id || choisi || racine;
@@ -6145,6 +6195,8 @@ p, li { text-wrap: pretty; }
     var p = P.get(GED_DEPUIS) || (PR.get(GED_DEPUIS) || {}).personne || {};
     var base = ("arbre-" + (o.portee === "tout" ? "famille" : (gSans(p.prenoms).split(" ")[0] + "-" + gSans(p.nom))) + "-" + new Date().toISOString().slice(0, 10)).replace(/[^\w.-]+/g, "-");
     var r = construireGed(gSelection(GED_DEPUIS, o.portee, o.gens, o.pistes), o.pistes);
+    // Sans documents joints : retirer aussi les liens, qui ne mèneraient à rien.
+    if (!o.docs) r.ged = r.ged.replace(/^0 @O\d+@ OBJE\r\n(?:[1-9] .*\r\n)*/gm, "").replace(/^\d OBJE @O\d+@\r\n/gm, "");
     if (!o.docs) { telecharger(new Blob([r.ged], { type: "text/plain;charset=utf-8" }), base + ".ged"); note.textContent = "Fichier .ged téléchargé (sans documents)."; return; }
     btn.disabled = true; note.textContent = "Préparation…";
     chargerZip().then(function () {
@@ -6177,9 +6229,23 @@ p, li { text-wrap: pretty; }
   // ---------- Site privé de la famille (Cloudflare Pages + Access) ----------
   // Base partagée de la famille, appuyée sur l'API du site (/api/c/<collection>).
   // L'identité vient de la porte d'entrée (Cloudflare Access) : UID = e-mail de la personne connectée.
-  var COLS_SITE = ["avis", "avis-par", "reponses", "reponses-par", "recits-par"];
+  // Un document mal formé (texte attendu, nombre reçu…) ne doit pas bloquer la page des autres.
+  var CHAMPS_TEXTE = ["maj", "cree", "date", "date_envoi", "commentaire", "texte", "verdict", "etat", "nom", "reponse", "auteur", "auteur_libre", "par", "question", "cible", "demarche", "sujet", "source"];
+  function assainir(v) {
+    var o = v && typeof v === "object" && !Array.isArray(v) ? Object.assign({}, v) : {};
+    CHAMPS_TEXTE.forEach(function (k) { if (o[k] != null && typeof o[k] !== "string") o[k] = ""; });
+    ["fichiers", "personnes", "connus"].forEach(function (k) { if (o[k] !== undefined) o[k] = (Array.isArray(o[k]) ? o[k] : []).filter(function (x) { return typeof x === "string"; }); });
+    if (o.pieces !== undefined) o.pieces = (Array.isArray(o.pieces) ? o.pieces : []).filter(function (x) { return x && typeof x.id === "string"; }).map(function (x) {
+      var y = Object.assign({}, x);
+      ["nom", "type", "description"].forEach(function (k) { if (y[k] != null) y[k] = typeof y[k] === "string" ? y[k] : ""; });
+      if (y.nom) y.nom = y.nom.replace(/[\r\n]+/g, " ");
+      y.taille = Number(y.taille) || 0;
+      return y;
+    });
+    return o;
+  }
   function baseSite() {
-    var abonnes = {}, cache = {}, vus = {};
+    var abonnes = {}, cache = {}, vus = {}, panne = {};
     function api(chemin, opts) {
       opts = opts || {};
       opts.credentials = "same-origin";
@@ -6196,11 +6262,11 @@ p, li { text-wrap: pretty; }
     function charger(nom) {
       return api("/api/c/" + encodeURIComponent(nom)).then(function (j) {
         // Relu toutes les 30 s : si rien n'a changé, on ne redessine pas la page (elle se figeait plusieurs secondes).
-        var t = JSON.stringify(j.docs || []); if (vus[nom] === t) return; vus[nom] = t;
-        var c = {}; (j.docs || []).forEach(function (d) { c[d.id] = d.data; });
+        var t = JSON.stringify(j.docs || []); if (vus[nom] === t && !panne[nom]) return; vus[nom] = t; panne[nom] = false;
+        var c = {}; (j.docs || []).forEach(function (d) { c[d.id] = assainir(d.data); });
         cache[nom] = c;
         (abonnes[nom] || []).forEach(function (a) { a.ok(photo(nom)); });
-      }, function (e) { (abonnes[nom] || []).forEach(function (a) { if (a.ko) a.ko(e); }); });
+      }, function (e) { panne[nom] = true; (abonnes[nom] || []).forEach(function (a) { if (a.ko) a.ko(e); }); });
     }
     function chemin(nom, id) { return "/api/c/" + encodeURIComponent(nom) + "/" + encodeURIComponent(id); }
     function ecrire(nom, id, methode, obj) {
@@ -6236,14 +6302,15 @@ p, li { text-wrap: pretty; }
     // La fiche de la personne connectée arrive avec /api/moi : refaire le formulaire s'il a été ouvert avant, tant que rien n'est écrit.
     if (raconterFait && MOI_FICHE && !document.getElementById("r-texte").value.trim()) { raconterFait = false; if (!document.getElementById("vue-raconter").hidden) dessinerRaconter(); }
     var attente = setTimeout(function () { etat("Les avis ne sont pas joignables pour l'instant ; ce que tu vois peut dater.", true); }, 10000);
-    var aDessiner = 0, abonner = function (nom, ranger) {
+    var brlVus = false, aDessiner = 0, redessiner = function () { clearTimeout(aDessiner); aDessiner = setTimeout(function () { recalculer(); rafraichir(); }, 80); };
+    var abonner = function (nom, ranger) {
       b.collection(nom).onSnapshot(function (s) {
         var m = new Map(s.docs.map(function (d) { return [d.id, d.data()]; }));
         ranger(m); nommerDepuis(m); clearTimeout(attente);
         etat("Connecté : " + email + ". Tes avis, commentaires et réponses sont enregistrés pour toute la famille.");
         // Les collections arrivent ensemble à l'ouverture : un seul dessin pour toutes.
-        clearTimeout(aDessiner); aDessiner = setTimeout(function () { recalculer(); rafraichir(); }, 80);
-      }, function () { clearTimeout(attente); etat("Les avis ne sont pas joignables pour l'instant.", true); });
+        redessiner();
+      }, function () { clearTimeout(attente); etat("Les avis ne sont pas joignables pour l'instant. Si cela dure, recharge la page.", true); });
     };
     abonner("avis", function (m) { AV_ANC = m; });
     abonner("avis-par", function (m) { AV_PAR = m; AV_LU = true; recalculer(); });
@@ -6254,13 +6321,14 @@ p, li { text-wrap: pretty; }
     abonner("photos-par", function (m) { PHOTOS_PAR = m; });
     abonner("impressions-par", function (m) { IMPR_PAR = m; });
     abonner("transcriptions", function (m) { TRANS = m; });
-    fetch("/api/qui", { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { QUI = j || {}; rafraichir(); }, function () {});
+    fetch("/api/qui", { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { QUI = j || {}; redessiner(); }, function () {});
     b.collection("brouillons-par").onSnapshot(function (s) {
       BRL = new Map(s.docs.map(function (d) { return [d.id, d.data()]; }));
       if (raconterFait) restaurerRecit();
-      rafraichir();
+      if (!brlVus) redessiner(); // une seule fois : ensuite, chaque pause de frappe redessinait toute la page
+      brlVus = true;
     }, function () {});
-    rafraichir();
+    redessiner();
   }
   // Renvoie l'e-mail si la page est servie par le site privé, sinon null (fichier ouvert hors ligne, autre hébergeur).
   function sondeSite() {
@@ -6487,6 +6555,7 @@ p, li { text-wrap: pretty; }
   function relanceDue(d) {
     if (!d || d.message || d.etat === "close" || d.etat === "sans_objet") return false;
     if (d.etat && d.etat !== "envoye" && d.etat !== "attente_courrier") return false;
+    if (suivis(d.id).some(function (s) { return s.d.etat === "repondu"; })) return false;
     var env = dateEnvoiDemarche(d); if (!env) return false;
     var due = plusJours(env, 30), auj = new Date(); auj.setHours(0, 0, 0, 0);
     // « Pas avant » : une date repousse la relance ; un texte libre la suspend.
@@ -6512,7 +6581,7 @@ p, li { text-wrap: pretty; }
     }
     var ev = [];
     AV_PAR.forEach(function (v, k) {
-      if (!v) return;
+      if (!v || !(v.verdict || v.commentaire || (v.pieces || []).length)) return;
       ev.push({ t: quandDe(v), txt: (nomDe(v.par || String(k).split("~").pop()) || "un proche") + (v.verdict === "valide" ? " a validé " : v.verdict === "invalide" ? " a contesté " : " a commenté ") + nomCourt(v.cible || String(k).split("~")[0]) });
     });
     REP_PAR.forEach(function (v, k) {
@@ -6548,8 +6617,7 @@ p, li { text-wrap: pretty; }
   function vueEnchain() {
     var l = listeEnchain(ENCHAIN.ou).filter(function (x) { return !ENCHAIN.passes[x.id]; });
     if (!l.length) return '<div class="enchain"><p>Plus rien à enchaîner dans cette vue.</p></div>';
-    if (ENCHAIN.i >= l.length) ENCHAIN.i = 0;
-    var cur = l[ENCHAIN.i], corps;
+    var cur = l[0], corps;
     if (cur.type === "q") corps = carteQuestion(cur.q);
     else if (cur.type === "p") corps = cartePiste(PR.get(cur.id));
     else corps = cartePersonne(P.get(cur.id));
@@ -6558,10 +6626,10 @@ p, li { text-wrap: pretty; }
       : '<div class="enchain-actions"><button type="button" class="bouton oui" data-enchain-val="' + esc(cur.id) + '">Valider</button>'
         + '<button type="button" class="bouton non" data-enchain-cont="' + esc(cur.id) + '">Contester</button>'
         + '<button type="button" class="bouton" data-enchain-passe>Passer</button></div>';
-    return '<div class="enchain"><p class="info">' + (ENCHAIN.i + 1) + " / " + l.length + "</p>" + corps + actions + "</div>";
+    return '<div class="enchain"><p class="info">' + l.length + " à voir</p>" + corps + actions + "</div>";
   }
-  function avancerEnchain() {
-    ENCHAIN.i++;
+  function avancerEnchain(id) {
+    ENCHAIN.passes[id] = 1;
     if (ENCHAIN.ou === "questions") dessinerQuestions(); else dessinerValider();
   }
   document.addEventListener("click", function (e) {
@@ -6573,14 +6641,16 @@ p, li { text-wrap: pretty; }
       if (ou === "questions") dessinerQuestions(); else dessinerValider();
       return;
     }
-    if (e.target.closest("[data-enchain-passe]")) { var l = listeEnchain(ENCHAIN.ou).filter(function (x) { return !ENCHAIN.passes[x.id]; }); if (l[ENCHAIN.i]) ENCHAIN.passes[l[ENCHAIN.i].id] = 1; avancerEnchain(); return; }
-    var v = e.target.closest("[data-enchain-val]");
-    if (v) { var idv = v.getAttribute("data-enchain-val"); var bv = document.querySelector('.zone-avis [data-verdict="valide"][data-cible="' + idv + '"], .carte-v [data-verdict="valide"][data-cible="' + idv + '"]'); if (bv) bv.click(); else avancerEnchain(); setTimeout(avancerEnchain, 250); return; }
-    var c = e.target.closest("[data-enchain-cont]");
-    if (c) { var idc = c.getAttribute("data-enchain-cont"); var bc = document.querySelector('[data-verdict="invalide"][data-cible="' + idc + '"]'); if (bc) bc.click(); setTimeout(avancerEnchain, 250); }
+    if (e.target.closest("[data-enchain-passe]")) { var l = listeEnchain(ENCHAIN.ou).filter(function (x) { return !ENCHAIN.passes[x.id]; }); if (l[0]) avancerEnchain(l[0].id); return; }
+    [["data-enchain-val", "valide"], ["data-enchain-cont", "invalide"]].forEach(function (c) {
+      var v = e.target.closest("[" + c[0] + "]"); if (!v) return;
+      var id = v.getAttribute(c[0]), bv = document.querySelector('#pile-valider [data-verdict="' + c[1] + '"][data-cible="' + id + '"]');
+      if (!bv || bv.disabled) return;
+      bv.click(); setTimeout(function () { avancerEnchain(id); }, 250);
+    });
   });
   document.addEventListener("keydown", function (e) {
-    if (!ENCHAIN.on) return;
+    if (!ENCHAIN.on || e.ctrlKey || e.metaKey || e.altKey || document.getElementById("vue-" + ENCHAIN.ou).hidden) return;
     if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     if (e.key === "v" || e.key === "V") { var b = document.querySelector("[data-enchain-val]"); if (b) b.click(); }
     if (e.key === "x" || e.key === "X") { var n = document.querySelector("[data-enchain-cont]"); if (n) n.click(); }
@@ -6662,7 +6732,15 @@ p, li { text-wrap: pretty; }
 
   // Sur le site de la famille : base partagée ; sinon (fichier ouvert sur l'ordinateur) : copie dans ce navigateur.
   (function brancher() {
-    sondeSite().then(function (email) { if (email) brancherSite(email); else brancherHorsLigne(); });
+      (function essayer() {
+        sondeSite().then(function (email) {
+          if (email) { brancherSite(email); return; }
+          // Site de la famille : pas de réponse gardée en silence sur l'appareil, sauf s'il y en a déjà d'une visite passée.
+          if (!MINI || !/^https?:$/.test(location.protocol) || Object.keys(lireHL().col || {}).length) { brancherHorsLigne(); return; }
+          etat("Le site ne répond pas : tu peux lire l'arbre, mais pas encore donner ton avis. Nouvel essai dans 20 secondes ; sinon, recharge la page.", true);
+          setTimeout(essayer, 20000);
+        });
+      })();
   })();
 
   // ===== Impression d'un arbre ou d'un éventail depuis la personne choisie =====
@@ -6864,43 +6942,6 @@ p, li { text-wrap: pretty; }
     }
 
     // Formats possibles pour un dessin de w × h mm, avec celui que je conseille.
-    function formats(w, h) {
-      var out = [];
-      PAPIERS.forEach(function (pp) {
-        [[pp[1], pp[2], "portrait"], [pp[2], pp[1], "paysage"]].forEach(function (o) {
-          var s = Math.min((o[0] - 2 * MARGE) / w, (o[1] - 2 * MARGE) / h);
-          if (s >= 0.7) out.push({ type: "feuille", nom: pp[0], pw: o[0], ph: o[1], ori: o[2], s: Math.min(s, 2.2), n: 1 });
-        });
-      });
-      // Une seule orientation par format : celle qui agrandit le plus.
-      var vus = {}; out = out.sort(function (a, b) { return b.s - a.s; }).filter(function (o) { if (vus[o.nom]) return false; vus[o.nom] = 1; return true; });
-      out.sort(function (a, b) { return PAPIERS.findIndex(function (p) { return p[0] === a.nom; }) - PAPIERS.findIndex(function (p) { return p[0] === b.nom; }); });
-      // Inutile de proposer des feuilles toujours plus grandes quand le dessin est déjà au maximum d'agrandissement.
-      var max = 0; out = out.filter(function (o) { if (o.s >= 2.2) max++; return max <= 1 || o.s < 2.2; });
-      ["A4", "A3"].forEach(function (nom) {
-        var pp = PAPIERS.filter(function (p) { return p[0] === nom; })[0], best = null;
-        [[pp[1], pp[2], "portrait"], [pp[2], pp[1], "paysage"]].forEach(function (o) {
-          var uw = o[0] - 2 * MARGE, uh = o[1] - 2 * MARGE;
-          var nx = Math.max(1, Math.ceil((w - RECOUV) / (uw - RECOUV))), ny = Math.max(1, Math.ceil((h - RECOUV) / (uh - RECOUV)));
-          if (nx * ny < 2) return;
-          if (!best || nx * ny < best.n) best = { type: "assemblage", nom: nom, pw: o[0], ph: o[1], ori: o[2], s: 1, nx: nx, ny: ny, n: nx * ny };
-        });
-        if (best) out.push(best);
-      });
-      // Conseil : une feuille A4 ou A3 si elle suffit ; sinon une grande feuille jusqu'à l'A1 (reprographie) ;
-      // au-delà, l'assemblage de feuilles A3 (moins de feuilles et de raccords qu'en A4).
-      var ok = function (o) { return o.type === "feuille" && o.s >= LISIBLE; };
-      var c = out.filter(function (o) { return ok(o) && (o.nom === "A4" || o.nom === "A3"); })[0]
-        || out.filter(function (o) { return ok(o) && (o.nom === "A2" || o.nom === "A1"); })[0]
-        || out.filter(function (o) { return o.type === "assemblage" && o.nom === "A3"; })[0] || out[0];
-      out.forEach(function (o) { o.conseil = o === c; });
-      return out;
-    }
-    function nomFormat(o) {
-      return (o.type === "feuille" ? "1 feuille " + o.nom + " " + o.ori + (o.nom === "A4" || o.nom === "A3" ? "" : " (reprographie)")
-        : o.n + " feuilles " + o.nom + " " + o.ori + " à assembler (" + o.nx + " × " + o.ny + ")")
-        + (o.s < LISIBLE ? " — texte petit" : "") + " · texte ≈ " + (6.8 * Math.min(o.s, 2.2)).toFixed(1).replace(".", ",") + " pt";
-    }
 
     function entete(id, forme, G, pistes, m) {
       var p = P.get(id), connus = 0, total = Math.pow(2, G) - 2;
@@ -6938,7 +6979,7 @@ p, li { text-wrap: pretty; }
         return '<div class="fi-src"><div class="t">' + esc(s.titre) + "</div>" + (s.detail ? '<div class="d">' + esc(s.detail) + "</div>" : "")
           + (s.url ? '<div class="u">' + esc(s.url) + "</div>" : "")
           + (images && deja && deja[sid] ? ((s.fichiers || []).length ? '<div class="d">Image déjà imprimée la fois précédente.</div>' : "") : images ? (s.fichiers || []).map(function (fi) {
-              return /\.(jpe?g|png|gif|webp)$/i.test(fi) ? '<img src="' + esc(fi) + '" alt="' + esc("Image : " + s.titre) + '" loading="lazy" decoding="async">'
+              return /\.(jpe?g|png|gif|webp)$/i.test(fi) ? '<img src="' + esc(fi) + '" alt="' + esc("Image : " + s.titre) + '" decoding="async">'
                 : '<div class="d">Document joint (non imprimé ici) : ' + esc(fi.split("/").pop()) + "</div>";
             }).join("") : "")
           + (s.transcription ? "<h4>Transcription</h4><pre>" + esc(s.transcription) + "</pre>" : "") + "</div>";
@@ -7293,8 +7334,7 @@ p, li { text-wrap: pretty; }
     }
     function oublierImpr(k) {
       if (impLocale(k)) { var l = imprLocales(); delete l[k]; try { localStorage.setItem(CLE_IMPR, JSON.stringify(l)); } catch (er) {} return Promise.resolve(); }
-      IMPR_PAR.delete(k);
-      return DB.collection("impressions-par").doc(k).delete();
+      return DB.collection("impressions-par").doc(k).delete().then(function () { IMPR_PAR.delete(k); });
     }
     // Le navigateur ne dit pas si le papier est sorti : on le demande, une fois la fenêtre d'impression refermée.
     function demanderTrace(b) {
@@ -7329,11 +7369,12 @@ p, li { text-wrap: pretty; }
       var on = document.getElementById("impr-compl").checked;
       if (on) document.getElementById("impr-fiches").checked = true;
       cleSel = ""; recalcule();
-      if (!on || !selO) return;
-      var d0 = dejaPour(choix().id), dj = d0.fiches, garde = new Set();
+      if (on && selO) noteCahier(choix(), courant ? courant.G : 0);
+    }
+    function fichesCompl(id) {
+      var d0 = dejaPour(id), dj = d0.fiches, garde = new Set();
       selO.nums.forEach(function (n) { var e = selO.m.get(n), a = dj[e.id]; if (a ? a.e !== empreinte(e) : !(d0.connus && d0.connus[e.id])) garde.add(e.id); });
-      touche = true; inclus = garde;
-      noteCahier(choix(), courant ? courant.G : 0);
+      return garde;
     }
     function resumeCompl(t, l, o) {
       if (!o.deja) return "";
@@ -7389,7 +7430,8 @@ p, li { text-wrap: pretty; }
       if (cle !== cleSel || (!touche && Gd !== cleGd)) {
         var neuf = cle !== cleSel;
         cleSel = cle; cleGd = Gd; selO = o; touche = false; inclus = new Set();
-        o.nums.forEach(function (n) { if (genDe(n) <= Gd) inclus.add(o.m.get(n).id); });
+        if (document.getElementById("impr-compl").checked) { inclus = fichesCompl(c.id); touche = true; }
+        else o.nums.forEach(function (n) { if (genDe(n) <= Gd) inclus.add(o.m.get(n).id); });
         if (neuf) {
           pileF = [1];
           var h = "", gPrec = -1;
@@ -7681,13 +7723,14 @@ p, li { text-wrap: pretty; }
     });
 
     // Export PDF vectoriel au format exact du papier (pour un imprimeur) : jsPDF + svg2pdf, chargés à la demande.
-    function charger(src) {
-      return new Promise(function (ok, ko) { var t = document.createElement("script"); t.src = src; t.onload = ok; t.onerror = ko; document.head.appendChild(t); });
+    function charger(src, empreinte) {
+      return new Promise(function (ok, ko) { var t = document.createElement("script"); t.src = src; t.integrity = empreinte; t.crossOrigin = "anonymous"; t.onload = ok; t.onerror = ko; document.head.appendChild(t); });
     }
     var libs = null;
     function chargerLibs() {
-      if (!libs) libs = charger("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js")
-        .then(function () { return charger("https://cdn.jsdelivr.net/npm/svg2pdf.js@2.2.3/dist/svg2pdf.umd.min.js"); });
+      if (!libs) libs = charger("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js", "sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk")
+        .then(function () { return charger("https://cdn.jsdelivr.net/npm/svg2pdf.js@2.2.3/dist/svg2pdf.umd.min.js", "sha384-HoxAKaOOcVifYbcey45SDVl9ja1q3b04qwykef9f6tzQAkkmNNGH3lclNdTquUX9"); })
+        .catch(function (e) { libs = null; throw e; });
       return libs;
     }
     // Les polices standard du PDF ne connaissent pas ✠ ☨ ◀ ▶ : on les écrit en toutes lettres.

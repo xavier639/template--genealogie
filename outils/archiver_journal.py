@@ -19,6 +19,7 @@ import sys
 import unicodedata
 from pathlib import Path
 
+from ecrire import ecrire
 from journal_lire import MARQUEUR
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -121,6 +122,18 @@ def main(argv=None):
             if l and not l.startswith("#"):
                 mois, hx = l.split()
                 hashes[mois] = hx
+    # Une archive changée depuis sa dernière somme n'est jamais revalidée en silence.
+    touchees = []
+    for mois, attendu in hashes.items():
+        chemin = DOSSIER / f"{mois}.md"
+        texte_a = chemin.read_text(encoding="utf-8") if chemin.is_file() else ""
+        if MARQUEUR not in texte_a or hashlib.sha256(texte_a.split(MARQUEUR, 1)[1].encode()).hexdigest() != attendu:
+            touchees.append(mois)
+    touchees += [m for m in archives if m not in hashes and (DOSSIER / f"{m}.md").is_file()]
+    if touchees:
+        print("Archive(s) modifiée(s), absente(s) ou sans somme : " + ", ".join(sorted(touchees))
+              + ". Rien n'est écrit. Comparer avec git (git log -p journal/), rétablir, puis relancer.")
+        return 1
     for mois, secs in archives.items():
         chemin = DOSSIER / f"{mois}.md"
         corps = "".join(secs)
@@ -130,7 +143,7 @@ def main(argv=None):
                 hashes[mois] = hashlib.sha256(ancien.encode()).hexdigest()
                 continue
             corps = ancien + corps
-        chemin.write_text(entete(mois, auj) + corps, encoding="utf-8")
+        ecrire(chemin, entete(mois, auj) + corps)
         hashes[mois] = hashlib.sha256(corps.encode()).hexdigest()
     note = (
         "\n## Comment ce journal est rangé\n\n"
@@ -143,8 +156,8 @@ def main(argv=None):
     )
     if "## Comment ce journal est rangé" not in texte:
         preambule = preambule.rstrip() + "\n" + note
-    JOURNAL.write_text(preambule + "".join(garder), encoding="utf-8")
     ecrire_integrite(hashes)
+    ecrire(JOURNAL, preambule + "".join(garder))
     print("Journal rangé. Sommes dans journal/INTEGRITE.sha256.")
     return 0
 

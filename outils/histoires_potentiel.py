@@ -14,6 +14,10 @@ Deux listes, écrites dans recherches/histoires-a-raconter.md :
 Rien n'est écrit dans arbre.json : c'est une liste de travail, à relire.
 Usage : python3 outils/histoires_potentiel.py [--base ID]
 """
+import sys as _sys
+for _f in (_sys.stdout, _sys.stderr):
+    if hasattr(_f, "reconfigure"):
+        _f.reconfigure(encoding="utf-8")  # console Windows : accents, → et ✓
 import argparse
 import json
 import re

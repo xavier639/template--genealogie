@@ -10,6 +10,10 @@ pistes confirmées, actes lus, croisements, puis le lien vers la question du jou
 message part sans lien). Claude n'envoie rien : le message part de la personne.
 Bibliothèque standard uniquement.
 """
+import sys as _sys
+for _f in (_sys.stdout, _sys.stderr):
+    if hasattr(_f, "reconfigure"):
+        _f.reconfigure(encoding="utf-8")  # console Windows : accents, → et ✓
 import argparse
 import json
 import subprocess
@@ -21,11 +25,11 @@ SITE = (json.loads((DOSSIER / "famille.json").read_text(encoding="utf-8")).get("
 
 def version(jours):
     h = subprocess.run(["git", "log", f"--before={jours} days ago", "-1", "--format=%H", "--", "arbre.json"],
-                       cwd=DOSSIER, capture_output=True, text=True).stdout.strip()
+                       cwd=DOSSIER, capture_output=True, text=True, encoding="utf-8").stdout.strip()
     if not h:
         return None, None
-    brut = subprocess.run(["git", "show", f"{h}:arbre.json"], cwd=DOSSIER, capture_output=True, text=True).stdout
-    date = subprocess.run(["git", "log", "-1", "--format=%ad", "--date=format:%d/%m", h], cwd=DOSSIER, capture_output=True, text=True).stdout.strip()
+    brut = subprocess.run(["git", "show", f"{h}:arbre.json"], cwd=DOSSIER, capture_output=True, text=True, encoding="utf-8").stdout
+    date = subprocess.run(["git", "log", "-1", "--format=%ad", "--date=format:%d/%m", h], cwd=DOSSIER, capture_output=True, text=True, encoding="utf-8").stdout.strip()
     return json.loads(brut), date
 
 

@@ -15,6 +15,10 @@ Cinq groupes, d'après la grille de chaque piste :
 Dans chaque groupe : pères et mères d'abord (ils font monter l'arbre), puis certitude décroissante.
 Bibliothèque standard uniquement.
 """
+import sys as _sys
+for _f in (_sys.stdout, _sys.stderr):
+    if hasattr(_f, "reconfigure"):
+        _f.reconfigure(encoding="utf-8")  # console Windows : accents, → et ✓
 import argparse
 import json
 from pathlib import Path

@@ -11,8 +11,12 @@ nécessaire à la lecture (dans ce cas, le ranger dans travail/, qui n'est pas e
 Demande Pillow (python3 -m pip install --user pillow).
 """
 import sys as _sys
+for _f in (_sys.stdout, _sys.stderr):
+    if hasattr(_f, "reconfigure"):
+        _f.reconfigure(encoding="utf-8")  # console Windows : accents, → et ✓
 if __name__ == "__main__" and {"-h", "--help"} & set(_sys.argv[1:]):
     print(__doc__.strip()); _sys.exit(0)
+import os
 import sys
 from pathlib import Path
 
@@ -24,6 +28,11 @@ TYPES = (".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff")
 def reduire(f: Path):
     from PIL import Image
     avant = f.stat().st_size
+    dest = f.with_suffix(".jpg")
+    if dest != f and dest.exists() and not dest.samefile(f):
+        print(f"{f} : laissée telle quelle, {dest.name} existe déjà (renommer l'une des deux)")
+        return None
+    tmp = dest.with_name(f".{dest.name}.tmp")
     with Image.open(f) as im:
         w, h = im.size
         if w <= LARGEUR and f.suffix.lower() in (".jpg", ".jpeg") and avant < 1.5e6:
@@ -31,9 +40,9 @@ def reduire(f: Path):
         im = im.convert("L" if im.mode in ("L", "LA", "1", "P") else "RGB")
         if w > LARGEUR:
             im = im.resize((LARGEUR, round(h * LARGEUR / w)))
-        dest = f.with_suffix(".jpg")
-        im.save(dest, "JPEG", quality=QUALITE, optimize=True)
-    if dest != f:
+        im.save(tmp, "JPEG", quality=QUALITE, optimize=True)
+    os.replace(tmp, dest)  # l'image d'origine reste entière si l'écriture est coupée
+    if dest != f and f.exists() and not dest.samefile(f):
         f.unlink()
     return dest, avant, dest.stat().st_size
 

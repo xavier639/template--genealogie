@@ -6,6 +6,9 @@ Les pages sont empilées de haut en bas, à la même largeur, séparées par une
 À lancer depuis le dossier de l'arbre.
 """
 import sys as _sys
+for _f in (_sys.stdout, _sys.stderr):
+    if hasattr(_f, "reconfigure"):
+        _f.reconfigure(encoding="utf-8")  # console Windows : accents, → et ✓
 if __name__ == "__main__" and {"-h", "--help"} & set(_sys.argv[1:]):
     print(__doc__.strip()); _sys.exit(0)
 import json, os, re, sys
@@ -49,7 +52,7 @@ def empiler(fichiers, sortie):
 
 if __name__ == "__main__":
     faire = "--faire" in sys.argv
-    d = json.load(open("arbre.json"))
+    d = json.load(open("arbre.json", encoding="utf-8"))
     gs = list(groupes(d)); gain = 0
     # Jamais par-dessus une image déjà là, ni deux actes vers le même nom : on s'arrête avant d'écrire quoi que ce soit.
     cibles = [c for _, c, _ in gs]

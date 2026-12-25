@@ -21,6 +21,10 @@ Ce ne sont que des pistes : chacune se vérifie sur les actes avant d'être
 écrite dans `croisements` (statut prouvé, coïncidence ou piste).
 Bibliothèque standard uniquement.
 """
+import sys as _sys
+for _f in (_sys.stdout, _sys.stderr):
+    if hasattr(_f, "reconfigure"):
+        _f.reconfigure(encoding="utf-8")  # console Windows : accents, → et ✓
 import argparse
 import json
 import re

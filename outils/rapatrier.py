@@ -12,6 +12,10 @@ collection et par auteur. Les pièces jointes se récupèrent avec outils/pieces
 À lancer au début de chaque séance (SKILL.md, déroulé, étape 2).
 Bibliothèque standard uniquement.
 """
+import sys as _sys
+for _f in (_sys.stdout, _sys.stderr):
+    if hasattr(_f, "reconfigure"):
+        _f.reconfigure(encoding="utf-8")  # console Windows : accents, → et ✓
 import argparse
 import json
 import re
@@ -33,7 +37,7 @@ def base():
 
 def requete(sql):
     r = subprocess.run([NPX, "--yes", "wrangler", "d1", "execute", base(), "--remote", "--json", "--command", sql],
-                       cwd=SITE, capture_output=True, text=True)
+                       cwd=SITE, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:
         msg = (r.stderr or r.stdout).strip()
         if "login" in msg.lower() or "authenticat" in msg.lower():

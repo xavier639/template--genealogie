@@ -15,6 +15,9 @@ index : elle donne le numéro d'acte et la commune de décès, l'acte reste à l
 ou à commander avant d'en faire une preuve.
 """
 import sys as _sys
+for _f in (_sys.stdout, _sys.stderr):
+    if hasattr(_f, "reconfigure"):
+        _f.reconfigure(encoding="utf-8")  # console Windows : accents, → et ✓
 if __name__ == "__main__" and {"-h", "--help"} & set(_sys.argv[1:]):
     print(__doc__.strip()); _sys.exit(0)
 import json

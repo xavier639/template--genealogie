@@ -8,6 +8,13 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Images protégées, outils sous Windows (25/12)** — `outils/reduire.py` ne remplace
+  plus une image qui porte déjà le même nom (`acte.png` et `acte.jpg` dans le même dossier) : il
+  le signale et n'y touche pas. Les outils lisent et affichent les accents sous Windows.
+  `verifier_seance.py` ne s'arrête plus quand la page n'est pas encore construite et ne signale
+  plus GitHub à ceux qui ne l'utilisent pas. Nouveau contrôle : `python3 outils/tests_outils.py`.
+  Reprendre tout le dossier `outils/`. Pour revenir en arrière : reprendre ces fichiers dans
+  l'historique.
 - **[fonction] Site beaucoup plus rapide, saisies conservées (25/12)** — sur un grand arbre, la
   page pouvait se figer à l'ouverture, surtout sur téléphone. Les liens de parenté sont calculés
   une seule fois, et « À valider » s'affiche par paquets de 40 (**Voir la suite**). Une réponse,

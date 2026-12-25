@@ -10,6 +10,9 @@ et aux photos déposées dans l'onglet « Photos » (photos-par). Demande wrangl
 (npx wrangler login, fait par la personne) et le nom de la base indiqué dans site/wrangler.toml.
 """
 import sys as _sys
+for _f in (_sys.stdout, _sys.stderr):
+    if hasattr(_f, "reconfigure"):
+        _f.reconfigure(encoding="utf-8")  # console Windows : accents, → et ✓
 if __name__ == "__main__" and {"-h", "--help"} & set(_sys.argv[1:]):
     print(__doc__.strip()); _sys.exit(0)
 import json
@@ -38,7 +41,7 @@ def nom_sur(texte):
 
 def sql(requete):
     r = subprocess.run([NPX, "wrangler", "d1", "execute", base(), "--remote", "--json", "--command", requete],
-                       cwd=RACINE / "site", capture_output=True, text=True, check=True)
+                       cwd=RACINE / "site", capture_output=True, text=True, encoding="utf-8", errors="replace", check=True)
     return json.loads(r.stdout)[0]["results"]
 
 

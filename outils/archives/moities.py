@@ -7,6 +7,9 @@ recouvrement au pli pour ne pas perdre les fins de ligne. Sert à faire lire le 
 des actes par des agents quand la marge ne porte pas le nom.
 """
 import sys as _sys
+for _f in (_sys.stdout, _sys.stderr):
+    if hasattr(_f, "reconfigure"):
+        _f.reconfigure(encoding="utf-8")  # console Windows : accents, → et ✓
 if __name__ == "__main__" and {"-h", "--help"} & set(_sys.argv[1:]):
     print(__doc__.strip()); _sys.exit(0)
 import os

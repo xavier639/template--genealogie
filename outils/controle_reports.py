@@ -41,6 +41,9 @@ TETE = re.compile(r'^\s*-?\s*\*\*([^*(]+?)\s*(?:\((?:MyHeritage\s*)?\d+[^)]*\))?
 DATE = re.compile(r'\b\d{1,2}/\d{1,2}/\d{4}\b')
 MOTS_VIDES = {"D'après", 'MyHeritage', 'Filae', 'Geneanet', 'FamilySearch', 'Ancestry', 'Piste', 'AD', 'Nous',
               'Sarthe', 'Eure', 'Oise', 'Calvados', 'Orne', 'Nièvre', 'Cantal', 'Paris', 'Belgique', 'France'}
+mauvais = [j for j in sys.argv[1:] if not re.fullmatch(r'\d{1,2}/\d{1,2}/\d{4}', j)]
+if mauvais or not sys.argv[1:]:
+    sys.exit(f"Date attendue au format JJ/MM/AAAA : {' '.join(mauvais) or 'aucune donnée'}")
 probs = vues = 0
 def section(jour):
     dedans = False
@@ -86,6 +89,6 @@ for jour in sys.argv[1:]:
             probs += 1
             print(f"{n} : fiche {fid} — absent : {', '.join(dict.fromkeys(manque))}")
 if not vues:
-    print('ATTENTION : aucune ligne contrôlée (date au format JJ/MM/AAAA ? rien à vérifier ce jour-là ?)')
+    print('OK : aucun report à contrôler ce jour-là')
 else:
     print('OK : dates et noms reportés sur les bonnes fiches' if not probs else f'{probs} problème(s) à traiter')

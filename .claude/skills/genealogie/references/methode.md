@@ -458,6 +458,17 @@ du Sud, et en Belgique (*baptizavi*, *filium legitimum*, *patrinus/matrina*,
   défunte »). Il ne vaut pas second acte pour le père s'il ne le nomme que comme
   mari. Le décès d'un homme (« époux de … ») fixe souvent le nom de sa femme quand il
   varie d'un acte à l'autre.
+- Second acte pour un parent d'avant 1792, dans l'ordre : (1) le **baptême de
+  l'ancêtre lui-même**, 18 à 30 ans avant son mariage ; (2) la **sépulture du père ou
+  de la mère veuve**, si elle dit « en présence de X, son fils » ou « son gendre » ;
+  (3) la sépulture d'une femme mariée en présence de son père. Une sépulture qui ne
+  nomme aucun proche ne prouve pas un lien.
+- Lire toujours le baptême du **premier enfant** : parrain et marraine y sont souvent
+  les grands-parents. C'est une piste, pas une preuve.
+- Une sépulture où les enfants portent des noms différents révèle des mariages
+  précédents. Le décès d'un enfant peut dire où son parent est mort (« décédé à … »).
+- Après avoir trouvé un baptême, vérifier que l'enfant n'est pas mort jeune. Deux
+  sœurs vivantes peuvent aussi porter le même prénom.
 - Si un prénom de mère diffère entre deux actes, valider le père seul et laisser la
   mère en piste, conflit écrit : deux épouses successives ou erreur d'un acte, seul
   un troisième acte tranche. « Beau-fils » au XVIIIe siècle veut souvent dire

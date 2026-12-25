@@ -393,6 +393,17 @@ téléchargement direct.
 Site recherche-archives.vosges.fr : État civil, lieu puis années ; un registre
 paroissial par an (greffe, série 4 E), visionneuse page par page.
 
+## 89 Yonne
+
+- archives.yonne.fr : gratuit, à lire dans le navigateur (page de vérification au
+  premier accès : la laisser à la personne si elle demande un clic).
+- Deux collections pour une même paroisse : la communale (`4 E`) a souvent les noms en
+  marge, le double du greffe (`2 E`) rarement. Regarder les deux avant d'écrire
+  « lacune ».
+- Afficher quatre doubles pages entières à la fois se lit mieux que des bandes de marge
+  étroites, qui coupent le nom de famille. Après une quarantaine d'écrans, le serveur
+  ralentit : attendre une dizaine de secondes.
+
 ## 91 Essonne
 
 - Depuis décembre 2026, `curl` reçoit un refus (403) : passer par le navigateur

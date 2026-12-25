@@ -8,6 +8,9 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[méthode] Trouver le second acte d'un parent d'avant 1792 (25/12)** — un ordre de
+  recherche (baptême de l'ancêtre, sépulture du parent veuf, baptême du premier enfant),
+  les pièges des noms en marge, et une fiche pour les archives de l'Yonne.
 - **[fonction] Reprendre une séance plus vite (24/12)** — `ETAT.md`, refait à chaque
   construction, résume les derniers travaux, les décisions et demandes en attente ; les mois
   passés du journal se rangent dans `journal/`, copiés sans changement ;

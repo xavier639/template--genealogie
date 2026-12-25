@@ -13,6 +13,7 @@ import sys as _sys
 if __name__ == "__main__" and {"-h", "--help"} & set(_sys.argv[1:]):
     print(__doc__.strip()); _sys.exit(0)
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -28,6 +29,11 @@ def base():
     import re
     m = re.search(r'database_name\s*=\s*"([^"]+)"', (RACINE / "site" / "wrangler.toml").read_text(encoding="utf-8"))
     return m.group(1) if m else "genealogie"
+
+
+def nom_sur(texte):
+    """Nom de fichier sans danger : le texte vient du site, il ne doit pas pouvoir désigner un autre dossier."""
+    return re.sub(r"[^\w.-]+", "_", str(texte)).lstrip(".")[:150] or "piece"
 
 
 def sql(requete):
@@ -54,7 +60,7 @@ def main():
         q = pid.replace("'", "''")
         fiche = json.loads(sql(f"select data from docs where collection = 'pieces' and id = '{q}'")[0]["data"])
         # Un morceau par requête : la réponse JSON de wrangler reste petite (1 Mo en hexadécimal).
-        dest = SORTIE / (pid.split("~")[0] + "_" + fiche["nom"].replace("/", "_"))
+        dest = SORTIE / nom_sur(pid.split("~")[0] + "_" + fiche["nom"])
         with dest.open("wb") as f:
             for n in range(fiche["morceaux"]):
                 f.write(bytes.fromhex(sql(f"select hex(data) as h from pieces where id = '{q}' and n = {n}")[0]["h"]))

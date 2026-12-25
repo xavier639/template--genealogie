@@ -70,6 +70,8 @@ async function piece(request, env, email, route, methode) {
   }
 
   if (!aMoi) return json({ erreur: "cette pièce n'est pas la tienne" }, 403);
+  // L'identifiant sert de nom de fichier au rapatriement : lettres, chiffres, tiret et souligné seulement.
+  if (methode === "PUT" && !/^[\w-]{1,100}$/.test(id.slice(0, id.lastIndexOf("~")))) return json({ erreur: "id invalide" }, 400);
 
   if (methode === "PUT" && route.length === 3) {
     const n = Number(route[2]);
@@ -222,6 +224,7 @@ export async function onRequest({ request, env }) {
         const ancien = await env.DB.prepare("SELECT data FROM docs WHERE collection = ? AND id = ?").bind(nom, id).first();
         data = { ...(ancien ? JSON.parse(ancien.data) : {}), ...data };
       }
+      if (nom === "avis-par" && !["", "valide", "invalide"].includes(data.verdict ?? "")) return json({ erreur: "verdict inconnu" }, 400);
       data.par = email; // signé par la personne connectée, quoi que dise le corps
       const refus = verifierProprio(nom, id, data, email);
       if (refus) return refus;

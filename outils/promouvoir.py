@@ -114,7 +114,7 @@ def promouvoir(arbre, pid, regle, direct, conc, dossier, aujourd_hui=None):
     sources = {s["id"]: s for s in arbre["sources"]}
     preuves = actes_probants(x, sources, dossier)
     sources_avec_image = {sid for sid, _ in preuves}
-    if len(sources_avec_image) < 2:
+    if len(sources_avec_image) < 2 or len({f for _, f in preuves}) < 2:
         liste = ", ".join(f"{sid} ({f})" for sid, f in preuves) or "aucune"
         raise Refus(
             f"Refus de promouvoir {pid} en « prouve ».\n"
@@ -122,9 +122,18 @@ def promouvoir(arbre, pid, regle, direct, conc, dossier, aujourd_hui=None):
             "présente dans actes/ (champ fichiers, ou chemin actes/... déjà écrit dans la source). "
             "Deux pages d'un même acte ne comptent que pour une source.\n"
             f"Sources avec image : {len(sources_avec_image)}. Images trouvées : {liste}.\n"
+            "La même image citée par deux sources ne compte qu'une fois.\n"
             "Un texte libre en paramètre ne remplace pas ces fichiers."
         )
     enfant = P[x["pour"]]
+    if pid in P:
+        raise Refus(f"Refus de promouvoir {pid} : une fiche porte déjà cet identifiant.")
+    if role in ("pere", "mere") and enfant.get(role) and enfant[role] != pid:
+        raise Refus(f"Refus de promouvoir {pid} : {enfant['id']} a déjà un parent à cette place ({enfant[role]}). À trancher d'abord.")
+    conflits = (x.get("grille") or {}).get("conflits") or []
+    if conflits and conflits[0] == "non":
+        raise Refus(f"Refus de promouvoir {pid} : la piste porte un conflit non levé ({' '.join(conflits[1:])}). "
+                    "Le résoudre sur un acte, puis mettre à jour sa grille.")
     arbre["propositions"].remove(x)
     p = dict(x["personne"])
     p.update({

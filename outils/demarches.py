@@ -60,8 +60,12 @@ def age_envoi(demarche, auj):
 
 
 def a_relancer(demarche, auj):
-    if demarche.get("etat") != "envoye" or demarche.get("relance_pas_avant"):
+    if demarche.get("etat") != "envoye":
         return False
+    if demarche.get("relance_pas_avant"):
+        pas_avant = jour(demarche["relance_pas_avant"])
+        if pas_avant is None or auj < pas_avant:  # un texte libre suspend la relance
+            return False
     _, age = age_envoi(demarche, auj)
     return age is not None and age >= RELANCE_JOURS
 

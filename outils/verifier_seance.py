@@ -73,7 +73,13 @@ st = [l for l in run("git", "status", "--porcelain").stdout.splitlines()
       if not l.endswith("outils/suivi.json")]
 if st:
     pb.append("Fichiers non commités : " + ", ".join(l[3:] for l in st))
-run("git", "fetch", "-q")
+r = run("git", "fetch", "-q")
+if r.returncode:
+    pb.append("GitHub injoignable : impossible de savoir si tout est envoyé ou si un autre a publié → "
+              + ((r.stderr.strip().splitlines() or ["git fetch a échoué"])[-1]))
+behind = run("git", "rev-list", "--count", "HEAD..@{u}").stdout.strip()
+if behind not in ("", "0"):
+    pb.append(f"{behind} commit(s) publiés par un autre, pas encore repris → git pull --rebase --autostash")
 ahead = run("git", "rev-list", "--count", "@{u}..HEAD").stdout.strip()
 if ahead not in ("", "0"):
     pb.append(f"{ahead} commit(s) non poussé(s) → git pull --rebase --autostash && git push")

@@ -11,6 +11,7 @@ if __name__ == "__main__" and {"-h", "--help"} & set(_sys.argv[1:]):
 import json, os, re, sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from PIL import Image
+from ecrire import ecrire
 
 ORDRE = ["haut", "debut", "a-debut", "a", "1", "p1", "epoux", "suite", "p2", "2", "bas", "b", "b-fin", "fin", "temoins", "3", "p3"]
 SUFFIXE = re.compile(r"^(.*?)[_-](p?\d|debut|suite|fin|haut|bas|a|b|a-debut|b-fin|temoins|epoux)$")
@@ -50,6 +51,13 @@ if __name__ == "__main__":
     faire = "--faire" in sys.argv
     d = json.load(open("arbre.json"))
     gs = list(groupes(d)); gain = 0
+    # Jamais par-dessus une image déjà là, ni deux actes vers le même nom : on s'arrête avant d'écrire quoi que ce soit.
+    cibles = [c for _, c, _ in gs]
+    pris = sorted({c for c in cibles if os.path.exists(c) or cibles.count(c) > 1})
+    if pris:
+        print("Nom déjà pris, à renommer d'abord :", *pris, sep="\n- ")
+        if faire:
+            sys.exit(1)
     for s, cible, fs in gs:
         gain += len(fs) - 1
         print(s["id"], "→", cible, "←", [os.path.basename(f) for f in fs])
@@ -60,4 +68,4 @@ if __name__ == "__main__":
             s["fichiers"].insert(i, cible)
     print(len(gs), "actes,", gain, "fichiers en moins")
     if faire:
-        json.dump(d, open("arbre.json", "w"), ensure_ascii=False, indent=1)
+        ecrire("arbre.json", json.dumps(d, ensure_ascii=False, indent=1))

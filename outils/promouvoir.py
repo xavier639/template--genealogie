@@ -35,6 +35,7 @@ import json
 import sys
 from pathlib import Path
 
+from ecrire import ecrire
 from controles import cites_texte, normaliser_chemin
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -201,7 +202,7 @@ def main(argv=None):
     except Refus as e:
         print(e)
         return 1
-    chemin.write_text(json.dumps(arbre, ensure_ascii=False, indent=1), encoding="utf-8")
+    ecrire(chemin, json.dumps(arbre, ensure_ascii=False, indent=1))
     print("promu", pid)
     return 0
 

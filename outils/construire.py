@@ -121,6 +121,29 @@ def verifier(d):
         for i in q.get("personnes", []):
             if i not in personnes and i not in pistes:
                 erreurs.append(f"question {q['id']} : personne « {i} » absente de la liste")
+    # Une personne ne peut pas être son propre ancêtre (pistes comprises) : la page calculerait sans fin.
+    parents = {p["id"]: [x for x in (p.get("pere"), p.get("mere")) if x] for p in d["personnes"]}
+    for x in d.get("propositions", []):
+        parents.setdefault(x["id"], [])
+        if x.get("role") in ("pere", "mere", "parent"):
+            parents.setdefault(x.get("pour"), []).append(x["id"])
+        elif x.get("role") == "fratrie":
+            parents[x["id"]].append(x.get("pour"))   # mêmes parents que la personne accompagnée
+    vus = {}
+    for depart in parents:
+        pile = [(depart, iter(parents[depart]))] if depart not in vus else []
+        vus.setdefault(depart, 1)
+        while pile:
+            i, suite = pile[-1]
+            q = next(suite, None)
+            if q is None:
+                vus[i] = 2
+                pile.pop()
+            elif vus.get(q) == 1:
+                erreurs.append(f"boucle de parenté : {q} est son propre ancêtre (par {i})")
+            elif q not in vus:
+                vus[q] = 1
+                pile.append((q, iter(parents.get(q, []))))
     return erreurs
 
 
@@ -344,7 +367,8 @@ def main():
     if "/*__DONNEES__*/" not in modele:
         sys.exit("Le modèle ne contient plus l'emplacement /*__DONNEES__*/")
     modele = modele.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="generator" content="ArbreFamille ' + VERSION_ARBRE + '">', 1)
-    (DOSSIER / "arbre.html").write_text(modele.replace("/*__DONNEES__*/", donnees), encoding="utf-8")
+    from ecrire import ecrire
+    ecrire(DOSSIER / "arbre.html", modele.replace("/*__DONNEES__*/", donnees))
     # Vignettes légères des images (affichées dans les fiches du site).
     try:
         from miniatures import generer

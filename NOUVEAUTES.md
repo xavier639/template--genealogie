@@ -8,6 +8,17 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Site beaucoup plus rapide, saisies conservées (25/12)** — sur un grand arbre, la
+  page pouvait se figer à l'ouverture, surtout sur téléphone. Les liens de parenté sont calculés
+  une seule fois, et « À valider » s'affiche par paquets de 40 (**Voir la suite**). Une réponse,
+  un suivi de démarche ou un souvenir en cours n'est plus perdu quand la page se met à jour ou que
+  le réseau coupe. **Enchaîner** ne saute plus de fiche et ses raccourcis n'agissent que sur la
+  fiche affichée. Si le site ne répond pas, la page le dit et réessaie. Export GEDCOM et
+  complément d'impression corrigés. Côté outils : `arbre.json` reste intact si un script est coupé
+  (`outils/ecrire.py`), `assembler.py` ne remplace jamais une image, une archive du journal
+  modifiée est signalée, une boucle de parenté est refusée. Reprendre ensemble `outils/` et
+  `site/functions/`, puis reconstruire et publier. Pour revenir en arrière : reprendre ces
+  fichiers dans l'historique.
 - **[fonction] Correctifs de sécurité et photos conservées (25/12)** — mise à jour conseillée
   à tous ceux qui ont mis leur arbre en ligne. Compléter un commentaire déjà envoyé ne détache
   plus ses photos ; le site vérifie mieux ce que chaque proche envoie, et les fichiers déposés

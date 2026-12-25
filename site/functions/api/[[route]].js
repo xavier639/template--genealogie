@@ -164,6 +164,18 @@ function verifierProprio(nom, id, data, email) {
   return null;
 }
 
+// Un document mal formé ferait échouer l'affichage chez tous les proches.
+const TEXTES = ["maj", "cree", "date", "date_envoi", "commentaire", "texte", "verdict", "etat", "nom", "reponse", "auteur", "auteur_libre", "question", "cible", "demarche", "sujet", "source"];
+function malForme(d) {
+  const champ = TEXTES.find((k) => d[k] != null && typeof d[k] !== "string");
+  if (champ) return champ;
+  const liste = ["fichiers", "personnes", "connus"].find((k) => d[k] != null && !(Array.isArray(d[k]) && d[k].every((x) => typeof x === "string")));
+  if (liste) return liste;
+  if (d.pieces == null) return null;
+  const bonne = (x) => x && typeof x === "object" && typeof x.id === "string" && ["nom", "type", "description"].every((k) => x[k] == null || typeof x[k] === "string");
+  return Array.isArray(d.pieces) && d.pieces.every(bonne) ? null : "pieces";
+}
+
 export async function onRequest({ request, env }) {
   const email = await emailDe(request, env);
   if (!email) return json({ erreur: "non connecté" }, 401);
@@ -225,6 +237,8 @@ export async function onRequest({ request, env }) {
         data = { ...(ancien ? JSON.parse(ancien.data) : {}), ...data };
       }
       if (nom === "avis-par" && !["", "valide", "invalide"].includes(data.verdict ?? "")) return json({ erreur: "verdict inconnu" }, 400);
+      const defaut = malForme(data);
+      if (defaut) return json({ erreur: "champ mal formé : " + defaut }, 400);
       data.par = email; // signé par la personne connectée, quoi que dise le corps
       const refus = verifierProprio(nom, id, data, email);
       if (refus) return refus;

@@ -184,6 +184,11 @@ pas le nom :
   change avec le format du cahier ou de la prise de vue (parfois plusieurs fois en
   quelques années). Dès qu'une bande montre la reliure ou du blanc, afficher une vue
   entière et corriger les positions ;
+- le nom en marge peut être celui du père, ou être faux : lire le texte avant de
+  conclure ; des marges déjà lues pour un nom sont à relire quand un nouveau nom entre
+  dans l'arbre ;
+- nom de famille douteux : afficher les deux actes l'un au-dessus de l'autre, agrandis,
+  et comparer lettre à lettre avec un mot connu de la même main ;
 - registre **sans noms en marge** (seulement « B. », « S. », « M. ») : un agent
   (modèle économe) lit toutes les demi-pages, préparées à environ 1300 px avec un
   contraste renforcé, et rend la liste des actes ; relire soi-même chaque acte

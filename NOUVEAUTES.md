@@ -8,6 +8,13 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] Chacun arrive sur son arbre (29/12)** — sur le site privé, la page s'ouvre sur
+  l'arbre de la personne connectée, avec un bouton « Arbre de » pour elle et pour chacun de ses
+  enfants, à côté des personnes choisies pour tous. Il faut que son adresse soit reliée à sa
+  fiche (`site/LISEZ-MOI.md`). Pour que tout le monde arrive sur la même personne : `"ouverture":
+  "depart"` dans `famille.json`. Un bouton « ☆ Ouvrir toujours sur… » laisse
+  chacun choisir sa vue d'arrivée ; le choix est retenu. Reprendre `outils/modele.html`,
+  `outils/rapatrier.py` et `site/functions/api/[[route]].js`, reconstruire la page, publier.
 - **[fonction] Images protégées, outils sous Windows (25/12)** — `outils/reduire.py` ne remplace
   plus une image qui porte déjà le même nom (`acte.png` et `acte.jpg` dans le même dossier) : il
   le signale et n'y touche pas. Les outils lisent et affichent les accents sous Windows.

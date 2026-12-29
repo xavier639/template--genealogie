@@ -4,6 +4,7 @@
  "prenom_auteur": "",
  "depart": null,
  "raccourcis": [],
+ "ouverture": "connecte",
  "familles": [],
  "libelles_branches": {
   "paternelle": "Côté paternel",

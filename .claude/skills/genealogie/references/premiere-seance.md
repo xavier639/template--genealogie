@@ -105,6 +105,14 @@ Ne pas dérouler un questionnaire complet. Tout de suite :
    mère), chacune `{depart: <identifiant du parent>, nom: "<nom de famille>"}` ; au
    plus quatre, les couleurs sont attribuées dans l'ordre. Si elle préfère d'autres
    mots que « paternel » et « maternel », les mettre dans `libelles_branches` ;
+   Pour l'arbre affiché à l'ouverture, proposer : « Ton arbre s'ouvre sur toi. Si tu
+   invites ta famille, chacun arrivera sur son propre arbre, avec un bouton pour lui et
+   pour chacun de ses enfants. Préfères-tu que tout le monde arrive sur la même
+   personne, par exemple un enfant de la famille ? » Sans préférence : laisser
+   `ouverture` à `connecte` ; sinon `depart`. Lui demander ensuite sur qui son arbre à
+   elle doit s'ouvrir, elle ou l'un de ses enfants : c'est `depart`. Lui montrer aussi
+   « ☆ Ouvrir toujours sur… », en haut de l'arbre : chacun peut changer quand il veut. Ses enfants, si elle en a, vont dans
+   `raccourcis` avec elle : l'arbre ouvert sur son ordinateur ne sait pas qui le regarde ;
 3. vérifier que Python 3 est là (`python3 --version` ; sous Windows, s'il ouvre le
    Microsoft Store, installer Python avec `winget install Python.Python.3.13` et
    rouvrir le terminal), puis `python3 outils/construire.py`, puis ouvrir `arbre.html` et le lui montrer :

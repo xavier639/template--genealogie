@@ -314,6 +314,7 @@ svg path.lien-frat { stroke-dasharray: 3 3; }
 .ins-txt span { display: flex; gap: 6px; align-items: center; }
 .ins-txt .ico-ins { height: 16px; }
 .racines .lbl { font-size: 13px; color: var(--encre-2); }
+.racines .accueil { font-size: 13px; }
 .racines .bouton[aria-pressed="true"] { border-color: var(--tampon); color: var(--tampon); font-weight: 600; }
 .boite .petit { font-family: var(--f-cote); font-size: 12px; color: var(--encre-2); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .boite .ep { font-size: 12.5px; font-style: italic; color: var(--encre-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; margin-top: -2px; }
@@ -2382,7 +2383,9 @@ p, li { text-wrap: pretty; }
     var el = document.getElementById("racines");
     el.innerHTML = '<span class="lbl">Arbre de</span>' + l.map(function (i) {
       return '<button class="bouton" data-racine="' + esc(i) + '" aria-pressed="' + (i === racine) + '">' + esc(prenom(P.get(i))) + "</button>";
-    }).join("");
+    }).join("") + (!P.has(racine) ? "" : racine === accueil()
+      ? '<span class="lbl accueil" data-accueil tabindex="-1">★ L\'arbre s\'ouvre sur ' + esc(prenom(P.get(racine))) + "</span>"
+      : '<button class="lien-p accueil" type="button" data-accueil="' + esc(racine) + '">☆ Ouvrir toujours sur ' + esc(prenom(P.get(racine))) + "</button>");
     var ci = document.getElementById("racine-cherche");
     if (ci && document.activeElement !== ci) ci.value = l.indexOf(racine) < 0 && P.has(racine) ? nomTexte(P.get(racine)) : "";
   }
@@ -2426,6 +2429,7 @@ p, li { text-wrap: pretty; }
   }
   combo(document.getElementById("racine-cherche"), document.getElementById("racine-liste"), function (id) { effacerLigne(true); racine = id; choisir(id, true); });
   document.getElementById("racines").addEventListener("click", function (e) {
+    var a = e.target.closest("button[data-accueil]"); if (a) { choisirAccueil(a.getAttribute("data-accueil")); return; }
     var b = e.target.closest("[data-racine]"); if (!b) return;
     effacerLigne(true); racine = b.getAttribute("data-racine"); choisir(racine, true);
   });
@@ -6298,10 +6302,35 @@ p, li { text-wrap: pretty; }
       if (u && u.indexOf("@") > 0 && !NOMS[u]) NOMS[u] = u.split("@")[0];
     });
   }
+  // Personne sur laquelle l'arbre s'ouvre : celle qu'on a choisie (« Ouvrir toujours sur… »), sinon celle qui est connectée
+  // (réglage « ouverture » de famille.json), sinon la personne de départ.
+  // Le choix est gardé sur le site, pour chacun (« reglages-par », lu par son seul auteur) ; fichier ouvert sur l'ordinateur : dans ce navigateur.
+  var ACCUEIL = null;
+  function accueil() {
+    return P.has(ACCUEIL) ? ACCUEIL : F.ouverture !== "depart" && P.has(MOI_FICHE) ? MOI_FICHE : DEPART;
+  }
+  function choisirAccueil(id) {
+    var avant = ACCUEIL; ACCUEIL = id; dessinerRacines();
+    var b = document.querySelector("#racines [data-accueil]"); if (b) b.focus();
+    if (SUR_SITE && DB) DB.collection("reglages-par").doc("accueil~" + UID).set({ personne: id }).then(null, function () { ACCUEIL = avant; dessinerRacines(); etat("Ton choix n'a pas pu être enregistré. Réessaie dans un instant.", true); });
+    else try { localStorage.setItem("arbre-accueil", id); } catch (e) {}
+  }
+  // Sauf si la personne a déjà choisi quelqu'un, ouvert une fiche ou suivi un lien.
+  function ouvrirAccueil() {
+    var id = accueil(); dessinerRacines();
+    if (id === racine || racine !== DEPART || choisi !== DEPART || geste || location.hash.indexOf("p=") >= 0 || document.getElementById("fiche").classList.contains("ouverte")) return;
+    racine = id; choisir(id, true);
+  }
   function brancherSite(email) {
     var b = baseSite();
     DB = b; UID = email; NOMS[UID] = email.split("@")[0];
-    SUR_SITE = true; dessinerRacines(); dessinerZones(); document.getElementById("demarches").dataset.fait = "";
+    SUR_SITE = true; dessinerRacines(); dessinerZones();
+    var accueilVu = false;
+    b.collection("reglages-par").onSnapshot(function (s) {
+      s.docs.forEach(function (d) { if (d.id === "accueil~" + UID) ACCUEIL = d.data().personne; });
+      if (accueilVu) dessinerRacines(); else { accueilVu = true; ouvrirAccueil(); }
+    }, function () { if (!accueilVu) { accueilVu = true; ouvrirAccueil(); } });
+    document.getElementById("demarches").dataset.fait = "";
     // La fiche de la personne connectée arrive avec /api/moi : refaire le formulaire s'il a été ouvert avant, tant que rien n'est écrit.
     if (raconterFait && MOI_FICHE && !document.getElementById("r-texte").value.trim()) { raconterFait = false; if (!document.getElementById("vue-raconter").hidden) dessinerRaconter(); }
     var attente = setTimeout(function () { etat("Les avis ne sont pas joignables pour l'instant ; ce que tu vois peut dater.", true); }, 10000);
@@ -6723,7 +6752,9 @@ p, li { text-wrap: pretty; }
     if (!FAMS.length) el.parentNode.hidden = true;
   });
   document.body.classList.add("sur-arbre"); majReglages();
-  majCompte(); dessinerListe(); dessinerValider(); dessinerQuestions(); choisir(DEPART, true);
+  majCompte(); dessinerListe(); dessinerValider(); dessinerQuestions();
+  if (!/^https?:$/.test(location.protocol)) try { ACCUEIL = localStorage.getItem("arbre-accueil"); } catch (e) {}
+  racine = accueil(); choisir(racine, true);
   (function () {
     var b = document.getElementById("ouvrir-mentions"), d = document.getElementById("dlg-mentions");
     if (b && d) b.addEventListener("click", function () { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); });

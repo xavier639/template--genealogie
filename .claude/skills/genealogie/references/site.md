@@ -140,6 +140,7 @@ npx wrangler d1 execute <base> --remote --json --command "select collection,id,d
 | `pieces` | fiches des pièces jointes (le fichier est dans la table `pieces`, par morceaux de 1 Mo) | récupérer avec `outils/pieces.py` |
 | `transcriptions` | texte des voix (id = id de la pièce) | reporter les faits |
 | `brouillons-par` | brouillons de chacun | **ne jamais lire** pour l'arbre |
+| `reglages-par` | la personne sur laquelle l'arbre s'ouvre, choisie par chacun | rien à relever |
 
 La table `proches (email, fiche, prenom, ajoute)` relie l'e-mail d'un proche à sa
 fiche, pour qu'il soit reconnu dans « Qui es-tu ? ».

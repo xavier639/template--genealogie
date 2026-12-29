@@ -51,7 +51,7 @@ def main():
     argparse.ArgumentParser(description=__doc__.split("\n")[0]).parse_args()
     avant = json.loads(SORTIE.read_text(encoding="utf-8")) if SORTIE.exists() else []
     vus = {(d["collection"], d["id"], d["maj"]) for d in avant}
-    docs = requete("SELECT collection, id, data, maj FROM docs WHERE collection NOT LIKE 'brouillons%' ORDER BY maj")
+    docs = requete("SELECT collection, id, data, maj FROM docs WHERE collection NOT LIKE 'brouillons%' AND collection <> 'reglages-par' ORDER BY maj")
     for d in docs:
         d["data"] = json.loads(d["data"])
     SORTIE.parent.mkdir(parents=True, exist_ok=True)

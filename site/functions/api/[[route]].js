@@ -23,8 +23,8 @@
 
 // « brouillons-par » : brouillons privés (lus par leur seul auteur) ; « transcriptions » : textes des voix,
 // écrits par Claude avec wrangler (lecture seule ici).
-const COLLECTIONS = new Set(["avis", "avis-par", "reponses", "reponses-par", "recits-par", "demarches-par", "photos-par", "pieces", "brouillons-par", "transcriptions", "impressions-par"]);
-const PRIVEES = new Set(["brouillons-par", "pieces"]); // « pieces » : fiches des fichiers, y compris ceux d'un brouillon
+const COLLECTIONS = new Set(["avis", "avis-par", "reponses", "reponses-par", "recits-par", "demarches-par", "photos-par", "pieces", "brouillons-par", "transcriptions", "impressions-par", "reglages-par"]);
+const PRIVEES = new Set(["brouillons-par", "reglages-par", "pieces"]); // « pieces » : fiches des fichiers, y compris ceux d'un brouillon
 const MORCEAU = 1000000; // octets par morceau (une valeur D1 est limitée à 2 Mo)
 const PIECE_MAX = 25 * MORCEAU; // 25 Mo par fichier
 // Types servis tels quels ; tout le reste part en téléchargement (jamais de HTML ni de script exécuté sur le site).

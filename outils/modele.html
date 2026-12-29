@@ -2373,8 +2373,12 @@ p, li { text-wrap: pretty; }
   }
 
 
+  // Les personnes proposées en tête de l'arbre, plus celle qui est connectée au site et ses enfants.
+  function racinesProposees() {
+    return (D.racines_rapides || F.raccourcis || [D.racine]).concat(MOI_FICHE ? [MOI_FICHE].concat(enfants.get(MOI_FICHE) || []) : []).filter(function (i, k, l) { return P.has(i) && l.indexOf(i) === k; });
+  }
   function dessinerRacines() {
-    var l = (D.racines_rapides || F.raccourcis || [D.racine]).filter(function (i) { return P.has(i); });
+    var l = racinesProposees();
     var el = document.getElementById("racines");
     el.innerHTML = '<span class="lbl">Arbre de</span>' + l.map(function (i) {
       return '<button class="bouton" data-racine="' + esc(i) + '" aria-pressed="' + (i === racine) + '">' + esc(prenom(P.get(i))) + "</button>";
@@ -3053,7 +3057,7 @@ p, li { text-wrap: pretty; }
       if (anc) frat = anc;
     }
     var cible = frat || id;
-    var essais = [racine].concat(D.racines_rapides || []).filter(function (r, i, l) { return P.has(r) && l.indexOf(r) === i; });
+    var essais = [racine].concat(racinesProposees()).filter(function (r, i, l) { return l.indexOf(r) === i; });
     var c = null;
     for (var i = 0; i < essais.length && !c; i++) { c = cheminVers(essais[i], cible); if (c) racine = essais[i]; }
     ligneNote = "";
@@ -6297,7 +6301,7 @@ p, li { text-wrap: pretty; }
   function brancherSite(email) {
     var b = baseSite();
     DB = b; UID = email; NOMS[UID] = email.split("@")[0];
-    SUR_SITE = true; dessinerZones(); document.getElementById("demarches").dataset.fait = "";
+    SUR_SITE = true; dessinerRacines(); dessinerZones(); document.getElementById("demarches").dataset.fait = "";
     // La fiche de la personne connectée arrive avec /api/moi : refaire le formulaire s'il a été ouvert avant, tant que rien n'est écrit.
     if (raconterFait && MOI_FICHE && !document.getElementById("r-texte").value.trim()) { raconterFait = false; if (!document.getElementById("vue-raconter").hidden) dessinerRaconter(); }
     var attente = setTimeout(function () { etat("Les avis ne sont pas joignables pour l'instant ; ce que tu vois peut dater.", true); }, 10000);

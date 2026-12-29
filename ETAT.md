@@ -1,6 +1,6 @@
 # État de l'arbre
 
-Généré le 24/12/2026 par `outils/etat.py` (lancé par `construire.py`).
+Généré le 29/12/2026 par `outils/etat.py` (lancé par `construire.py`).
 Fichier court pour reprendre une séance. Le détail du mois en cours est dans `journal.md` ;
 les mois précédents sont dans `journal/AAAA-MM.md` (on ne les réécrit pas).
 La méthode complète est dans `.claude/skills/genealogie/SKILL.md` et `CLAUDE.md`.

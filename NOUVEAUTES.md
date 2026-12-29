@@ -8,6 +8,10 @@ ne pas le changer une fois publié.
 
 ## 2026-12
 
+- **[fonction] « Arbre de » : la personne connectée (29/12)** — sur le site privé, chaque proche
+  reconnu trouve son propre bouton « Arbre de » et ceux de ses enfants, à côté des personnes
+  choisies pour tous. Il faut que son adresse soit reliée à sa fiche dans les réglages du site.
+  La vue d'arrivée ne change pas. Reprendre `outils/modele.html`, puis reconstruire la page.
 - **[fonction] Images protégées, outils sous Windows (25/12)** — `outils/reduire.py` ne remplace
   plus une image qui porte déjà le même nom (`acte.png` et `acte.jpg` dans le même dossier) : il
   le signale et n'y touche pas. Les outils lisent et affichent les accents sous Windows.
